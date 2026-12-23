@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   GraduationCap, 
@@ -12,7 +12,6 @@ import {
   CheckCircle2 
 } from 'lucide-react';
 import recoveryStudentsImg from '../assets/recovery-students.jpg';
-import { AlumniLinkLogoMark } from '../components/AlumniLinkLogo';
 
 export default function ForgotPasswordPage() {
   // Step 1: email, Step 2: new password, Step 3: success

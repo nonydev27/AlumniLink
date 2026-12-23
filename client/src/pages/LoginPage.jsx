@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, GraduationCap, ShieldCheck, Star } from 'lucide-react';
+import { Eye, EyeOff, GraduationCap } from 'lucide-react';
 import loginAlumnusImg from '../assets/login-alumnus.jpg';
 import { AlumniLinkLogoMark } from '../components/AlumniLinkLogo';
 
