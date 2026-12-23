@@ -1,5 +1,3 @@
-import React from 'react';
-
 export function AlumniLinkLogoMark({ className = "w-7 h-7", color = "currentColor" }) {
   return (
     <svg 

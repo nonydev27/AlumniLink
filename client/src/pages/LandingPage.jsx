@@ -1,33 +1,21 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   GraduationCap, 
   Briefcase, 
-  Users, 
   Compass, 
   ArrowRight, 
   Search, 
   Star, 
-  Check, 
   CheckCircle2, 
-  Sparkles, 
-  MessageSquare, 
-  Calendar, 
-  ShieldCheck, 
-  Award, 
   Heart,
   ChevronRight,
-  TrendingUp,
-  MapPin,
-  Building2,
-  ExternalLink
 } from 'lucide-react';
 import { AlumniLinkLogoMark } from '../components/AlumniLinkLogo';
 import authStudentsImg from '../assets/auth-students.jpg';
 import loginAlumnusImg from '../assets/login-alumnus.jpg';
 
 export default function LandingPage() {
-  const [quickEmail, setQuickEmail] = useState('');
   const [quickRole, setQuickRole] = useState('student');
 
   return (

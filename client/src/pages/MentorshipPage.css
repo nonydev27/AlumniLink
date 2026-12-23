@@ -1,0 +1,1371 @@
+.mentorship-page {
+  display: grid;
+  width: min(100%, var(--container-xl));
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-inline: auto;
+  padding: var(--space-6);
+}
+
+.mentorship-page button:focus-visible,
+.mentorship-page select:focus-visible,
+.mentorship-page a:focus-visible {
+  outline: 3px solid var(--color-coral-500);
+  outline-offset: 3px;
+}
+
+.mentorship-page__eyebrow {
+  margin: 0;
+  color: var(--color-coral-600);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  line-height: var(--line-height-base);
+  text-transform: uppercase;
+}
+
+.mentorship-hero {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+  align-items: center;
+  gap: var(--space-8);
+  overflow: hidden;
+  padding: clamp(var(--space-6), 4vw, var(--space-12));
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 88% 18%, rgb(91 183 193 / 36%), transparent 31%),
+    linear-gradient(128deg, #002040 0%, #003653 60%, #0c5364 100%);
+  box-shadow: var(--shadow-md);
+  color: var(--color-white);
+}
+
+.mentorship-hero::before,
+.mentorship-hero::after {
+  position: absolute;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.mentorship-hero::before {
+  top: -11rem;
+  right: 12%;
+  width: 28rem;
+  height: 28rem;
+}
+
+.mentorship-hero::after {
+  right: -9rem;
+  bottom: -16rem;
+  width: 35rem;
+  height: 35rem;
+}
+
+.mentorship-hero__content,
+.mentorship-hero__visual {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.mentorship-hero__content {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.mentorship-hero .mentorship-page__eyebrow {
+  color: #b7e5e8;
+}
+
+.mentorship-page__title {
+  margin: 0;
+  color: var(--color-white);
+  font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-4xl));
+  font-weight: var(--font-weight-bold);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.mentorship-hero__description {
+  max-width: 39rem;
+  margin: 0;
+  color: rgb(255 255 255 / 84%);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+.mentorship-search {
+  display: flex;
+  width: min(100%, 42rem);
+  min-width: 0;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-brand-navy-800);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 14%);
+}
+
+.mentorship-search:focus-within {
+  outline: 3px solid #8ad2dc;
+  outline-offset: 3px;
+}
+
+.mentorship-search > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.mentorship-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.mentorship-search input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.mentorship-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.mentorship-search__clear {
+  display: grid;
+  width: var(--target-size);
+  min-width: var(--target-size);
+  height: var(--target-size);
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.mentorship-search__clear:hover {
+  background: var(--color-mist-100);
+  color: var(--color-brand-navy-900);
+}
+
+.mentorship-search__clear svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.mentorship-quick-filters {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: rgb(255 255 255 / 86%);
+  font-size: var(--font-size-xs);
+}
+
+.mentorship-quick-filters button {
+  min-height: 2rem;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 9%);
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-quick-filters button:hover,
+.mentorship-quick-filters button[aria-pressed="true"] {
+  border-color: rgb(255 255 255 / 80%);
+  background: rgb(255 255 255 / 20%);
+}
+
+.mentorship-hero__browse {
+  display: inline-flex;
+  min-height: var(--target-size);
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.mentorship-hero__browse:hover {
+  text-decoration: underline;
+}
+
+.mentorship-hero__browse svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.mentorship-hero__visual {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+}
+
+.mentorship-hero__orbit {
+  position: absolute;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 50%;
+}
+
+.mentorship-hero__orbit--outer {
+  width: min(24rem, 100%);
+  aspect-ratio: 1;
+}
+
+.mentorship-hero__orbit--inner {
+  width: min(18rem, 78%);
+  aspect-ratio: 1;
+  border-style: dashed;
+}
+
+.mentorship-hero-card {
+  z-index: 1;
+  display: grid;
+  width: min(100%, 23rem);
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 96%);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-brand-navy-900);
+  transform: rotate(1deg);
+}
+
+.mentorship-hero-card__topline,
+.mentorship-hero-card__topline > span:first-child,
+.mentorship-hero-card__details,
+.mentorship-hero-card__details > span {
+  display: flex;
+  align-items: center;
+}
+
+.mentorship-hero-card__topline,
+.mentorship-hero-card__details {
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.mentorship-hero-card__topline > span:first-child {
+  gap: var(--space-2);
+  color: var(--color-brand-navy-800);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-hero-card__topline svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-coral-600);
+}
+
+.mentorship-hero-card__badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-sky-100);
+  color: var(--color-brand-navy-800);
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-hero-card__identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mentorship-avatar {
+  display: grid;
+  width: 3.25rem;
+  min-width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b9e2e2, #dcecf2);
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-avatar--hero {
+  width: 3.75rem;
+  min-width: 3.75rem;
+  height: 3.75rem;
+  background: linear-gradient(135deg, #f8d5c9, #bce2e5);
+  font-size: var(--font-size-base);
+}
+
+.mentorship-hero-card__identity > div {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.mentorship-hero-card__identity strong {
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-base);
+}
+
+.mentorship-hero-card__identity > div > span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-hero-card__details {
+  flex-wrap: wrap;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.mentorship-hero-card__details > span {
+  gap: var(--space-1);
+}
+
+.mentorship-hero-card__details svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex: 0 0 auto;
+}
+
+.mentorship-hero-card__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.mentorship-hero-card__empty svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-brand-navy-700);
+}
+
+.mentorship-hero__floating-label {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 1.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: var(--radius-pill);
+  background: rgb(0 32 64 / 78%);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-preview-notice {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-sky-300);
+  border-radius: var(--radius-md);
+  background: var(--color-sky-100);
+  color: var(--color-brand-navy-800);
+}
+
+.mentorship-preview-notice > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  color: var(--color-brand-navy-700);
+}
+
+.mentorship-preview-notice p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.mentorship-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.mentorship-stat {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.mentorship-stat__icon {
+  display: grid;
+  width: 3rem;
+  min-width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+}
+
+.mentorship-stat__icon svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.mentorship-stat__icon--blue {
+  background: var(--color-sky-100);
+  color: var(--color-brand-navy-800);
+}
+
+.mentorship-stat__icon--mint {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.mentorship-stat__icon--coral {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.mentorship-stat p,
+.mentorship-stat strong {
+  display: block;
+  margin: 0;
+}
+
+.mentorship-stat p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.mentorship-stat strong {
+  margin-top: var(--space-1);
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+.mentorship-page__state,
+.mentorship-page__error {
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text-muted);
+}
+
+.mentorship-page__error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--color-text);
+}
+
+.mentorship-page__error h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-lg);
+}
+
+.mentorship-page__error p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.mentorship-page__retry {
+  min-height: var(--target-size);
+  flex: 0 0 auto;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-brand-navy-800);
+  border-radius: var(--radius-md);
+  background: var(--color-brand-navy-800);
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-page__retry:hover {
+  background: var(--color-brand-navy-900);
+}
+
+.mentorship-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.mentorship-section-heading h2,
+.mentorship-section-heading p {
+  margin: 0;
+}
+
+.mentorship-section-heading h2 {
+  margin-top: var(--space-1);
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
+.mentorship-section-heading > div > p:last-child,
+.mentorship-section-heading > p:last-child {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.mentorship-fields,
+.mentorship-directory,
+.mentorship-how {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.mentorship-fields__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.mentorship-field-card {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.mentorship-field-card:hover,
+.mentorship-field-card[aria-pressed="true"] {
+  border-color: var(--color-brand-navy-700);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.mentorship-field-card__icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-sky-100);
+  color: var(--color-brand-navy-800);
+}
+
+.mentorship-field-card--1 .mentorship-field-card__icon {
+  background: #f3edff;
+  color: #553b8a;
+}
+
+.mentorship-field-card--2 .mentorship-field-card__icon {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.mentorship-field-card--3 .mentorship-field-card__icon {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.mentorship-field-card__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mentorship-field-card__count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.mentorship-field-card > strong {
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-tight);
+}
+
+.mentorship-field-card__expertise {
+  min-height: 2.625rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-field-card__action {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-brand-navy-800);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-field-card__action svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+
+.mentorship-directory {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.mentorship-directory__heading {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.mentorship-directory__heading h2,
+.mentorship-directory__heading p {
+  margin: 0;
+}
+
+.mentorship-directory__heading h2 {
+  margin-top: var(--space-1);
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-tight);
+}
+
+.mentorship-directory__heading > div:first-child > p:last-child {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.mentorship-directory__summary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+
+.mentorship-results__count {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.mentorship-results__count svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  color: var(--color-brand-navy-700);
+}
+
+.mentorship-view-toggle {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.mentorship-view-toggle button {
+  display: inline-flex;
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.mentorship-view-toggle button[aria-pressed="true"] {
+  background: var(--color-brand-navy-800);
+  color: var(--color-white);
+}
+
+.mentorship-view-toggle button svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.mentorship-filter-panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.mentorship-filter-panel__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.mentorship-filter-panel__heading h3,
+.mentorship-filter-panel__heading p {
+  margin: 0;
+}
+
+.mentorship-filter-panel__heading h3 {
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-base);
+}
+
+.mentorship-filter-panel__heading p {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.mentorship-filter-reset {
+  display: inline-flex;
+  min-height: var(--target-size);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-brand-navy-800);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.mentorship-filter-reset:hover:not(:disabled) {
+  background: var(--color-mist-100);
+}
+
+.mentorship-filter-reset:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.mentorship-filter-reset svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.mentorship-filters__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.mentorship-filter {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-filter select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--target-size);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.mentorship-profile-grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.mentorship-profile-grid--list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.mentorship-card {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.mentorship-profile-grid--list .mentorship-card {
+  grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.7fr);
+  align-items: center;
+}
+
+.mentorship-card__main {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.mentorship-card__identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mentorship-card__identity > div {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.mentorship-card__eyebrow {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.mentorship-card__identity h3 {
+  margin: 0;
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-card__role {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-card__biography {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-card__expertise h4 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-brand-navy-700);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mentorship-card__expertise ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mentorship-card__expertise li {
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-mist-100);
+  color: var(--color-brand-navy-800);
+  font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-card__aside {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.mentorship-card__availability {
+  justify-self: start;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-sky-100);
+  color: var(--color-brand-navy-800);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-card__availability--open {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.mentorship-card__availability--limited {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.mentorship-card__availability--closed {
+  background: var(--color-mist-100);
+  color: var(--color-text-muted);
+}
+
+.mentorship-card__details {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.mentorship-card__details > div {
+  min-width: 0;
+}
+
+.mentorship-card__details dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.mentorship-card__details dt svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex: 0 0 auto;
+  color: var(--color-brand-navy-700);
+}
+
+.mentorship-card__details dd {
+  margin: 0;
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-card__profile-link {
+  display: inline-flex;
+  min-height: var(--target-size);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-brand-navy-800);
+  border-radius: var(--radius-md);
+  background: var(--color-brand-navy-800);
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.mentorship-card__profile-link:hover {
+  background: var(--color-brand-navy-900);
+}
+
+.mentorship-card__profile-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mentorship-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  text-align: center;
+}
+
+.mentorship-empty-state > svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-brand-navy-700);
+}
+
+.mentorship-empty-state h3,
+.mentorship-empty-state p {
+  margin: 0;
+}
+
+.mentorship-empty-state h3 {
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-base);
+}
+
+.mentorship-empty-state p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.mentorship-empty-state__reset {
+  min-height: var(--target-size);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-brand-navy-800);
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-empty-state__reset:hover {
+  background: var(--color-brand-navy-900);
+}
+
+.mentorship-how {
+  padding: var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-mist-100);
+}
+
+.mentorship-section-heading--center {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.mentorship-how__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.mentorship-step {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+}
+
+.mentorship-step__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-step__icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-sky-100);
+  color: var(--color-brand-navy-800);
+}
+
+.mentorship-step__icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mentorship-step h3,
+.mentorship-step p {
+  margin: 0;
+}
+
+.mentorship-step h3 {
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-base);
+}
+
+.mentorship-step p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.mentorship-cta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 90% 15%, rgb(91 183 193 / 30%), transparent 30%),
+    linear-gradient(128deg, #002040 0%, #003653 65%, #0c5364 100%);
+  color: var(--color-white);
+}
+
+.mentorship-cta > div:first-child {
+  min-width: 0;
+}
+
+.mentorship-cta .mentorship-page__eyebrow {
+  color: #b7e5e8;
+}
+
+.mentorship-cta h2,
+.mentorship-cta p {
+  margin: 0;
+}
+
+.mentorship-cta h2 {
+  max-width: 42rem;
+  margin-top: var(--space-2);
+  color: var(--color-white);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+.mentorship-cta p:last-child {
+  margin-top: var(--space-2);
+  color: rgb(255 255 255 / 82%);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.mentorship-cta .mentorship-application-preview__trigger {
+  border-color: var(--color-white);
+  background: var(--color-white);
+  color: var(--color-brand-navy-900);
+}
+
+.mentorship-cta .mentorship-application-preview__trigger:hover {
+  background: var(--color-sky-100);
+}
+
+@media (max-width: 1100px) {
+  .mentorship-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.8fr);
+    gap: var(--space-5);
+  }
+
+  .mentorship-filters__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mentorship-fields__grid,
+  .mentorship-profile-grid:not(.mentorship-profile-grid--list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mentorship-profile-grid--list .mentorship-card {
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.8fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .mentorship-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mentorship-hero__visual {
+    min-height: 15rem;
+  }
+
+  .mentorship-profile-grid--list .mentorship-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .mentorship-page {
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .mentorship-hero {
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .mentorship-page__title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .mentorship-hero__description {
+    font-size: var(--font-size-sm);
+  }
+
+  .mentorship-hero__visual {
+    min-height: 14rem;
+  }
+
+  .mentorship-hero__floating-label {
+    right: 0;
+    bottom: 0;
+  }
+
+  .mentorship-hero-card {
+    padding: var(--space-4);
+  }
+
+  .mentorship-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .mentorship-stat {
+    padding: var(--space-4);
+  }
+
+  .mentorship-stat strong {
+    font-size: var(--font-size-xl);
+  }
+
+  .mentorship-fields__grid,
+  .mentorship-profile-grid:not(.mentorship-profile-grid--list),
+  .mentorship-how__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mentorship-directory__heading,
+  .mentorship-directory__summary,
+  .mentorship-filter-panel__heading,
+  .mentorship-page__error,
+  .mentorship-cta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mentorship-directory__summary {
+    justify-content: flex-start;
+  }
+
+  .mentorship-filters__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mentorship-filter-panel,
+  .mentorship-card {
+    padding: var(--space-4);
+  }
+
+  .mentorship-profile-grid--list .mentorship-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mentorship-how,
+  .mentorship-cta {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .mentorship-cta .mentorship-application-preview,
+  .mentorship-cta .mentorship-application-preview__trigger {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .mentorship-page {
+    padding: var(--space-3);
+  }
+
+  .mentorship-hero {
+    padding: var(--space-4);
+  }
+
+  .mentorship-quick-filters {
+    align-items: flex-start;
+  }
+
+  .mentorship-quick-filters > span {
+    width: 100%;
+  }
+
+  .mentorship-hero-card__details {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mentorship-view-toggle button {
+    padding-inline: var(--space-2);
+  }
+}

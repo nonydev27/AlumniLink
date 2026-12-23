@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/designTokens.css";
 
 @layer base {
   *,
@@ -23,5 +24,19 @@
 
   body {
     @apply bg-slate-50 text-slate-800 antialiased;
+  }
+}
+
+@layer utilities {
+  @media (max-width: 359px) {
+    main.p-6.max-w-5xl > .grid.grid-cols-2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 899px) {
+    main.p-6.max-w-5xl > .grid.grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }

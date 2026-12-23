@@ -1,0 +1,97 @@
+.messages-page {
+  position: relative;
+  display: grid;
+  width: min(100%, var(--container-xl));
+  min-width: 0;
+  height: calc(100dvh - var(--header-height));
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  margin-inline: auto;
+  background: var(--color-white);
+}
+
+.messages-page__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.messages-page__state,
+.messages-page__error {
+  min-width: 0;
+  margin: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text-muted);
+}
+
+.messages-page__state {
+  align-self: start;
+}
+
+.messages-page__error h2,
+.messages-page__error p {
+  margin: 0;
+}
+
+.messages-page__error h2 {
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-lg);
+}
+
+.messages-page__error p {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.messages-page__error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-color: var(--color-coral-300);
+  color: var(--color-text);
+}
+
+.messages-page__retry {
+  min-height: var(--target-size);
+  flex: 0 0 auto;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-brand-navy-800);
+  border-radius: var(--radius-md);
+  background: var(--color-brand-navy-800);
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.messages-page button:focus-visible {
+  outline: 3px solid var(--color-coral-500);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .messages-page {
+    height: calc(100dvh - var(--header-height) - 4.75rem);
+    min-height: 0;
+  }
+
+  .messages-page__error {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .messages-page__retry {
+    width: 100%;
+  }
+}

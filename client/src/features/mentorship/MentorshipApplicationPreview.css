@@ -1,0 +1,295 @@
+.mentorship-application-preview {
+  flex: 0 0 auto;
+}
+
+.mentorship-application-preview__trigger,
+.mentorship-application-dialog__primary,
+.mentorship-application-dialog__secondary {
+  display: inline-flex;
+  min-height: var(--target-size);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-brand-navy-800);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-application-preview__trigger,
+.mentorship-application-dialog__primary {
+  background: var(--color-brand-navy-800);
+  color: var(--color-white);
+}
+
+.mentorship-application-preview__trigger:hover,
+.mentorship-application-dialog__primary:hover {
+  background: var(--color-brand-navy-900);
+}
+
+.mentorship-application-preview__trigger svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+}
+
+.mentorship-application-preview__trigger:focus-visible,
+.mentorship-application-dialog button:focus-visible,
+.mentorship-application-dialog input:focus-visible,
+.mentorship-application-dialog textarea:focus-visible {
+  outline: 3px solid var(--color-coral-500);
+  outline-offset: 3px;
+}
+
+.mentorship-application-dialog {
+  box-sizing: border-box;
+  width: min(52rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: min(92vh, 58rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+}
+
+.mentorship-application-dialog::backdrop {
+  background: rgb(15 23 42 / 62%);
+}
+
+.mentorship-application-dialog__content {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-5);
+  padding: var(--space-6);
+}
+
+.mentorship-application-dialog__header {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.mentorship-application-dialog__header h2,
+.mentorship-application-dialog__header p {
+  margin: 0;
+}
+
+.mentorship-application-dialog__header h2 {
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-xl);
+}
+
+.mentorship-application-dialog__header > p:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-application-form {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-5);
+}
+
+.mentorship-application-form__grid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.mentorship-application-field {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.mentorship-application-field--wide {
+  grid-column: 1 / -1;
+}
+
+.mentorship-application-field label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  color: var(--color-brand-navy-800);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.mentorship-application-field__required {
+  color: var(--color-danger);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.mentorship-application-field input,
+.mentorship-application-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+
+.mentorship-application-field input {
+  min-height: var(--target-size);
+}
+
+.mentorship-application-field textarea {
+  min-height: 7rem;
+  line-height: var(--line-height-base);
+  resize: vertical;
+}
+
+.mentorship-application-field--motivation textarea {
+  min-height: 8rem;
+}
+
+.mentorship-application-field input[aria-invalid="true"],
+.mentorship-application-field textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.mentorship-application-field__meta {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-base);
+}
+
+.mentorship-application-field__meta span {
+  overflow-wrap: anywhere;
+}
+
+.mentorship-application-field__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-application-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.mentorship-application-dialog__secondary {
+  border-color: var(--color-border-strong);
+  background: var(--color-white);
+  color: var(--color-brand-navy-800);
+}
+
+.mentorship-application-dialog__secondary:hover {
+  background: var(--color-mist-100);
+}
+
+.mentorship-application-review {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.mentorship-application-review h3 {
+  margin: 0;
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-lg);
+}
+
+.mentorship-application-review__notice {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-coral-300);
+  border-radius: var(--radius-md);
+  background: var(--color-sky-100);
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-application-review__details {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.mentorship-application-review__details > div {
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.mentorship-application-review__details dt {
+  margin-bottom: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.mentorship-application-review__details dd {
+  margin: 0;
+  color: var(--color-brand-navy-900);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+.mentorship-application-review__text {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 767px) {
+  .mentorship-application-dialog__content {
+    padding: var(--space-4);
+  }
+
+  .mentorship-application-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mentorship-application-review__details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .mentorship-application-dialog__actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .mentorship-application-dialog__actions button {
+    width: 100%;
+  }
+}
