@@ -1,0 +1,695 @@
+﻿
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your AlumniLink account, privacy, security and notifications.">
+  <title>Settings | AlumniLink</title>
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/settings.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="primary-navigation" data-sidebar aria-label="Primary navigation">
+      <div class="sidebar__header">
+        <a class="brand" href="../index.html" aria-label="AlumniLink home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"></path>
+              <path d="M6.5 10v5.5c0 1.7 2.5 3.5 5.5 3.5s5.5-1.8 5.5-3.5V10"></path>
+            </svg>
+          </span>
+          <span>Alumni<span class="brand__accent">Link</span></span>
+        </a>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Authenticated pages">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a></li>
+          <li><a class="nav-link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore Directory</span></a></li>
+          <li><a class="nav-link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentorship</span></a></li>
+          <li><a class="nav-link" href="./opportunities.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"></path></svg><span>Opportunities</span></a></li>
+          <li><a class="nav-link" href="./connections.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2"></circle><path d="M3 20c.4-4 2.2-6 5-6s4.6 2 5 6M14 14c3.5 0 5.2 2 5.5 5"></path></svg><span>My Connections</span></a></li>
+          <li><a class="nav-link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span><span class="nav-link__badge" aria-label="3 unread messages">3</span></a></li>
+          <li><a class="nav-link" href="./notifications.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span>Notifications</span><span class="nav-link__badge" aria-label="5 unread notifications">5</span></a></li>
+          <li><a class="nav-link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>My Profile</span></a></li>
+          <li><a class="nav-link" href="./settings.html" data-nav-link aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg><span>Settings</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="user-control" href="./profile.html" aria-label="Alex Morgan profile page">
+          <span class="avatar" aria-hidden="true">AM</span>
+          <span class="user-control__text">
+            <span class="user-control__name">Alex Morgan</span>
+            <span class="user-control__meta">Final Year CS · KNUST</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-sidebar-backdrop></button>
+
+    <!-- MAIN APPLICATION AREA -->
+    <div class="app-main">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <button class="icon-button topbar__menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-button>
+          <span class="visually-hidden" data-menu-label>Open navigation</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+
+        <div class="settings-breadcrumb">
+          <a href="./dashboard.html">Dashboard</a>
+          <span aria-hidden="true">›</span>
+          <span aria-current="page">Settings</span>
+        </div>
+
+        <div class="settings-topbar-search">
+          <label class="visually-hidden" for="settings-search">Search settings</label>
+          <input
+            class="search"
+            id="settings-search"
+            type="search"
+            placeholder="Search alumni, skills, chapters..."
+            data-settings-search>
+        </div>
+
+        <div class="topbar__actions">
+          <span class="role-badge">
+            <span class="role-badge__dot" aria-hidden="true">●</span>
+            Student View (KNUST)
+          </span>
+
+          <a class="icon-button notification-button" href="./notifications.html" aria-label="Notifications, 5 unread">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+          </a>
+
+          <div class="profile-dropdown-container" data-profile-dropdown>
+              <button class="icon-button topbar__profile" type="button" aria-label="Open Alex Morgan profile menu" aria-haspopup="menu" aria-expanded="false" data-profile-dropdown-toggle>
+                <span class="avatar" aria-hidden="true">AM</span>
+              </button>
+              <div class="profile-dropdown-menu" role="menu" hidden data-profile-dropdown-menu>
+                <div class="profile-dropdown-header">
+                  <span class="profile-dropdown-name">Alex Morgan</span>
+                  <span class="profile-dropdown-meta">alex.morgan@knust.edu.gh</span>
+                </div>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <a href="./profile.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg>
+                  <span>View Profile</span>
+                </a>
+                <a href="./settings.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg>
+                  <span>Account Settings</span>
+                </a>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <button type="button" class="profile-dropdown-item profile-dropdown-item--danger" role="menuitem" data-dropdown-item data-sign-out-button>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+        </div>
+      </header>
+
+      <!-- SETTINGS CONTENT -->
+      <main class="content settings-content" id="main-content" tabindex="-1">
+
+        <div class="settings-page-heading">
+          <div>
+            <div class="settings-title-line">
+              <h1>Settings</h1>
+              <span class="settings-user-id">Alex Morgan (ID #20849102)</span>
+            </div>
+            <p>Manage your account, privacy, security and notifications.</p>
+          </div>
+        </div>
+
+        <div class="settings-preview-notice">
+          <strong>Preview mode:</strong>
+          Settings changes are temporary and will not be sent to a server or saved to your account.
+        </div>
+
+        <div class="settings-layout">
+
+          <!-- SETTINGS SECTION MENU -->
+          <aside class="settings-aside" aria-label="Settings sections">
+
+            <nav class="settings-menu" aria-label="Settings navigation">
+              <button class="settings-menu-item is-active" type="button"
+                data-settings-tab="account" aria-current="page">
+                <span>♙</span>
+                <span>Account</span>
+                <span class="settings-menu-arrow">›</span>
+              </button>
+
+              <button class="settings-menu-item" type="button" data-settings-tab="personal">
+                <span>▣</span>
+                <span>Personal info</span>
+                <span class="settings-menu-arrow">›</span>
+              </button>
+
+              <button class="settings-menu-item" type="button" data-settings-tab="privacy">
+                <span>♧</span>
+                <span>Privacy</span>
+                <span class="settings-menu-arrow">›</span>
+              </button>
+
+              <button class="settings-menu-item" type="button" data-settings-tab="security">
+                <span>◇</span>
+                <span>Security</span>
+                <span class="settings-menu-badge">2FA off</span>
+              </button>
+
+              <button class="settings-menu-item" type="button" data-settings-tab="notifications">
+                <span>♧</span>
+                <span>Notifications</span>
+                <span class="settings-menu-arrow">›</span>
+              </button>
+
+              <button class="settings-menu-item" type="button" data-settings-tab="appearance">
+                <span>◐</span>
+                <span>Appearance</span>
+                <span class="settings-menu-arrow">›</span>
+              </button>
+
+              <button class="settings-menu-item" type="button" data-settings-tab="help">
+                <span>?</span>
+                <span>Help</span>
+                <span class="settings-menu-arrow">›</span>
+              </button>
+            </nav>
+
+            <!-- VERIFICATION SUMMARY -->
+            <section class="settings-verification-card">
+              <div class="settings-verification-heading">
+                <span class="settings-verification-icon">◇</span>
+                <div>
+                  <small>Verification level</small>
+                  <strong>Verified student</strong>
+                </div>
+              </div>
+
+              <p>KNUST, Department of Computer Science, Class of 2025.</p>
+
+              <div class="settings-storage-heading">
+                <span>Storage</span>
+                <strong>142 MB / 2 GB</strong>
+              </div>
+
+              <div class="settings-storage-track">
+                <span></span>
+              </div>
+            </section>
+
+            <!-- MENTORSHIP STATUS -->
+            <a class="settings-mentee-card" href="./mentorship.html">
+              <span><i></i> Mentee: Active</span>
+              <strong>Manage</strong>
+            </a>
+
+          </aside>
+
+          <!-- SETTINGS PANELS -->
+          <div class="settings-panels">
+
+            <!-- ACCOUNT -->
+            <section class="settings-panel is-visible" id="settings-account"
+              data-settings-panel="account">
+
+              <div class="settings-panel-header">
+                <div>
+                  <h2>Account</h2>
+                  <p>Your KNUST email, handle and student status.</p>
+                </div>
+                <span class="settings-synced-badge">● SSO synced</span>
+              </div>
+
+              <div class="settings-panel-body">
+
+                <div class="settings-account-grid">
+
+                  <article class="settings-info-card" data-searchable>
+                    <div class="settings-card-heading">
+                      <span>Institutional email</span>
+                      <span class="settings-verified-badge">✓ Verified</span>
+                    </div>
+                    <strong class="settings-card-value">alex.morgan@st.knust.edu.gh</strong>
+                    <button class="button button--secondary" type="button"
+                      data-preview-action="email">
+                      Change
+                    </button>
+                    <p>Managed through your KNUST Google Workspace.</p>
+                  </article>
+
+                  <article class="settings-info-card" data-searchable>
+                    <div class="settings-card-heading">
+                      <span>Handle</span>
+                    </div>
+                    <small class="settings-profile-link">alumnilink.org/@alexmorgan</small>
+                    <strong class="settings-card-value">@alexmorgan</strong>
+                    <button class="button button--secondary" type="button"
+                      data-preview-action="handle">
+                      Edit handle
+                    </button>
+                    <p>Used in your profile link and for @mentions.</p>
+                  </article>
+
+                  <article class="settings-info-card" data-searchable>
+                    <div class="settings-card-heading">
+                      <span>Status</span>
+                    </div>
+                    <strong class="settings-card-value">Undergraduate Student</strong>
+                    <span class="settings-level-badge">L400</span>
+                    <button class="button button--primary settings-full-button" type="button"
+                      data-preview-action="alumni">
+                      Request alumni status <span>→</span>
+                    </button>
+                  </article>
+
+                  <article class="settings-info-card" data-searchable>
+                    <div class="settings-card-heading">
+                      <span>Verification</span>
+                    </div>
+                    <p class="settings-verification-detail">
+                      KNUST index<br>
+                      <strong>20849102</strong>
+                    </p>
+                    <p class="settings-verification-detail">
+                      Member since<br>
+                      <strong>September 14, 2021 (year 4)</strong>
+                    </p>
+                    <p class="settings-verification-detail">
+                      Academic standing<br>
+                      <strong>Good standing (verified)</strong>
+                    </p>
+                  </article>
+
+                </div>
+
+                <article class="settings-deactivate-card" data-searchable>
+                  <div>
+                    <h3>⚠ Deactivate profile</h3>
+                    <p>Hide your profile from the directory, or permanently delete your mentorship history.</p>
+                  </div>
+                  <button class="button button--danger" type="button"
+                    data-preview-action="deactivate">
+                    Deactivate
+                  </button>
+                </article>
+
+                <div class="settings-actions">
+                  <button class="button button--secondary" type="button"
+                    data-settings-discard>
+                    Discard changes
+                  </button>
+                  <button class="button button--primary" type="button"
+                    data-settings-save>
+                    Save Changes
+                  </button>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="settings-panel" id="settings-personal"
+              data-settings-panel="personal" hidden>
+              <div class="settings-panel-header">
+                <div>
+                  <h2>Personal info</h2>
+                  <p>Review your basic profile information.</p>
+                </div>
+              </div>
+
+              <div class="settings-panel-body">
+                <div class="settings-simple-card">
+                  <h3>Profile information</h3>
+                  <div class="settings-detail-row">
+                    <span>Full name</span>
+                    <strong>Alex Morgan</strong>
+                  </div>
+                  <div class="settings-detail-row">
+                    <span>Institution</span>
+                    <strong>Kwame Nkrumah University of Science and Technology</strong>
+                  </div>
+                  <div class="settings-detail-row">
+                    <span>Department</span>
+                    <strong>Computer Science</strong>
+                  </div>
+                  <div class="settings-detail-row">
+                    <span>Class</span>
+                    <strong>2025</strong>
+                  </div>
+                  <a class="button button--primary" href="./profile.html">
+                    Edit profile information
+                  </a>
+                  <p class="settings-helper-text">
+                    Your biography, skills and interests can be managed from your profile page.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- PRIVACY -->
+            <section class="settings-panel" id="settings-privacy"
+              data-settings-panel="privacy" hidden>
+              <div class="settings-panel-header">
+                <div>
+                  <h2>Privacy</h2>
+                  <p>Control how other members see and interact with your information.</p>
+                </div>
+              </div>
+
+              <div class="settings-panel-body">
+                <div class="settings-simple-card">
+                  <div class="settings-toggle-row" data-searchable>
+                    <div>
+                      <strong>Directory visibility</strong>
+                      <p>Allow other members to find your profile in the alumni directory.</p>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" checked data-preview-toggle>
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-toggle-row" data-searchable>
+                    <div>
+                      <strong>Mentorship requests</strong>
+                      <p>Allow other members to send you mentorship requests.</p>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" checked data-preview-toggle>
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-toggle-row" data-searchable>
+                    <div>
+                      <strong>Activity feed</strong>
+                      <p>Allow your activities to appear in the community feed.</p>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" checked data-preview-toggle>
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-toggle-row" data-searchable>
+                    <div>
+                      <strong>Public email</strong>
+                      <p>Choose whether your email address is visible on your profile.</p>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" data-preview-toggle>
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <p class="settings-helper-text">
+                    These privacy controls are temporary preview settings and are not saved to your account.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECURITY -->
+            <section class="settings-panel" id="settings-security"
+              data-settings-panel="security" hidden>
+              <div class="settings-panel-header">
+                <div>
+                  <h2>Security</h2>
+                  <p>Review your account security preferences.</p>
+                </div>
+                <span class="settings-off-badge">2FA off</span>
+              </div>
+
+              <div class="settings-panel-body">
+                <div class="settings-simple-card">
+                  <h3>Password</h3>
+                  <p class="settings-helper-text">
+                    Use at least 8 characters with uppercase, lowercase, and a number.
+                  </p>
+
+                  <form novalidate data-password-form>
+                    <div class="settings-password-error" hidden role="alert" data-password-error></div>
+                    <div class="settings-password-status" hidden role="status" data-password-status></div>
+
+                    <div class="settings-form-field">
+                      <label for="current-password">Current password</label>
+                      <div class="settings-password-wrap">
+                        <input id="current-password" name="currentPassword" type="password"
+                          autocomplete="current-password" required placeholder="Enter current password">
+                        <button class="settings-password-toggle" type="button" aria-pressed="false"
+                          aria-label="Show current password" data-toggle-password="current-password">Show</button>
+                      </div>
+                    </div>
+
+                    <div class="settings-form-field">
+                      <label for="new-password">New password</label>
+                      <div class="settings-password-wrap">
+                        <input id="new-password" name="newPassword" type="password"
+                          autocomplete="new-password" required minlength="8" placeholder="Enter new password">
+                        <button class="settings-password-toggle" type="button" aria-pressed="false"
+                          aria-label="Show new password" data-toggle-password="new-password">Show</button>
+                      </div>
+                    </div>
+
+                    <div class="settings-form-field">
+                      <label for="confirm-password">Confirm new password</label>
+                      <div class="settings-password-wrap">
+                        <input id="confirm-password" name="confirmPassword" type="password"
+                          autocomplete="new-password" required placeholder="Re-enter new password">
+                        <button class="settings-password-toggle" type="button" aria-pressed="false"
+                          aria-label="Show confirm password" data-toggle-password="confirm-password">Show</button>
+                      </div>
+                    </div>
+
+                    <div class="settings-password-actions">
+                      <button class="settings-btn settings-btn-primary" type="submit" data-password-submit>Update Password</button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="settings-simple-card settings-two-factor-card">
+                  <div>
+                    <h3>Two-factor authentication</h3>
+                    <p>Add another layer of protection to your account.</p>
+                  </div>
+                  <label class="settings-switch">
+                    <input type="checkbox" data-preview-toggle>
+                    <span></span>
+                  </label>
+                </div>
+
+                <p class="settings-helper-text">
+                  Security controls are preview-only. No password is collected or transmitted.
+                </p>
+              </div>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="settings-panel" id="settings-notifications"
+              data-settings-panel="notifications" hidden>
+              <div class="settings-panel-header">
+                <div>
+                  <h2>Notifications</h2>
+                  <p>Choose the types of updates you want to receive.</p>
+                </div>
+              </div>
+
+              <div class="settings-panel-body">
+                <div class="settings-simple-card">
+                  <div class="settings-toggle-row" data-searchable>
+                    <div>
+                      <strong>Messages</strong>
+                      <p>Receive updates when someone sends you a message.</p>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" checked data-preview-toggle>
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-toggle-row" data-searchable>
+                    <div>
+                      <strong>Connections</strong>
+                      <p>Receive updates about connection requests and new connections.</p>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" checked data-preview-toggle>
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-toggle-row" data-searchable>
+                    <div>
+                      <strong>Mentorship</strong>
+                      <p>Receive updates about mentorship requests and activities.</p>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" checked data-preview-toggle>
+                      <span></span>
+                    </label>
+                  </div>
+
+                  <div class="settings-toggle-row" data-searchable>
+                    <div>
+                      <strong>Opportunities</strong>
+                      <p>Receive updates about jobs, internships and events.</p>
+                    </div>
+                    <label class="settings-switch">
+                      <input type="checkbox" checked data-preview-toggle>
+                      <span></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- APPEARANCE -->
+            <section class="settings-panel" id="settings-appearance"
+              data-settings-panel="appearance" hidden>
+              <div class="settings-panel-header">
+                <div>
+                  <h2>Appearance</h2>
+                  <p>Adjust how the Settings page looks.</p>
+                </div>
+              </div>
+
+              <div class="settings-panel-body">
+                <div class="settings-simple-card">
+                  <h3>Display density</h3>
+                  <p>Choose the amount of space between elements.</p>
+
+                  <div class="settings-choice-group">
+                    <label>
+                      <input type="radio" name="display-density" value="comfortable" checked>
+                      <span>
+                        <strong>Comfortable</strong>
+                        <small>More spacing between sections.</small>
+                      </span>
+                    </label>
+
+                    <label>
+                      <input type="radio" name="display-density" value="compact">
+                      <span>
+                        <strong>Compact</strong>
+                        <small>Less spacing between sections.</small>
+                      </span>
+                    </label>
+                  </div>
+
+                  <h3 class="settings-subheading">Contrast</h3>
+                  <div class="settings-choice-group">
+                    <label>
+                      <input type="radio" name="display-contrast" value="normal" checked>
+                      <span>
+                        <strong>Normal contrast</strong>
+                        <small>Use the standard Settings appearance.</small>
+                      </span>
+                    </label>
+
+                    <label>
+                      <input type="radio" name="display-contrast" value="high">
+                      <span>
+                        <strong>High contrast</strong>
+                        <small>Increase contrast within this page.</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- HELP -->
+            <section class="settings-panel" id="settings-help"
+              data-settings-panel="help" hidden>
+              <div class="settings-panel-header">
+                <div>
+                  <h2>Help</h2>
+                  <p>Find assistance with your AlumniLink account.</p>
+                </div>
+              </div>
+
+              <div class="settings-panel-body">
+                <div class="settings-simple-card">
+                  <h3>Need assistance?</h3>
+                  <p>
+                    If you need help with your student account, institutional verification
+                    or access to AlumniLink, contact the appropriate KNUST support office.
+                  </p>
+
+                  <div class="settings-help-links">
+                    <a href="./profile.html">Manage your profile →</a>
+                    <a href="./notifications.html">View notifications →</a>
+                    <a href="./mentorship.html">Visit mentorship →</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SEARCH EMPTY STATE -->
+            <div class="settings-search-empty" data-settings-empty hidden>
+              <h3>No matching settings found</h3>
+              <p>Try another search term.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <p class="settings-live-message" role="status" aria-live="polite"
+          data-settings-live></p>
+
+      </main>
+
+      <!-- MOBILE NAVIGATION -->
+      <nav class="mobile-nav" aria-label="Mobile authenticated navigation">
+        <a class="mobile-nav__link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Home</span></a>
+        <a class="mobile-nav__link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore</span></a>
+        <a class="mobile-nav__link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentors</span></a>
+        <a class="mobile-nav__link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span></a>
+        <a class="mobile-nav__link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>Profile</span></a>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- PREVIEW CONFIRMATION DIALOG -->
+  <dialog class="dialog settings-dialog" data-settings-dialog>
+    <div class="settings-dialog-content">
+      <h2 data-dialog-title>Confirm action</h2>
+      <p data-dialog-message>This action is only a preview.</p>
+      <div class="settings-dialog-actions">
+        <button class="button button--secondary" type="button"
+          data-dialog-cancel>
+          Cancel
+        </button>
+        <button class="button button--primary" type="button"
+          data-dialog-confirm>
+          Continue
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/utils.js"></script>
+  <script src="../js/api-client.js"></script>
+  <script src="../js/services/settings-service.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/settings.js"></script>
+</body>
+</html>

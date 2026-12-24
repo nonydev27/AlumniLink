@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Stay updated with your AlumniLink notifications and activities.">
+    <title>Notifications | AlumniLink</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+  </head>
+  <body class="notifications-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="primary-navigation" data-sidebar aria-label="Primary navigation">
+        <div class="sidebar__header">
+          <a class="brand" href="../index.html" aria-label="AlumniLink home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"></path>
+                <path d="M6.5 10v5.5c0 1.7 2.5 3.5 5.5 3.5s5.5-1.8 5.5-3.5V10"></path>
+              </svg>
+            </span>
+            <span>Alumni<span class="brand__accent">Link</span></span>
+          </a>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Authenticated pages">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a></li>
+            <li><a class="nav-link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore Directory</span></a></li>
+            <li><a class="nav-link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentorship</span></a></li>
+            <li><a class="nav-link" href="./opportunities.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"></path></svg><span>Opportunities</span></a></li>
+            <li><a class="nav-link" href="./connections.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2"></circle><path d="M3 20c.4-4 2.2-6 5-6s4.6 2 5 6M14 14c3.5 0 5.2 2 5.5 5"></path></svg><span>My Connections</span></a></li>
+            <li><a class="nav-link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span><span class="nav-link__badge" aria-label="3 unread messages">3</span></a></li>
+            <li><a class="nav-link" href="./notifications.html" data-nav-link aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span>Notifications</span><span class="nav-link__badge" aria-label="5 unread notifications">5</span></a></li>
+            <li><a class="nav-link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>My Profile</span></a></li>
+            <li><a class="nav-link" href="./settings.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg><span>Settings</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__footer">
+          <a class="user-control" href="./profile.html" aria-label="Alex Morgan profile page">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span class="user-control__text">
+              <span class="user-control__name">Alex Morgan</span>
+              <span class="user-control__meta">Final Year CS · KNUST</span>
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-sidebar-backdrop></button>
+
+      <div class="app-main">
+        <header class="topbar notifications-topbar">
+          <button class="icon-button topbar__menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-button>
+            <span class="visually-hidden" data-menu-label>Open navigation</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <nav class="notifications-breadcrumb" aria-label="Breadcrumb">
+            <a href="./dashboard.html">Dashboard</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Notifications</span>
+          </nav>
+          <label class="search topbar__search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+            <span class="visually-hidden">Search notifications by title, sender, or keyword</span>
+            <input type="search" placeholder="Search notifications, updates, alumni..." data-global-search>
+          </label>
+          <div class="topbar__actions">
+            <span class="role-badge"><span class="role-badge__dot" aria-hidden="true">●</span>Student View (KNUST)</span>
+            <a class="icon-button notification-button" href="./notifications.html" aria-label="Notifications, 5 unread" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            </a>
+            <div class="profile-dropdown-container" data-profile-dropdown>
+              <button class="icon-button topbar__profile" type="button" aria-label="Open Alex Morgan profile menu" aria-haspopup="menu" aria-expanded="false" data-profile-dropdown-toggle>
+                <span class="avatar" aria-hidden="true">AM</span>
+              </button>
+              <div class="profile-dropdown-menu" role="menu" hidden data-profile-dropdown-menu>
+                <div class="profile-dropdown-header">
+                  <span class="profile-dropdown-name">Alex Morgan</span>
+                  <span class="profile-dropdown-meta">alex.morgan@knust.edu.gh</span>
+                </div>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <a href="./profile.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg>
+                  <span>View Profile</span>
+                </a>
+                <a href="./settings.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg>
+                  <span>Account Settings</span>
+                </a>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <button type="button" class="profile-dropdown-item profile-dropdown-item--danger" role="menuitem" data-dropdown-item data-sign-out-button>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content notifications-content" id="main-content" tabindex="-1">
+          <p class="notification-preview-notice">
+            <strong>Illustrative local preview:</strong>
+            Notifications and activity shown here are fictional sample data.
+            Actions only change this page until it is reloaded; nothing is sent
+            or saved to a service.
+          </p>
+
+          <section class="notifications-intro" aria-labelledby="notifications-title">
+            <div class="page-heading">
+              <h1 id="notifications-title">Notifications</h1>
+              <p>Stay updated with what's happening across your AlumniLink community.</p>
+            </div>
+          </section>
+
+          <section class="notification-summary" aria-label="Notification summary">
+            <article class="notification-summary__card">
+              <h2>Total Notifications</h2>
+              <p class="notification-summary__number" data-total-count>8</p>
+            </article>
+
+            <article class="notification-summary__card">
+              <h2>Unread Notifications</h2>
+              <p class="notification-summary__number" data-unread-count>5</p>
+            </article>
+          </section>
+
+          <section class="notification-toolbar" aria-label="Notification actions">
+            <div>
+              <h2>All Notifications</h2>
+              <p>Manage your latest updates and activities.</p>
+            </div>
+
+            <button type="button" data-mark-all-read>
+              Mark All as Read
+            </button>
+          </section>
+
+          <div class="notification-tabs" role="group" aria-label="Filter notifications">
+            <button type="button" class="active" aria-pressed="true" data-notification-filter="all">All</button>
+            <button type="button" aria-pressed="false" data-notification-filter="unread">Unread</button>
+            <button type="button" aria-pressed="false" data-notification-filter="connections">Connections</button>
+            <button type="button" aria-pressed="false" data-notification-filter="mentorship">Mentorship</button>
+            <button type="button" aria-pressed="false" data-notification-filter="messages">Messages</button>
+            <button type="button" aria-pressed="false" data-notification-filter="opportunities">Opportunities</button>
+          </div>
+
+          <section aria-labelledby="today-notifications-title">
+            <h2 class="notification-section-title" id="today-notifications-title">Today</h2>
+
+            <div class="notification-list" data-today-notifications>
+              <article class="notification-card unread" data-notification data-notification-id="notif-1" data-category="connections" data-unread="true">
+                <div class="notification-card__icon" aria-hidden="true">👥</div>
+                <div class="notification-card__content">
+                  <h3>New Connection Request</h3>
+                  <p><strong>Akosua Agyeman</strong> sent you a connection request. Connect and grow your professional network.</p>
+                  <p class="notification-card__time">10 minutes ago</p>
+                  <div class="notification-card__actions">
+                    <button type="button" data-notification-action="accept">Accept Request</button>
+                    <button type="button" data-notification-action="decline">Decline</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="notification-card unread" data-notification data-notification-id="notif-2" data-category="messages" data-unread="true">
+                <div class="notification-card__icon" aria-hidden="true">✉</div>
+                <div class="notification-card__content">
+                  <h3>New Message</h3>
+                  <p><strong>Kwame Mensah</strong> sent you a message. You have a new conversation waiting.</p>
+                  <p class="notification-card__time">35 minutes ago</p>
+                  <div class="notification-card__actions">
+                    <button type="button" data-notification-action="view">View Message</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="notification-card unread" data-notification data-notification-id="notif-3" data-category="mentorship" data-unread="true">
+                <div class="notification-card__icon" aria-hidden="true">★</div>
+                <div class="notification-card__content">
+                  <h3>Mentorship Session Confirmed</h3>
+                  <p>Your mentorship session with <strong>Daniel Owusu</strong> has been confirmed.</p>
+                  <p class="notification-card__time">1 hour ago</p>
+                  <div class="notification-card__actions">
+                    <button type="button" data-notification-action="view">View Session</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="notification-card unread" data-notification data-notification-id="notif-4" data-category="opportunities" data-unread="true">
+                <div class="notification-card__icon" aria-hidden="true">💼</div>
+                <div class="notification-card__content">
+                  <h3>New Opportunity for You</h3>
+                  <p>A new opportunity in <strong>Software Engineering</strong> may match your interests.</p>
+                  <p class="notification-card__time">2 hours ago</p>
+                  <div class="notification-card__actions">
+                    <button type="button" data-notification-action="view">Explore Opportunity</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section aria-labelledby="earlier-notifications-title">
+            <h2 class="notification-section-title" id="earlier-notifications-title">Earlier This Week</h2>
+
+            <div class="notification-list" data-earlier-notifications>
+              <article class="notification-card unread" data-notification data-notification-id="notif-5" data-category="connections" data-unread="true">
+                <div class="notification-card__icon" aria-hidden="true">👤</div>
+                <div class="notification-card__content">
+                  <h3>Profile Activity</h3>
+                  <p><strong>Michael Asare</strong> viewed your professional profile.</p>
+                  <p class="notification-card__time">Yesterday</p>
+                </div>
+              </article>
+
+              <article class="notification-card" data-notification data-notification-id="notif-6" data-category="mentorship" data-unread="false">
+                <div class="notification-card__icon" aria-hidden="true">📚</div>
+                <div class="notification-card__content">
+                  <h3>Research Update</h3>
+                  <p><strong>Kofi Boateng</strong> shared a new research update with the alumni community.</p>
+                  <p class="notification-card__time">2 days ago</p>
+                </div>
+              </article>
+
+              <article class="notification-card" data-notification data-notification-id="notif-7" data-category="connections" data-unread="false">
+                <div class="notification-card__icon" aria-hidden="true">🎓</div>
+                <div class="notification-card__content">
+                  <h3>Alumni Community Event</h3>
+                  <p>A new alumni networking event has been announced.</p>
+                  <p class="notification-card__time">3 days ago</p>
+                </div>
+              </article>
+
+              <article class="notification-card" data-notification data-notification-id="notif-8" data-category="opportunities" data-unread="false">
+                <div class="notification-card__icon" aria-hidden="true">🏆</div>
+                <div class="notification-card__content">
+                  <h3>Opportunity Endorsement</h3>
+                  <p>Your profile received a new professional endorsement.</p>
+                  <p class="notification-card__time">4 days ago</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <p class="notification-empty" data-notification-empty hidden>
+            No notifications found in this category.
+          </p>
+
+          <p class="notification-feedback" role="status" aria-live="polite" data-notification-feedback></p>
+
+          <section class="notification-preferences" aria-labelledby="notification-preferences-title">
+            <h2 id="notification-preferences-title">Manage Notification Preferences</h2>
+            <p>Choose how you would like to stay informed about your AlumniLink activities.</p>
+
+            <label>
+              <input type="checkbox" checked>
+              Connection requests and updates
+            </label>
+
+            <label>
+              <input type="checkbox" checked>
+              Mentorship updates
+            </label>
+
+            <label>
+              <input type="checkbox" checked>
+              Messages and conversations
+            </label>
+
+            <label>
+              <input type="checkbox" checked>
+              Opportunities and announcements
+            </label>
+          </section>
+        </main>
+
+        <nav class="mobile-nav" aria-label="Mobile authenticated navigation">
+          <a class="mobile-nav__link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Home</span></a>
+          <a class="mobile-nav__link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore</span></a>
+          <a class="mobile-nav__link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentors</span></a>
+          <a class="mobile-nav__link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span></a>
+          <a class="mobile-nav__link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>Profile</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/api-client.js"></script>
+    <script src="../js/sample-data.js"></script>
+    <script src="../js/user-context.js"></script>
+    <script src="../js/services/notifications-service.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/notifications.js"></script>
+  </body>
+</html>

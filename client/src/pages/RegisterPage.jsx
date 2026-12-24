@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, GraduationCap } from 'lucide-react';
 import studentsImg from '../assets/auth-students.jpg';
@@ -16,7 +16,6 @@ export default function RegisterPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Register attempt:', { fullName, email, password, confirmPassword, agreedToTerms });
     navigate('/onboarding');
   };
 

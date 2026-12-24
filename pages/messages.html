@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Illustrative AlumniLink direct messages preview">
+    <title>Messages | AlumniLink</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/messages.css">
+  </head>
+  <body class="messages-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="primary-navigation" data-sidebar aria-label="Primary navigation">
+        <div class="sidebar__header">
+          <a class="brand" href="../index.html" aria-label="AlumniLink home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"></path>
+                <path d="M6.5 10v5.5c0 1.7 2.5 3.5 5.5 3.5s5.5-1.8 5.5-3.5V10"></path>
+              </svg>
+            </span>
+            <span>Alumni<span class="brand__accent">Link</span></span>
+          </a>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Authenticated pages">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a></li>
+            <li><a class="nav-link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore Directory</span></a></li>
+            <li><a class="nav-link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentorship</span></a></li>
+            <li><a class="nav-link" href="./opportunities.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"></path></svg><span>Opportunities</span></a></li>
+            <li><a class="nav-link" href="./connections.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2"></circle><path d="M3 20c.4-4 2.2-6 5-6s4.6 2 5 6M14 14c3.5 0 5.2 2 5.5 5"></path></svg><span>My Connections</span></a></li>
+            <li><a class="nav-link" href="./messages.html" data-nav-link aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span><span class="nav-link__badge" aria-label="3 unread messages">3</span></a></li>
+            <li><a class="nav-link" href="./notifications.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span>Notifications</span><span class="nav-link__badge" aria-label="5 unread notifications">5</span></a></li>
+            <li><a class="nav-link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>My Profile</span></a></li>
+            <li><a class="nav-link" href="./settings.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg><span>Settings</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__footer">
+          <button class="user-control" type="button" aria-label="Account preview for Alex Morgan" data-preview-action data-preview-title="Account menu preview" data-preview-message="Account controls are not connected in this frontend preview.">
+          <a class="user-control" href="./profile.html" aria-label="Alex Morgan profile page">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span class="user-control__text">
+              <span class="user-control__name">Alex Morgan</span>
+              <span class="user-control__meta">Final Year CS · KNUST</span>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-sidebar-backdrop></button>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button class="icon-button topbar__menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-button>
+            <span class="visually-hidden" data-menu-label>Open navigation</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <label class="search topbar__search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+            <span class="visually-hidden">Search conversations and messages</span>
+            <input type="search" placeholder="Search conversations and messages..." data-global-search>
+          </label>
+          <div class="topbar__actions">
+            <span class="role-badge"><span class="role-badge__dot" aria-hidden="true">●</span><span>Student View (KNUST)</span></span>
+            <a class="icon-button notification-button" href="./notifications.html" aria-label="Notifications, 5 unread">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            </a>
+            <div class="profile-dropdown-container" data-profile-dropdown>
+              <button class="icon-button topbar__profile" type="button" aria-label="Open Alex Morgan profile menu" aria-haspopup="menu" aria-expanded="false" data-profile-dropdown-toggle>
+                <span class="avatar" aria-hidden="true">AM</span>
+              </button>
+              <div class="profile-dropdown-menu" role="menu" hidden data-profile-dropdown-menu>
+                <div class="profile-dropdown-header">
+                  <span class="profile-dropdown-name">Alex Morgan</span>
+                  <span class="profile-dropdown-meta">alex.morgan@knust.edu.gh</span>
+                </div>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <a href="./profile.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg>
+                  <span>View Profile</span>
+                </a>
+                <a href="./settings.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg>
+                  <span>Account Settings</span>
+                </a>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <button type="button" class="profile-dropdown-item profile-dropdown-item--danger" role="menuitem" data-dropdown-item data-sign-out-button>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content messages-content" id="main-content">
+          <p class="messages-preview-notice">
+            <strong>Illustrative preview:</strong> conversations are sample data. Messages you add remain in this page only until reload; no message, attachment, call, or AI service is connected.
+          </p>
+
+          <div class="messages-workspace" data-messages-workspace data-mobile-view="both">
+            <section class="conversation-panel" aria-labelledby="conversation-title" data-conversation-panel>
+              <header class="conversation-panel__header">
+                <div class="conversation-panel__title-row">
+                  <div>
+                    <h1 id="conversation-title">Direct Messages</h1>
+                    <p class="conversation-panel__subtitle"><span data-active-conversation-count>8</span> conversations</p>
+                  </div>
+                  <button class="icon-button" type="button" aria-label="Start a new sample conversation" data-new-message>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                  </button>
+                </div>
+                <div class="conversation-panel__bulk-actions">
+                  <button class="button button--secondary mark-all-read" type="button" aria-disabled="false" data-mark-all-read>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>
+                    <span>Mark all as read</span>
+                  </button>
+                </div>
+
+                <div class="conversation-search-row">
+                  <label class="search conversation-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                    <span class="visually-hidden">Search conversations</span>
+                    <input type="search" placeholder="Search conversations..." data-conversation-search>
+                  </label>
+                  <button class="icon-button filter-button" type="button" aria-label="Show conversation filters" aria-controls="conversation-filter-panel" aria-expanded="false" data-filter-toggle>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+                  </button>
+                </div>
+
+                <form class="conversation-filter-panel" id="conversation-filter-panel" hidden data-filter-panel>
+                  <label class="filter-field">
+                    <span>Contact type</span>
+                    <select data-contact-filter>
+                      <option value="all">All contacts</option>
+                      <option value="mentor">Mentors</option>
+                      <option value="alumni">Other alumni</option>
+                      <option value="student">Students</option>
+                    </select>
+                  </label>
+                  <label class="filter-checkbox">
+                    <input type="checkbox" data-online-filter>
+                    <span>Active now</span>
+                  </label>
+                  <button class="button button--secondary filter-reset" type="reset" data-filter-reset>Clear filters</button>
+                </form>
+
+                <div class="conversation-tabs" role="tablist" aria-label="Filter conversations" data-conversation-tabs>
+                  <button type="button" role="tab" id="conversation-tab-all" aria-controls="conversation-list-panel" aria-selected="true" tabindex="0" data-tab="all">All <span data-count-all>8</span></button>
+                  <button type="button" role="tab" id="conversation-tab-unread" aria-controls="conversation-list-panel" aria-selected="false" tabindex="-1" data-tab="unread">Unread <span data-count-unread>3</span></button>
+                  <button type="button" role="tab" id="conversation-tab-mentors" aria-controls="conversation-list-panel" aria-selected="false" tabindex="-1" data-tab="mentors">Mentors <span data-count-mentors>4</span></button>
+                  <button type="button" role="tab" id="conversation-tab-archived" aria-controls="conversation-list-panel" aria-selected="false" tabindex="-1" data-tab="archived">Archived <span data-count-archived>2</span></button>
+                </div>
+              </header>
+
+              <div class="conversation-list-scroll" id="conversation-list-panel" role="tabpanel" aria-labelledby="conversation-tab-all" tabindex="0" data-conversation-list-panel>
+                <ul class="conversation-list" aria-label="Conversations" data-conversation-list></ul>
+                <div class="conversation-empty" hidden data-conversation-empty>
+                  <h2>No conversations found</h2>
+                  <p>Try a different search or clear the conversation filters.</p>
+                  <button class="button button--secondary" type="button" data-clear-search>Clear search and filters</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="chat-panel" aria-labelledby="active-contact-name" data-chat-panel>
+              <header class="chat-header">
+                <button class="back-to-conversations" type="button" data-back-to-conversations>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                  <span>Back to conversations</span>
+                </button>
+                <span class="avatar chat-header__avatar" aria-hidden="true" data-active-avatar>KM</span>
+                <div class="chat-header__identity">
+                  <h2 id="active-contact-name" data-active-name>Kwame Mensah</h2>
+                  <div class="chat-header__badges">
+                    <span class="contact-badge" data-active-badge>Alumni mentor</span>
+                    <span class="verified-label" data-verified-label>Verified alumni</span>
+                  </div>
+                  <p class="chat-header__role" data-active-role>Senior Full-Stack Engineer · Paystack</p>
+                  <p class="presence-label"><span class="presence-dot" aria-hidden="true"></span><span data-active-presence>Active now · Accra</span></p>
+                </div>
+                <div class="chat-header__actions" aria-label="Conversation actions">
+                  <button class="icon-button" type="button" aria-label="Start a sample voice call" data-header-action="voice">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a14 14 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 6a2 2 0 0 1 2-2Z"></path></svg>
+                  </button>
+                  <button class="icon-button" type="button" aria-label="Start a sample video call" data-header-action="video">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="m16 10 5-3v10l-5-3"></path></svg>
+                  </button>
+                  <button class="icon-button" type="button" aria-label="Search in this conversation" aria-expanded="false" aria-controls="thread-search-panel" data-thread-search-toggle>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                  </button>
+                  <button class="icon-button" type="button" aria-label="Show contact details" aria-expanded="false" aria-controls="contact-info-panel" data-contact-info-toggle>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+                  </button>
+                  <button class="icon-button" type="button" aria-label="More conversation options" aria-expanded="false" aria-controls="conversation-more-actions" data-more-toggle>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>
+                  </button>
+                </div>
+              </header>
+
+              <div class="chat-utility-panels">
+                <form class="thread-search-panel" id="thread-search-panel" hidden data-thread-search-panel>
+                  <label class="search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                    <span class="visually-hidden">Search messages in this conversation</span>
+                    <input type="search" placeholder="Find in this conversation..." data-thread-search>
+                  </label>
+                  <span class="thread-search-count" aria-live="polite" data-thread-search-count></span>
+                  <button class="icon-button" type="button" aria-label="Close conversation search" data-thread-search-close>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                  </button>
+                </form>
+
+                <aside class="contact-info-panel" id="contact-info-panel" aria-label="Contact details" hidden data-contact-info>
+                  <div>
+                    <strong data-info-name>Kwame Mensah</strong>
+                    <p data-info-details>Senior Full-Stack Engineer · Paystack · KNUST Computer Science, 2019</p>
+                  </div>
+                  <button class="icon-button" type="button" aria-label="Close contact details" data-contact-info-close>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                  </button>
+                </aside>
+
+                <div class="conversation-more-actions" id="conversation-more-actions" role="group" aria-label="More conversation options" hidden data-more-actions>
+                  <button type="button" data-conversation-action="unread">Mark as unread</button>
+                  <button type="button" data-conversation-action="archive">Archive conversation</button>
+                  <button type="button" data-conversation-action="report">Report conversation (preview)</button>
+                </div>
+              </div>
+
+              <div class="chat-thread">
+                <div class="message-log" role="log" aria-label="Message history" aria-live="off" aria-relevant="additions" data-message-log></div>
+                <div class="thread-search-empty" hidden data-thread-search-empty>
+                  <p>No messages match that search.</p>
+                </div>
+              </div>
+
+              <div class="suggested-replies" aria-label="Suggested replies" data-suggested-replies>
+                <span class="suggested-replies__label">Suggested replies</span>
+                <div class="suggested-replies__list" data-reply-list></div>
+              </div>
+
+              <form class="message-composer" data-message-form>
+                <div class="coaching-controls">
+                  <button class="coaching-toggle" type="button" aria-expanded="false" aria-controls="message-coaching-panel" data-coaching-toggle>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"></path></svg>
+                    <span>AI message coaching · sample</span>
+                  </button>
+                  <div class="coaching-panel" id="message-coaching-panel" hidden data-coaching-panel>
+                    <div>
+                      <strong>Illustrative coaching tip</strong>
+                      <p>Try one clear question and a brief sentence of context. This fixed example is not generated by an AI service.</p>
+                    </div>
+                    <button class="button button--secondary" type="button" data-use-coaching-tip>Use sample opening</button>
+                    <button class="icon-button" type="button" aria-label="Dismiss message coaching tip" data-dismiss-coaching>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <label class="visually-hidden" for="message-draft" data-composer-label>Write a message</label>
+                <textarea id="message-draft" rows="2" placeholder="Write a message..." data-message-draft></textarea>
+
+                <!-- Attachment Draft Preview Chip/Bar -->
+                <div class="composer-attachment-bar" id="composer-attachment-bar" hidden data-composer-attachment-bar>
+                  <div class="composer-attachment-bar__content">
+                    <span class="composer-attachment-bar__icon" data-attachment-icon aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                    </span>
+                    <div class="composer-attachment-bar__thumb" data-attachment-thumb hidden>
+                      <img src="" alt="Selected image thumbnail" data-attachment-thumb-img />
+                    </div>
+                    <div class="composer-attachment-bar__details">
+                      <strong class="composer-attachment-bar__name" data-attachment-name></strong>
+                      <span class="composer-attachment-bar__meta" data-attachment-meta></span>
+                    </div>
+                  </div>
+                  <button class="icon-button composer-attachment-bar__remove" type="button" aria-label="Remove attachment" data-composer-attachment-remove>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                  </button>
+                </div>
+
+                <!-- Hidden file input for attachment -->
+                <input type="file" id="composer-file-input" class="visually-hidden" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp" data-composer-file-input aria-hidden="true" tabindex="-1" />
+
+                <div class="composer-toolbar">
+                  <div class="composer-tools" aria-label="Message tools">
+                    <button class="icon-button" type="button" aria-label="Attach a sample file" data-composer-action="attachment">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12.5 7.2-7.2a3.5 3.5 0 0 1 5 5L10 20.5a5 5 0 0 1-7.1-7.1L13 3.3"></path></svg>
+                    </button>
+                    <button class="icon-button" type="button" aria-label="Add an emoji" aria-expanded="false" aria-controls="emoji-picker" data-emoji-toggle>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.3 2 4 2 4-2 4-2M9 9h.01M15 9h.01"></path></svg>
+                    </button>
+                    <button class="icon-button" type="button" aria-label="Insert a code block" data-composer-action="code">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"></path></svg>
+                    </button>
+                    <div class="emoji-picker" id="emoji-picker" hidden data-emoji-picker>
+                      <button type="button" aria-label="Insert smiling face" data-emoji="🙂">🙂</button>
+                      <button type="button" aria-label="Insert thumbs up" data-emoji="👍">👍</button>
+                      <button type="button" aria-label="Insert thank you hands" data-emoji="🙏">🙏</button>
+                    </div>
+                  </div>
+                  <p class="composer-hint">Enter to send · Shift + Enter for a new line</p>
+                  <button class="button button--primary send-button" type="submit">
+                    <span>Send</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.2-7.3L3 10.5 21 3Z"></path><path d="M10.3 13.7 15 9"></path></svg>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+          <p class="visually-hidden" aria-live="polite" data-message-status></p>
+        </main>
+
+        <nav class="mobile-nav" aria-label="Mobile authenticated navigation">
+          <a class="mobile-nav__link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Home</span></a>
+          <a class="mobile-nav__link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore</span></a>
+          <a class="mobile-nav__link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentors</span></a>
+          <a class="mobile-nav__link" href="./messages.html" aria-current="page" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span></a>
+          <a class="mobile-nav__link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>Profile</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <dialog class="messages-dialog" aria-labelledby="messages-dialog-title" aria-describedby="messages-dialog-message" data-preview-dialog>
+      <div class="messages-dialog__header">
+        <h2 id="messages-dialog-title" data-dialog-title>Preview</h2>
+        <button class="icon-button" type="button" aria-label="Close dialog" data-dialog-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <p id="messages-dialog-message" data-dialog-message></p>
+      <form method="dialog" class="messages-dialog__actions">
+        <button class="button button--primary" type="submit">Close</button>
+      </form>
+    </dialog>
+
+    <dialog class="messages-dialog" aria-labelledby="new-message-title" data-new-message-dialog>
+      <div class="messages-dialog__header">
+        <h2 id="new-message-title">New sample conversation</h2>
+        <button class="icon-button" type="button" aria-label="Close new conversation dialog" data-new-message-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <p>Choose an existing illustrative conversation to open. Starting a conversation with a real person is not available in this preview.</p>
+      <form data-new-message-form>
+        <label class="filter-field">
+          <span>Choose a contact</span>
+          <select required data-new-message-contact></select>
+        </label>
+        <div class="messages-dialog__actions">
+          <button class="button button--secondary" type="button" data-new-message-close>Cancel</button>
+          <button class="button button--primary" type="submit">Open conversation</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Document Attachment Viewer Dialog -->
+    <!-- Document & File Attachment Viewer Dialog -->
+    <dialog class="messages-dialog attachment-viewer-dialog" aria-labelledby="attachment-viewer-title" data-attachment-viewer-dialog>
+      <div class="messages-dialog__header">
+        <h2 id="attachment-viewer-title" data-attachment-viewer-title>Attachment Details</h2>
+        <button class="icon-button" type="button" aria-label="Close attachment viewer" data-attachment-viewer-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="attachment-viewer__body" data-attachment-viewer-body>
+        <div class="attachment-viewer__card">
+          <span class="attachment-viewer__icon" data-attachment-viewer-icon>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+          </span>
+          <div class="attachment-viewer__info">
+            <strong data-attachment-viewer-name></strong>
+            <span data-attachment-viewer-meta></span>
+          </div>
+        </div>
+        <p class="attachment-viewer__notice" data-attachment-viewer-notice>This is a local attachment preview. In offline mode, sample files are handled in your browser session and prepared for backend submission.</p>
+
+        <!-- Embedded PDF Viewer Container -->
+        <div class="attachment-viewer__pdf-container" data-pdf-container hidden>
+          <iframe class="attachment-viewer__pdf-frame" data-pdf-frame title="PDF preview"></iframe>
+        </div>
+
+        <!-- Embedded Text File Preview Container -->
+        <div class="attachment-viewer__text-container" data-text-container hidden>
+          <div class="attachment-viewer__text-header">
+            <span>File Content Preview</span>
+          </div>
+          <pre class="attachment-viewer__text-preview"><code data-text-preview-code></code></pre>
+        </div>
+
+        <!-- Unsupported Preview Notice (for DOC/DOCX) -->
+        <div class="attachment-viewer__unsupported-notice" data-unsupported-notice hidden>
+          <div class="unsupported-notice__header">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <strong>In-Browser Preview Unavailable</strong>
+          </div>
+          <p>Word documents (.doc/.docx) cannot be rendered natively inside the browser without third-party cloud conversion services. The file is intact; you can download it below to view in your desktop application.</p>
+        </div>
+
+        <p class="attachment-viewer__notice" data-attachment-viewer-notice>This preview is generated within your active browser session.</p>
+      </div>
+      <div class="messages-dialog__actions">
+        <a class="button button--secondary" href="#" target="_blank" rel="noopener" data-attachment-viewer-open-external hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"></path></svg>
+          <span>Open Full Preview</span>
+        </a>
+        <button class="button button--secondary" type="button" data-attachment-viewer-download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+          <span>Download</span>
+        </button>
+        <button class="button button--primary" type="button" data-attachment-viewer-close>Close</button>
+      </div>
+    </dialog>
+
+    <!-- Image Lightbox Dialog -->
+    <dialog class="messages-dialog lightbox-dialog" aria-labelledby="lightbox-title" data-image-lightbox-dialog>
+      <div class="messages-dialog__header">
+        <h2 id="lightbox-title" data-lightbox-title>Image Preview</h2>
+        <button class="icon-button" type="button" aria-label="Close image preview" data-lightbox-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="lightbox-dialog__content">
+        <img src="" alt="Enlarged attachment preview" data-lightbox-image />
+        <p class="lightbox-dialog__meta" data-lightbox-meta></p>
+      </div>
+      <div class="messages-dialog__actions">
+        <button class="button button--primary" type="button" data-lightbox-close>Close</button>
+      </div>
+    </dialog>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/api-client.js"></script>
+    <script src="../js/sample-data.js"></script>
+    <script src="../js/user-context.js"></script>
+    <script src="../js/services/messages-service.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/messages.js"></script>
+  </body>
+</html>

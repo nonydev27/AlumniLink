@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your AlumniLink network and connection requests.">
+    <title>My Network | AlumniLink</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/connections.css">
+  </head>
+  <body class="connections-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="primary-navigation" data-sidebar aria-label="Primary navigation">
+        <div class="sidebar__header">
+          <a class="brand" href="../index.html" aria-label="AlumniLink home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"></path>
+                <path d="M6.5 10v5.5c0 1.7 2.5 3.5 5.5 3.5s5.5-1.8 5.5-3.5V10"></path>
+              </svg>
+            </span>
+            <span>Alumni<span class="brand__accent">Link</span></span>
+          </a>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Authenticated pages">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a></li>
+            <li><a class="nav-link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore Directory</span></a></li>
+            <li><a class="nav-link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentorship</span></a></li>
+            <li><a class="nav-link" href="./opportunities.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"></path></svg><span>Opportunities</span></a></li>
+            <li><a class="nav-link" href="./connections.html" data-nav-link aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2"></circle><path d="M3 20c.4-4 2.2-6 5-6s4.6 2 5 6M14 14c3.5 0 5.2 2 5.5 5"></path></svg><span>My Connections</span></a></li>
+            <li><a class="nav-link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span><span class="nav-link__badge" aria-label="3 unread messages">3</span></a></li>
+            <li><a class="nav-link" href="./notifications.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span>Notifications</span><span class="nav-link__badge" aria-label="5 unread notifications">5</span></a></li>
+            <li><a class="nav-link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>My Profile</span></a></li>
+            <li><a class="nav-link" href="./settings.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg><span>Settings</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__footer">
+          <a class="user-control" href="./profile.html" aria-label="Alex Morgan profile page">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span class="user-control__text">
+              <span class="user-control__name">Alex Morgan</span>
+              <span class="user-control__meta">Final Year CS · KNUST</span>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-sidebar-backdrop></button>
+
+      <div class="app-main">
+        <header class="topbar connections-topbar">
+          <button class="icon-button topbar__menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-button>
+            <span class="visually-hidden" data-menu-label>Open navigation</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <nav class="connections-breadcrumb" aria-label="Breadcrumb">
+            <a href="./dashboard.html">Dashboard</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">My Network</span>
+          </nav>
+          <label class="search topbar__search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+            <span class="visually-hidden">Search connections by name, role, organisation or location</span>
+            <input type="search" placeholder="Search alumni, roles, companies..." data-global-search>
+          </label>
+          <div class="topbar__actions">
+            <span class="role-badge"><span class="role-badge__dot" aria-hidden="true">●</span>Student View (KNUST)</span>
+            <a class="icon-button notification-button" href="./notifications.html" aria-label="Notifications, 5 unread">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            </a>
+            <div class="profile-dropdown-container" data-profile-dropdown>
+              <button class="icon-button topbar__profile" type="button" aria-label="Open Alex Morgan profile menu" aria-haspopup="menu" aria-expanded="false" data-profile-dropdown-toggle>
+                <span class="avatar" aria-hidden="true">AM</span>
+              </button>
+              <div class="profile-dropdown-menu" role="menu" hidden data-profile-dropdown-menu>
+                <div class="profile-dropdown-header">
+                  <span class="profile-dropdown-name">Alex Morgan</span>
+                  <span class="profile-dropdown-meta">alex.morgan@knust.edu.gh</span>
+                </div>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <a href="./profile.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg>
+                  <span>View Profile</span>
+                </a>
+                <a href="./settings.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg>
+                  <span>Account Settings</span>
+                </a>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <button type="button" class="profile-dropdown-item profile-dropdown-item--danger" role="menuitem" data-dropdown-item data-sign-out-button>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content connections-content" id="main-content" tabindex="-1">
+          <p class="connections-preview-notice"><strong>Illustrative local preview:</strong> profiles, counts, requests and activity are fictional sample data. Actions only change this page until it is reloaded; nothing is sent or saved to a service.</p>
+
+          <section class="connections-intro" aria-labelledby="connections-title">
+            <div class="connections-heading">
+              <div class="connections-title-row">
+                <h1 id="connections-title">My Network</h1>
+                <span class="active-connections-badge"><span aria-hidden="true">●</span><span data-active-count>18</span> Active Connections</span>
+              </div>
+              <p>Build meaningful relationships, stay connected with fellow KNUST alumni and students, and cultivate high-trust career pathways.</p>
+            </div>
+            <div class="network-stats" aria-label="Illustrative network summary">
+              <article class="card network-stat">
+                <span class="network-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.5"></circle><circle cx="16" cy="8" r="2.5"></circle><path d="M3 19c.3-3.2 2-5 5-5s4.7 1.8 5 5M13 14c4.5-.5 7.2 1.2 8 5"></path></svg></span>
+                <div><strong data-active-count>18</strong><span>Connections</span><small>Illustrative sample</small></div>
+              </article>
+              <article class="card network-stat">
+                <span class="network-stat__icon network-stat__icon--neutral" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c.4-4 2.3-6 6-6s5.6 2 6 6M17 8v6M14 11h6"></path></svg></span>
+                <div><strong><span data-incoming-count>3</span><span class="network-stat__label"> Incoming</span></strong><span><span data-sent-count>2</span> Sent</span><small>Pending requests</small></div>
+              </article>
+              <article class="card network-stat">
+                <span class="network-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"></path></svg></span>
+                <div><strong data-recent-count>6</strong><span>Recent additions</span><small>Illustrative sample</small></div>
+              </article>
+            </div>
+          </section>
+
+          <div class="connections-grid">
+            <aside class="network-sidebar" aria-label="Network overview and activity">
+              <section class="card network-panel" aria-labelledby="network-overview-title">
+                <div class="network-panel__heading">
+                  <h2 id="network-overview-title">Network Overview</h2>
+                  <span class="panel-heading-icon" aria-hidden="true">♧</span>
+                </div>
+                <div class="overview-list" role="group" aria-label="Filter connections by network category">
+                  <button class="overview-item is-selected" type="button" aria-pressed="true" data-overview-filter="all">
+                    <span class="overview-item__icon" aria-hidden="true">⌘</span><span>All Connections</span><strong data-overview-count="all">18</strong>
+                  </button>
+                  <button class="overview-item" type="button" aria-pressed="false" data-overview-filter="recent">
+                    <span class="overview-item__icon" aria-hidden="true">◷</span><span>Newly Added</span><strong data-overview-count="recent">6</strong>
+                  </button>
+                  <button class="overview-item" type="button" aria-pressed="false" data-overview-filter="mentors">
+                    <span class="overview-item__icon" aria-hidden="true">♙</span><span>Mentors</span><strong data-overview-count="mentors">5</strong>
+                  </button>
+                  <button class="overview-item" type="button" aria-pressed="false" data-overview-filter="cohort">
+                    <span class="overview-item__icon" aria-hidden="true">◇</span><span>Class of 2024</span><strong data-overview-count="cohort">4</strong>
+                  </button>
+                  <button class="overview-item" type="button" aria-pressed="false" data-overview-filter="faculty">
+                    <span class="overview-item__icon" aria-hidden="true">⌂</span><span>Faculty &amp; Staff</span><strong data-overview-count="faculty">2</strong>
+                  </button>
+                </div>
+              </section>
+
+              <section class="card network-panel activity-panel" aria-labelledby="recent-activity-title">
+                <div class="network-panel__heading">
+                  <h2 id="recent-activity-title">Recent Activity</h2>
+                  <span class="panel-heading-icon" aria-hidden="true">⌁</span>
+                </div>
+                <ul class="activity-list">
+                  <li class="activity-item">
+                    <span class="avatar avatar--soft" aria-hidden="true">AA</span>
+                    <div class="activity-item__content"><strong>Akosua Agyeman</strong><p>Celebrating 1 year as Product Lead at Flutterwave.</p><button class="activity-action" type="button" data-local-preview data-preview-title="Send congratulations" data-preview-message="A congratulations message for Akosua is only a local preview. No message was sent.">Send Congrats</button></div>
+                  </li>
+                  <li class="activity-item">
+                    <span class="avatar avatar--coral" aria-hidden="true">KB</span>
+                    <div class="activity-item__content"><strong>Kofi Boateng</strong><p>Published a new paper on applied machine learning.</p><button class="activity-action" type="button" data-local-preview data-preview-title="Research preview" data-preview-message="Research details are not linked to an external publication in this preview.">View Research</button></div>
+                  </li>
+                  <li class="activity-item">
+                    <span class="avatar avatar--blue" aria-hidden="true">KM</span>
+                    <div class="activity-item__content"><strong>Kwame Mensah</strong><p>Started mentoring four new KNUST finalists.</p><button class="activity-action" type="button" data-local-preview data-preview-title="Mentorship endorsement preview" data-preview-message="Endorsement is illustrative only; no profile or service was updated.">Endorse Mentorship</button></div>
+                  </li>
+                </ul>
+                <button class="text-action activity-view-all" type="button" data-local-preview data-preview-title="Network milestones preview" data-preview-message="Network milestones are illustrative sample content and are not connected to an account.">View all network milestones <span aria-hidden="true">→</span></button>
+              </section>
+            </aside>
+
+            <section class="network-main" aria-label="Find and manage connections">
+              <form class="network-search-panel" data-network-search-form>
+                <div class="network-search-row">
+                  <label class="search network-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                    <span class="visually-hidden">Search connection names, roles, organisations and locations</span>
+                    <input type="search" placeholder="Search keywords, job titles, companies..." data-network-search>
+                  </label>
+                  <button class="button network-search-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>Search</button>
+                </div>
+                <div class="quick-search">
+                  <span class="quick-search__label">Quick search:</span>
+                  <div class="quick-search__chips" role="group" aria-label="Quick search filters">
+                    <button class="quick-chip" type="button" aria-pressed="false" data-quick-search="software engineering">Software Engineer</button>
+                    <button class="quick-chip" type="button" aria-pressed="false" data-quick-search="data science">Data Science</button>
+                    <button class="quick-chip" type="button" aria-pressed="false" data-quick-search="Kumasi">Kumasi</button>
+                    <button class="quick-chip" type="button" aria-pressed="false" data-quick-search="Accra">Accra</button>
+                    <button class="quick-chip" type="button" aria-pressed="false" data-quick-search="FinTech">FinTech</button>
+                    <button class="quick-chip" type="button" aria-pressed="false" data-quick-search="Class of 2024">Class of '24</button>
+                    <button class="quick-chip" type="button" aria-pressed="false" data-quick-search="mentor" data-quick-mentor="true">Mentors</button>
+                  </div>
+                </div>
+              </form>
+
+              <div class="connection-tabs" role="tablist" aria-label="Connection lists" data-connection-tablist>
+                <button class="connection-tab" type="button" role="tab" id="connections-tab-all" aria-controls="connections-results" aria-selected="true" tabindex="0" data-connection-tab="all">All Connections <span data-tab-count="all">18</span></button>
+                <button class="connection-tab" type="button" role="tab" id="connections-tab-received" aria-controls="connections-results" aria-selected="false" tabindex="-1" data-connection-tab="received">Received <span data-tab-count="received">3</span></button>
+                <button class="connection-tab" type="button" role="tab" id="connections-tab-sent" aria-controls="connections-results" aria-selected="false" tabindex="-1" data-connection-tab="sent">Sent <span data-tab-count="sent">2</span></button>
+                <button class="connection-tab" type="button" role="tab" id="connections-tab-suggested" aria-controls="connections-results" aria-selected="false" tabindex="-1" data-connection-tab="suggested">Suggested <span data-tab-count="suggested">8</span></button>
+              </div>
+
+              <div class="connection-filters" role="group" aria-label="Filter by member type">
+                <span class="connection-filters__label">Filter:</span>
+                <button class="filter-chip" type="button" aria-pressed="true" data-member-filter="all">All <span data-member-count="all">18</span></button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-member-filter="student">Students <span data-member-count="student">6</span></button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-member-filter="alumni">Alumni <span data-member-count="alumni">12</span></button>
+                <button class="filter-chip" type="button" aria-pressed="false" data-member-filter="mentors">Mentors <span data-member-count="mentors">5</span></button>
+                <button class="text-action clear-filters" type="button" data-clear-filters>Clear filters</button>
+              </div>
+
+              <section class="connection-results" id="connections-results" role="tabpanel" aria-labelledby="connections-tab-all" tabindex="0" data-connection-results>
+                <div class="results-heading">
+                  <h2 id="connection-results-heading" tabindex="-1">Connections</h2>
+                  <p data-result-summary>Showing 1–6 of 18 illustrative connections</p>
+                </div>
+                <div class="connection-card-grid" data-connection-card-grid></div>
+                <div class="connections-empty card" hidden data-connections-empty>
+                  <span class="connections-empty__icon" aria-hidden="true">⌕</span>
+                  <h3 data-empty-title>No connections found</h3>
+                  <p data-empty-message>Try another search or clear your filters to see more people.</p>
+                  <button class="button button--secondary" type="button" data-clear-filters>Clear search and filters</button>
+                </div>
+                <nav class="connection-pagination" aria-label="Connection result pages" data-connection-pagination></nav>
+              </section>
+            </section>
+
+            <aside class="network-rail" aria-label="Connection requests and suggestions">
+              <section class="card network-panel request-panel" aria-labelledby="network-requests-title">
+                <div class="network-panel__heading">
+                  <h2 id="network-requests-title">Network Requests</h2>
+                  <button class="panel-see-all" type="button" data-open-tab="received"><span data-incoming-count>3</span><span class="visually-hidden"> incoming requests. View all</span><span aria-hidden="true">See all</span></button>
+                </div>
+                <ul class="rail-list" aria-label="Incoming connection requests" data-incoming-list></ul>
+                <p class="rail-empty" hidden data-incoming-empty>No incoming requests.</p>
+              </section>
+
+              <section class="card network-panel suggestion-panel" aria-labelledby="suggested-for-you-title">
+                <div class="network-panel__heading">
+                  <h2 id="suggested-for-you-title">Suggested for You</h2>
+                  <span class="panel-heading-icon" aria-hidden="true">✧</span>
+                </div>
+                <ul class="rail-list rail-list--suggestions" aria-label="Suggested connections" data-suggestion-list></ul>
+                <p class="rail-empty" hidden data-suggestion-empty>No suggestions are available in this preview.</p>
+                <button class="text-action rail-view-all" type="button" data-open-tab="suggested">View all suggestions <span aria-hidden="true">→</span></button>
+              </section>
+
+              <section class="card network-panel sent-panel" aria-labelledby="sent-requests-title">
+                <div class="network-panel__heading">
+                  <h2 id="sent-requests-title">Sent Requests</h2>
+                  <span class="sent-count"><span data-sent-count>2</span> Pending</span>
+                </div>
+                <ul class="sent-list" aria-label="Pending sent connection requests" data-sent-list></ul>
+                <p class="rail-empty" hidden data-sent-empty>No pending sent requests.</p>
+              </section>
+            </aside>
+          </div>
+
+          <p class="connections-feedback" role="status" aria-live="polite" aria-atomic="true" data-connections-feedback></p>
+        </main>
+
+        <nav class="mobile-nav" aria-label="Mobile authenticated navigation">
+          <a class="mobile-nav__link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Home</span></a>
+          <a class="mobile-nav__link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore</span></a>
+          <a class="mobile-nav__link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentors</span></a>
+          <a class="mobile-nav__link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span></a>
+          <a class="mobile-nav__link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>Profile</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <dialog class="connections-dialog" aria-labelledby="connections-dialog-title" aria-describedby="connections-dialog-message" data-connections-dialog>
+      <div class="connections-dialog__header">
+        <h2 id="connections-dialog-title">Preview</h2>
+        <button class="icon-button" type="button" aria-label="Close dialog" data-dialog-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="connections-dialog__body">
+        <p id="connections-dialog-message" data-dialog-message></p>
+        <dl class="profile-preview-details" hidden data-profile-preview-details></dl>
+      </div>
+      <div class="connections-dialog__footer">
+        <button class="button button--secondary" type="button" data-dialog-close>Close</button>
+        <button class="button button--danger" type="button" hidden data-dialog-confirm>Confirm</button>
+      </div>
+    </dialog>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/api-client.js"></script>
+    <script src="../js/sample-data.js"></script>
+    <script src="../js/user-context.js"></script>
+    <script src="../js/services/connections-service.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/connections.js"></script>
+  </body>
+</html>

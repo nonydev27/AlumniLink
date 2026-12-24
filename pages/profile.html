@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View and manage your student profile, academic background, skills and mentorship goals on AlumniLink.">
+    <title>My Profile | AlumniLink</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/profile.css">
+  </head>
+  <body class="profile-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="primary-navigation" data-sidebar aria-label="Primary navigation">
+        <div class="sidebar__header">
+          <a class="brand" href="../index.html" aria-label="AlumniLink home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"></path>
+                <path d="M6.5 10v5.5c0 1.7 2.5 3.5 5.5 3.5s5.5-1.8 5.5-3.5V10"></path>
+              </svg>
+            </span>
+            <span>Alumni<span class="brand__accent">Link</span></span>
+          </a>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Authenticated pages">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a></li>
+            <li><a class="nav-link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore Directory</span></a></li>
+            <li><a class="nav-link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentorship</span></a></li>
+            <li><a class="nav-link" href="./opportunities.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"></path></svg><span>Opportunities</span></a></li>
+            <li><a class="nav-link" href="./connections.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2"></circle><path d="M3 20c.4-4 2.2-6 5-6s4.6 2 5 6M14 14c3.5 0 5.2 2 5.5 5"></path></svg><span>My Connections</span></a></li>
+            <li><a class="nav-link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span><span class="nav-link__badge" aria-label="3 unread messages">3</span></a></li>
+            <li><a class="nav-link" href="./notifications.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span>Notifications</span><span class="nav-link__badge" aria-label="5 unread notifications">5</span></a></li>
+            <li><a class="nav-link" href="./profile.html" data-nav-link aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>My Profile</span></a></li>
+            <li><a class="nav-link" href="./settings.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg><span>Settings</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__footer">
+          <a class="user-control" href="./profile.html" aria-label="Alex Morgan profile page">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span class="user-control__text">
+              <span class="user-control__name">Alex Morgan</span>
+              <span class="user-control__meta">Final Year CS · KNUST</span>
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-sidebar-backdrop></button>
+
+      <div class="app-main">
+        <!-- Topbar Header -->
+        <header class="topbar profile-topbar">
+          <button class="icon-button topbar__menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-button>
+            <span class="visually-hidden" data-menu-label>Open navigation</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <nav class="profile-breadcrumb" aria-label="Breadcrumb">
+            <a href="./dashboard.html">Dashboard</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">My Profile</span>
+          </nav>
+          <label class="search topbar__search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+            <span class="visually-hidden">Search profile sections, skills, or portfolio</span>
+            <input type="search" placeholder="Search profile sections, skills..." data-profile-search>
+          </label>
+          <div class="topbar__actions">
+            <span class="role-badge"><span class="role-badge__dot" aria-hidden="true">●</span>Student View (KNUST)</span>
+            <a class="icon-button notification-button" href="./notifications.html" aria-label="Notifications, 5 unread">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            </a>
+            <div class="profile-dropdown-container" data-profile-dropdown>
+              <button class="icon-button topbar__profile" type="button" aria-label="Open Alex Morgan profile menu" aria-haspopup="menu" aria-expanded="false" data-profile-dropdown-toggle>
+                <span class="avatar" aria-hidden="true">AM</span>
+              </button>
+              <div class="profile-dropdown-menu" role="menu" hidden data-profile-dropdown-menu>
+                <div class="profile-dropdown-header">
+                  <span class="profile-dropdown-name">Alex Morgan</span>
+                  <span class="profile-dropdown-meta">alex.morgan@knust.edu.gh</span>
+                </div>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <a href="./profile.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg>
+                  <span>View Profile</span>
+                </a>
+                <a href="./settings.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg>
+                  <span>Account Settings</span>
+                </a>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <button type="button" class="profile-dropdown-item profile-dropdown-item--danger" role="menuitem" data-dropdown-item data-sign-out-button>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content profile-content" id="main-content" tabindex="-1">
+          <p class="profile-preview-notice">
+            <strong>Illustrative local preview:</strong>
+            Profile information and edits shown here are fictional sample data.
+            Actions only change this page until it is reloaded; no information is sent or saved to a server.
+          </p>
+
+          <p class="profile-feedback" role="status" aria-live="polite" data-profile-feedback></p>
+
+          <!-- 1. Profile Header Card -->
+          <article class="card profile-header-card" aria-label="Profile summary">
+            <div class="profile-cover" aria-hidden="true">
+              <div class="profile-cover__pattern"></div>
+            </div>
+            <div class="profile-header__body">
+              <div class="profile-avatar-wrap">
+                <span class="avatar profile-avatar" aria-hidden="true">AM</span>
+              </div>
+              <div class="profile-header__info">
+                <div class="profile-header__primary">
+                  <h1 class="profile-name" data-profile-name>Alex Morgan</h1>
+                  <span class="badge badge--student">Verified Student</span>
+                </div>
+                <p class="profile-headline" data-profile-headline>Final Year Computer Science · KNUST</p>
+                <div class="profile-meta-list">
+                  <span class="profile-meta-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span data-profile-location>Kumasi, Ghana</span>
+                  </span>
+                  <span class="profile-meta-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                    <span>Class of 2025</span>
+                  </span>
+                  <span class="profile-meta-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                    <span data-profile-email>alex.morgan@st.knust.edu.gh</span>
+                  </span>
+                </div>
+                <div class="profile-social-links" data-profile-socials>
+                  <a class="social-link" href="#" data-profile-github aria-label="Alex Morgan GitHub profile preview">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                    <span>github.com/alexmorgan</span>
+                  </a>
+                  <a class="social-link" href="#" data-profile-portfolio aria-label="Alex Morgan portfolio website preview">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                    <span>alexmorgan.dev</span>
+                  </a>
+                </div>
+              </div>
+              <div class="profile-header__actions">
+                <button class="button button--primary" type="button" data-edit-profile-trigger>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>
+                  <span>Edit Profile</span>
+                </button>
+                <button class="button button--secondary" type="button" data-share-profile-trigger>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" x2="12" y1="2" y2="15"></line></svg>
+                  <span>Share Profile</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Profile Completion Progress Section -->
+          <section class="card profile-completion" aria-labelledby="completion-heading" data-completion-card>
+            <div class="completion-content">
+              <div class="completion-badge" aria-hidden="true">🎯</div>
+              <div class="completion-copy">
+                <div class="completion-header">
+                  <h2 id="completion-heading" data-completion-heading>Your profile is 75% complete</h2>
+                  <span class="completion-percent" data-completion-percent>75%</span>
+                </div>
+                <p data-completion-description>A complete profile helps mentors and alumni recruiters discover you. Add your portfolio and research links to reach 100%.</p>
+                <div class="progress-track" role="progressbar" aria-label="Profile completion progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" data-completion-bar>
+                  <div class="progress-fill" style="width: 75%;" data-completion-fill></div>
+                </div>
+              </div>
+            </div>
+            <button class="button button--coral" type="button" data-complete-profile-btn>
+              <span>Add Missing Links</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </section>
+
+          <!-- 3. Profile Improvement Suggestions (AI-Style Feedback) -->
+          <aside class="card ai-feedback-card" aria-labelledby="ai-suggestion-heading" data-ai-feedback-panel>
+            <div class="ai-feedback-header">
+              <div class="ai-feedback-badge">
+                <span class="ai-feedback-dot" aria-hidden="true">●</span>
+                <span>Profile Improvement Suggestion</span>
+              </div>
+              <span class="ai-feedback-disclaimer">Local Preview Only · No Live AI Service</span>
+            </div>
+            <div class="ai-feedback-body">
+              <h2 id="ai-suggestion-heading">Enhance your profile to match with senior cloud mentors</h2>
+              <p>
+                Alumni in <strong>Cloud Infrastructure</strong> and <strong>Distributed Systems</strong> frequently search for students with hands-on skills in <em>Go</em>, <em>Docker</em>, and <em>Microservices</em>. Adding these competencies may improve your match rate for graduate roles at partner companies.
+              </p>
+              <div class="ai-feedback-actions">
+                <button class="button button--primary button--sm" type="button" data-add-suggested-skills>
+                  + Add "Go" &amp; "Microservices"
+                </button>
+                <button class="button button--secondary button--sm" type="button" data-explain-suggestion>
+                  Why this suggestion?
+                </button>
+                <button class="button button--ghost button--sm" type="button" data-dismiss-suggestion>
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- 2-Column Grid for Profile Details -->
+          <div class="profile-grid">
+            <div class="profile-grid__main">
+              <!-- 4. About Me Section -->
+              <section class="card profile-section" aria-labelledby="about-heading">
+                <div class="profile-section__header">
+                  <h2 id="about-heading">About Me</h2>
+                  <button class="icon-button text-action" type="button" aria-label="Edit About Me bio" data-edit-about-btn>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>
+                    <span>Edit Bio</span>
+                  </button>
+                </div>
+                <div class="profile-section__body">
+                  <p class="profile-bio" data-profile-bio>
+                    Final-year Computer Science student at Kwame Nkrumah University of Science and Technology (KNUST) passionate about high-scale distributed systems, cloud infrastructure, and accessible African language technologies. Currently researching lightweight consensus algorithms for low-bandwidth environments. Seeking graduate software engineering and cloud infrastructure roles starting in late 2025.
+                  </p>
+                  <dl class="profile-detail-list">
+                    <div class="profile-detail-item">
+                      <dt>Primary Focus</dt>
+                      <dd data-profile-focus>Distributed Systems, Cloud Architecture &amp; Backend Engineering</dd>
+                    </div>
+                    <div class="profile-detail-item">
+                      <dt>Capstone Project</dt>
+                      <dd>Lightweight Fault-Tolerant Consensus Protocol for Distributed Microservices in Low-Bandwidth Networks</dd>
+                    </div>
+                  </dl>
+                </div>
+              </section>
+
+              <!-- 5. Education Section -->
+              <section class="card profile-section" aria-labelledby="education-heading">
+                <div class="profile-section__header">
+                  <h2 id="education-heading">Education</h2>
+                </div>
+                <div class="profile-section__body">
+                  <div class="timeline-item">
+                    <div class="timeline-item__icon" aria-hidden="true">🎓</div>
+                    <div class="timeline-item__content">
+                      <h3 class="timeline-title">Kwame Nkrumah University of Science and Technology (KNUST)</h3>
+                      <p class="timeline-subtitle">Bachelor of Science in Computer Science · First Class Honours Candidate</p>
+                      <p class="timeline-meta">2021 — 2025 · Expected Graduation: July 2025 · Kumasi, Ghana</p>
+                      <div class="coursework-block">
+                        <h4>Relevant Coursework</h4>
+                        <ul class="coursework-list">
+                          <li>Distributed Systems &amp; Cloud Infrastructure</li>
+                          <li>Advanced Data Structures &amp; Algorithms</li>
+                          <li>Database Systems &amp; Query Optimization</li>
+                          <li>Computer Networks &amp; Security</li>
+                          <li>Software Architecture &amp; Design Patterns</li>
+                          <li>Artificial Intelligence &amp; Natural Language Processing</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 7. Career and Mentorship Goals Section -->
+              <section class="card profile-section" aria-labelledby="goals-heading">
+                <div class="profile-section__header">
+                  <h2 id="goals-heading">Career &amp; Mentorship Goals</h2>
+                  <button class="icon-button text-action" type="button" aria-label="Edit career and mentorship goals" data-edit-goals-btn>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>
+                    <span>Edit Goals</span>
+                  </button>
+                </div>
+                <div class="profile-section__body">
+                  <div class="goals-grid">
+                    <article class="goal-card">
+                      <h3>Desired Roles</h3>
+                      <p data-profile-roles>Graduate Software Engineer, Cloud Associate, Systems Engineer, Backend Engineer</p>
+                    </article>
+                    <article class="goal-card">
+                      <h3>Target Industries</h3>
+                      <p data-profile-industries>FinTech, Cloud Platforms, Applied AI Research, Telecommunications</p>
+                    </article>
+                    <article class="goal-card">
+                      <h3>Mentorship Topics</h3>
+                      <p data-profile-topics>Technical interview preparation, architectural design reviews, capstone critique, graduate transitions</p>
+                    </article>
+                    <article class="goal-card">
+                      <h3>Preferred Cadence</h3>
+                      <p data-profile-cadence>Bi-weekly 30-minute virtual mentoring conversations</p>
+                    </article>
+                  </div>
+
+                  <div class="goals-tracker" data-goals-tracker>
+                    <div class="goals-tracker__header">
+                      <div>
+                        <h3>Actionable Goals &amp; Milestones</h3>
+                        <p class="goals-tracker__summary" data-goals-summary>Track career goals and step-by-step milestones in this browser preview.</p>
+                      </div>
+                      <button class="button button--primary button--sm" type="button" data-add-goal-btn>+ Add Goal</button>
+                    </div>
+                    <div class="goals-tracker__list" data-goals-list></div>
+                    <p class="goals-tracker__empty" hidden data-goals-empty>No career goals added yet. Click "+ Add Goal" to start tracking your progress.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Sidebar Column for Skills & Privacy -->
+            <div class="profile-grid__sidebar">
+              <!-- 6. Skills and Interests Section -->
+              <section class="card profile-section" aria-labelledby="skills-heading">
+                <div class="profile-section__header">
+                  <h2 id="skills-heading">Skills &amp; Interests</h2>
+                  <span class="skills-count" data-skills-count>9 Skills</span>
+                </div>
+                <div class="profile-section__body">
+                  <p class="skills-instruction">Skills help match you with relevant mentors, research opportunities and job alerts.</p>
+
+                  <form class="skill-add-form" data-skill-add-form>
+                    <label class="visually-hidden" for="new-skill-input">Add a technical skill or interest</label>
+                    <input type="text" id="new-skill-input" class="skill-add-input" placeholder="Add a skill (e.g., Docker, Go)..." data-new-skill-input maxlength="30" required>
+                    <button class="button button--primary button--sm" type="submit" data-add-skill-button>Add</button>
+                  </form>
+
+                  <div class="skills-container" data-skills-container aria-label="Active skills list">
+                    <span class="skill-chip" data-skill="Distributed Systems">
+                      <span>Distributed Systems</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove Distributed Systems" data-remove-skill>×</button>
+                    </span>
+                    <span class="skill-chip" data-skill="Cloud Architecture">
+                      <span>Cloud Architecture</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove Cloud Architecture" data-remove-skill>×</button>
+                    </span>
+                    <span class="skill-chip" data-skill="JavaScript">
+                      <span>JavaScript</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove JavaScript" data-remove-skill>×</button>
+                    </span>
+                    <span class="skill-chip" data-skill="TypeScript">
+                      <span>TypeScript</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove TypeScript" data-remove-skill>×</button>
+                    </span>
+                    <span class="skill-chip" data-skill="Python">
+                      <span>Python</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove Python" data-remove-skill>×</button>
+                    </span>
+                    <span class="skill-chip" data-skill="Node.js">
+                      <span>Node.js</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove Node.js" data-remove-skill>×</button>
+                    </span>
+                    <span class="skill-chip" data-skill="SQL">
+                      <span>SQL</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove SQL" data-remove-skill>×</button>
+                    </span>
+                    <span class="skill-chip" data-skill="Docker">
+                      <span>Docker</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove Docker" data-remove-skill>×</button>
+                    </span>
+                    <span class="skill-chip" data-skill="Git">
+                      <span>Git</span>
+                      <button type="button" class="skill-remove-btn" aria-label="Remove Git" data-remove-skill>×</button>
+                    </span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 8. Privacy Settings Section -->
+              <section class="card profile-section" aria-labelledby="privacy-heading">
+                <div class="profile-section__header">
+                  <h2 id="privacy-heading">Privacy &amp; Visibility</h2>
+                </div>
+                <div class="profile-section__body">
+                  <p class="privacy-intro">Control how your student profile appears across the AlumniLink network.</p>
+
+                  <div class="privacy-controls" data-privacy-controls>
+                    <label class="privacy-option">
+                      <input type="checkbox" checked data-privacy-toggle="directory">
+                      <span class="privacy-option__text">
+                        <strong>Directory Visibility</strong>
+                        <small>Allow verified alumni and students to find your profile in searches.</small>
+                      </span>
+                    </label>
+
+                    <label class="privacy-option">
+                      <input type="checkbox" checked data-privacy-toggle="mentorship">
+                      <span class="privacy-option__text">
+                        <strong>Accept Mentorship Requests</strong>
+                        <small>Permit alumni mentors to initiate 1:1 guidance requests.</small>
+                      </span>
+                    </label>
+
+                    <label class="privacy-option">
+                      <input type="checkbox" checked data-privacy-toggle="activity">
+                      <span class="privacy-option__text">
+                        <strong>Activity Feed Updates</strong>
+                        <small>Share profile achievements and session confirmations in network feeds.</small>
+                      </span>
+                    </label>
+
+                    <label class="privacy-option">
+                      <input type="checkbox" data-privacy-toggle="email">
+                      <span class="privacy-option__text">
+                        <strong>Public Email Display</strong>
+                        <small>Show university email address directly on public profile card.</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+
+        <!-- Mobile Authenticated Navigation -->
+        <nav class="mobile-nav" aria-label="Mobile authenticated navigation">
+          <a class="mobile-nav__link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Home</span></a>
+          <a class="mobile-nav__link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore</span></a>
+          <a class="mobile-nav__link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentors</span></a>
+          <a class="mobile-nav__link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span></a>
+          <a class="mobile-nav__link" href="./profile.html" aria-current="page" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>Profile</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Edit Profile Modal Dialog -->
+    <dialog class="profile-dialog" id="edit-profile-dialog" aria-labelledby="dialog-title" data-profile-dialog>
+      <div class="profile-dialog__header">
+        <h2 id="dialog-title">Edit Profile Information</h2>
+        <button class="icon-button" type="button" aria-label="Close dialog" data-dialog-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <form class="profile-dialog__form" data-profile-form>
+        <div class="form-field">
+          <label for="form-name">Full Name</label>
+          <input type="text" id="form-name" name="name" value="Alex Morgan" required maxlength="50">
+        </div>
+        <div class="form-field">
+          <label for="form-headline">Professional Headline</label>
+          <input type="text" id="form-headline" name="headline" value="Final Year Computer Science · KNUST" required maxlength="80">
+        </div>
+        <div class="form-field">
+          <label for="form-location">Location</label>
+          <input type="text" id="form-location" name="location" value="Kumasi, Ghana" required maxlength="50">
+        </div>
+        <div class="form-field">
+          <label for="form-bio">About Me Bio</label>
+          <textarea id="form-bio" name="bio" rows="4" maxlength="400" required>Final-year Computer Science student at Kwame Nkrumah University of Science and Technology (KNUST) passionate about high-scale distributed systems, cloud infrastructure, and accessible African language technologies. Currently researching lightweight consensus algorithms for low-bandwidth environments. Seeking graduate software engineering and cloud infrastructure roles starting in late 2025.</textarea>
+        </div>
+        <div class="form-field">
+          <label for="form-roles">Target Career Roles (comma-separated)</label>
+          <input type="text" id="form-roles" name="roles" value="Graduate Software Engineer, Cloud Associate, Systems Engineer, Backend Engineer" maxlength="120">
+        </div>
+        <div class="form-field">
+          <label for="form-portfolio">Personal Portfolio / GitHub URL (Add to reach 100% completion)</label>
+          <input type="url" id="form-portfolio" name="portfolio" placeholder="https://alexmorgan.dev or https://github.com/..." value="https://alexmorgan.dev" maxlength="100">
+        </div>
+        <p class="form-note">Changes made here update your local preview session.</p>
+        <div class="profile-dialog__footer">
+          <button class="button button--secondary" type="button" data-dialog-close>Cancel</button>
+          <button class="button button--primary" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Add / Edit Goal Dialog -->
+    <dialog class="profile-dialog" id="goal-dialog" aria-labelledby="goal-dialog-title" data-goal-dialog>
+      <div class="profile-dialog__header">
+        <h2 id="goal-dialog-title" data-goal-dialog-title>Add Goal</h2>
+        <button class="icon-button" type="button" aria-label="Close goal dialog" data-goal-dialog-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <form class="profile-dialog__form" novalidate data-goal-form>
+        <div class="goal-form-error" hidden role="alert" data-goal-form-error></div>
+        <div class="form-field">
+          <label for="goal-title-input">Goal Title</label>
+          <input type="text" id="goal-title-input" name="title" required minlength="2" maxlength="100" placeholder="e.g. Complete Cloud Architecture Portfolio">
+        </div>
+        <div class="form-field">
+          <label for="goal-target-input">Target Date (optional)</label>
+          <input type="date" id="goal-target-input" name="targetDate">
+        </div>
+        <p class="form-note">Goals are saved locally in this browser preview.</p>
+        <div class="profile-dialog__footer">
+          <button class="button button--secondary" type="button" data-goal-dialog-close>Cancel</button>
+          <button class="button button--primary" type="submit" data-goal-save-btn>Save Goal</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Add / Edit Milestone Dialog -->
+    <dialog class="profile-dialog" id="milestone-dialog" aria-labelledby="milestone-dialog-title" data-milestone-dialog>
+      <div class="profile-dialog__header">
+        <h2 id="milestone-dialog-title" data-milestone-dialog-title>Add Milestone</h2>
+        <button class="icon-button" type="button" aria-label="Close milestone dialog" data-milestone-dialog-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <form class="profile-dialog__form" novalidate data-milestone-form>
+        <div class="goal-form-error" hidden role="alert" data-milestone-form-error></div>
+        <div class="form-field">
+          <label for="milestone-title-input">Milestone Title</label>
+          <input type="text" id="milestone-title-input" name="title" required minlength="2" maxlength="120" placeholder="e.g. Deploy containerized service on AWS">
+        </div>
+        <p class="form-note">Milestones update goal progress locally in this browser preview.</p>
+        <div class="profile-dialog__footer">
+          <button class="button button--secondary" type="button" data-milestone-dialog-close>Cancel</button>
+          <button class="button button--primary" type="submit" data-milestone-save-btn>Save Milestone</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/api-client.js"></script>
+    <script src="../js/sample-data.js"></script>
+    <script src="../js/user-context.js"></script>
+    <script src="../js/services/profile-service.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/profile.js"></script>
+  </body>
+</html>

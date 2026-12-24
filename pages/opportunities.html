@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore illustrative AlumniLink career opportunities.">
+    <title>Opportunities | AlumniLink</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/opportunities.css">
+  </head>
+  <body class="opportunities-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="primary-navigation" data-sidebar aria-label="Primary navigation">
+        <div class="sidebar__header">
+          <a class="brand" href="../index.html" aria-label="AlumniLink home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"></path>
+                <path d="M6.5 10v5.5c0 1.7 2.5 3.5 5.5 3.5s5.5-1.8 5.5-3.5V10"></path>
+              </svg>
+            </span>
+            <span>Alumni<span class="brand__accent">Link</span></span>
+          </a>
+        </div>
+
+        <nav class="sidebar__nav" aria-label="Authenticated pages">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a></li>
+            <li><a class="nav-link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore Directory</span></a></li>
+            <li><a class="nav-link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentorship</span></a></li>
+            <li><a class="nav-link" href="./opportunities.html" data-nav-link aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"></path></svg><span>Opportunities</span></a></li>
+            <li><a class="nav-link" href="./connections.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2"></circle><path d="M3 20c.4-4 2.2-6 5-6s4.6 2 5 6M14 14c3.5 0 5.2 2 5.5 5"></path></svg><span>My Connections</span></a></li>
+            <li><a class="nav-link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span><span class="nav-link__badge" aria-label="3 unread messages">3</span></a></li>
+            <li><a class="nav-link" href="./notifications.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg><span>Notifications</span><span class="nav-link__badge" aria-label="5 unread notifications">5</span></a></li>
+            <li><a class="nav-link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>My Profile</span></a></li>
+            <li><a class="nav-link" href="./settings.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg><span>Settings</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__footer">
+          <a class="user-control" href="./profile.html" aria-label="Alex Morgan profile page">
+            <span class="avatar" aria-hidden="true">AM</span>
+            <span class="user-control__text">
+              <span class="user-control__name">Alex Morgan</span>
+              <span class="user-control__meta">Final Year CS · KNUST</span>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <button class="sidebar-backdrop" type="button" aria-label="Close navigation" data-sidebar-backdrop></button>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button class="icon-button topbar__menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false" data-menu-button>
+            <span class="visually-hidden" data-menu-label>Open navigation</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <label class="search topbar__search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+            <span class="visually-hidden">Search opportunities, roles or companies</span>
+            <input type="search" placeholder="Search opportunities, roles, companies..." data-global-search>
+          </label>
+          <div class="topbar__actions">
+            <span class="role-badge"><span class="role-badge__dot" aria-hidden="true">●</span>Student View (KNUST)</span>
+            <a class="icon-button notification-button" href="./notifications.html" aria-label="Notifications, 5 unread">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+            </a>
+            <div class="profile-dropdown-container" data-profile-dropdown>
+              <button class="icon-button topbar__profile" type="button" aria-label="Open Alex Morgan profile menu" aria-haspopup="menu" aria-expanded="false" data-profile-dropdown-toggle>
+                <span class="avatar" aria-hidden="true">AM</span>
+              </button>
+              <div class="profile-dropdown-menu" role="menu" hidden data-profile-dropdown-menu>
+                <div class="profile-dropdown-header">
+                  <span class="profile-dropdown-name">Alex Morgan</span>
+                  <span class="profile-dropdown-meta">alex.morgan@knust.edu.gh</span>
+                </div>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <a href="./profile.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg>
+                  <span>View Profile</span>
+                </a>
+                <a href="./settings.html" class="profile-dropdown-item" role="menuitem" data-dropdown-item>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z"></path></svg>
+                  <span>Account Settings</span>
+                </a>
+                <div class="profile-dropdown-divider" role="separator"></div>
+                <button type="button" class="profile-dropdown-item profile-dropdown-item--danger" role="menuitem" data-dropdown-item data-sign-out-button>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content opportunities-content" id="main-content" tabindex="-1">
+          <p class="sample-notice">
+            <strong>Illustrative preview:</strong> all listings, counts, match scores, save states and deadlines are sample data. Searches and actions stay in this browser; no application, referral or post is sent.
+          </p>
+
+          <nav class="opportunity-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="./dashboard.html">Career Hub</a></li>
+              <li aria-current="page">Active Listings</li>
+              <li><span class="endorsed-openings">12 Sample Alumni-Endorsed Listings</span></li>
+            </ol>
+          </nav>
+
+          <section class="opportunity-heading" aria-labelledby="opportunities-title">
+            <div class="opportunity-heading__copy">
+              <h1 id="opportunities-title">Explore Career Opportunities</h1>
+              <p>Curated internships, graduate trainee placements, and engineering appointments endorsed directly by KNUST alumni across global hubs.</p>
+            </div>
+            <div class="opportunity-heading__actions">
+              <button class="button button--primary post-opportunity-button" type="button" data-open-post-dialog>
+                <span aria-hidden="true">＋</span> Post an Opportunity
+              </button>
+              <div class="opportunity-tabs" role="tablist" aria-label="Opportunity collections">
+                <button class="opportunity-tab" type="button" role="tab" id="tab-all" aria-controls="opportunity-results" aria-selected="true" tabindex="0" data-opportunity-tab="all">All Openings <span data-tab-count="all">12</span></button>
+                <button class="opportunity-tab" type="button" role="tab" id="tab-saved" aria-controls="opportunity-results" aria-selected="false" tabindex="-1" data-opportunity-tab="saved">Saved <span data-tab-count="saved">3</span></button>
+                <button class="opportunity-tab" type="button" role="tab" id="tab-applications" aria-controls="opportunity-results" aria-selected="false" tabindex="-1" data-opportunity-tab="applications">Applications <span data-tab-count="applications">1</span></button>
+              </div>
+            </div>
+          </section>
+
+          <form class="opportunity-search-panel" data-opportunity-search-form role="search">
+            <label class="search opportunity-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+              <span class="visually-hidden">Search by position, skills, company or city</span>
+              <input type="search" placeholder="Search by position title, tech stack (Next.js, Python), company or city..." data-opportunity-search>
+            </label>
+            <button class="button button--primary" type="submit">Find Matches <span aria-hidden="true">→</span></button>
+          </form>
+
+          <section class="quick-filter-row" aria-label="Quick opportunity filters">
+            <span class="quick-filter-label">Tags:</span>
+            <div class="quick-filter-list" role="group" aria-label="Filter opportunities by common category">
+              <button class="filter-chip" type="button" aria-pressed="true" data-quick-filter="all">All Roles</button>
+              <button class="filter-chip" type="button" aria-pressed="false" data-quick-filter="internship">Internships</button>
+              <button class="filter-chip" type="button" aria-pressed="false" data-quick-filter="graduate">Graduate Trainee</button>
+              <button class="filter-chip" type="button" aria-pressed="false" data-quick-filter="technology">Cloud &amp; Engineering</button>
+              <button class="filter-chip" type="button" aria-pressed="false" data-quick-filter="finance">FinTech &amp; Banking</button>
+              <button class="filter-chip" type="button" aria-pressed="false" data-quick-filter="remote">Remote Friendly</button>
+              <button class="filter-chip" type="button" aria-pressed="false" data-quick-filter="closing">Closing within 5 days</button>
+            </div>
+          </section>
+
+          <div class="opportunity-layout">
+            <aside class="filters-column" aria-label="Opportunity filters">
+              <details class="card filter-panel" open>
+                <summary>
+                  <span class="filter-panel__title">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"></path><circle cx="8" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="11" cy="18" r="2"></circle></svg>
+                    Filters
+                  </span>
+                  <span class="filter-panel__hint">Show or hide</span>
+                </summary>
+                <form id="opportunity-filters" data-filter-form>
+                  <div class="filter-panel__top">
+                    <p>Refine your results</p>
+                    <button class="text-action" type="reset" data-reset-filters>Reset all</button>
+                  </div>
+
+                  <fieldset class="filter-group">
+                    <legend>Work schedule</legend>
+                    <label class="filter-option"><input type="checkbox" name="schedule" value="full-time" checked><span>Full-time</span><span class="filter-count">54</span></label>
+                    <label class="filter-option"><input type="checkbox" name="schedule" value="internship" checked><span>Internship</span><span class="filter-count">38</span></label>
+                    <label class="filter-option"><input type="checkbox" name="schedule" value="graduate"><span>Graduate Trainee</span><span class="filter-count">24</span></label>
+                    <label class="filter-option"><input type="checkbox" name="schedule" value="project" checked><span>Project Work / Contract</span><span class="filter-count">18</span></label>
+                    <label class="filter-option"><input type="checkbox" name="schedule" value="scholarship"><span>Scholarship &amp; Research</span><span class="filter-count">8</span></label>
+                  </fieldset>
+
+                  <fieldset class="filter-group salary-filter">
+                    <legend>Salary range / month <span>USD ($)</span></legend>
+                    <div class="salary-chart" aria-hidden="true">
+                      <i style="--bar-height: 25%"></i><i style="--bar-height: 42%"></i><i style="--bar-height: 68%"></i><i style="--bar-height: 82%"></i><i style="--bar-height: 100%"></i><i style="--bar-height: 76%"></i><i style="--bar-height: 54%"></i><i style="--bar-height: 33%"></i><i style="--bar-height: 20%"></i>
+                    </div>
+                    <div class="salary-inputs">
+                      <label><span>Minimum</span><span class="salary-input-wrap">$<input type="number" name="minimumSalary" min="0" max="9500" step="100" value="1800" data-minimum-salary></span></label>
+                      <label><span>Maximum</span><span class="salary-input-wrap">$<input type="number" name="maximumSalary" min="0" max="9500" step="100" value="9500" data-maximum-salary></span></label>
+                    </div>
+                    <p class="field-error" hidden data-salary-error role="alert"></p>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend>Primary sector</legend>
+                    <label class="filter-option"><input type="checkbox" name="sector" value="technology" checked><span>Tech &amp; AI Systems</span><span class="filter-count">62</span></label>
+                    <label class="filter-option"><input type="checkbox" name="sector" value="finance" checked><span>FinTech &amp; Banking</span><span class="filter-count">39</span></label>
+                    <label class="filter-option"><input type="checkbox" name="sector" value="civil"><span>Civil &amp; Infrastructure</span><span class="filter-count">28</span></label>
+                    <label class="filter-option"><input type="checkbox" name="sector" value="biotech"><span>Biotech &amp; Healthcare</span><span class="filter-count">15</span></label>
+                  </fieldset>
+
+                  <fieldset class="filter-group">
+                    <legend>Work arrangement</legend>
+                    <label class="filter-option"><input type="checkbox" name="arrangement" value="hybrid" checked><span>Hybrid Arrangement</span></label>
+                    <label class="filter-option"><input type="checkbox" name="arrangement" value="remote" checked><span>Fully Remote (Global/Africa)</span></label>
+                    <label class="filter-option"><input type="checkbox" name="arrangement" value="onsite"><span>On-Site Office Presence</span></label>
+                  </fieldset>
+
+                  <div class="endorsement-filter">
+                    <label class="endorsement-filter__label">
+                      <input type="checkbox" name="endorsedOnly" value="yes" checked data-endorsed-only>
+                      <span>
+                        <strong>Alumni Endorsed Only</strong>
+                        <small>Limit results to sample roles that show an alumni referral or endorsement. Endorsement is not a guarantee of employer selection.</small>
+                      </span>
+                    </label>
+                    <span class="endorsement-filter__note">Toggle filter</span>
+                  </div>
+
+                  <button class="button button--primary filter-submit" type="submit">Update Results</button>
+                </form>
+              </details>
+            </aside>
+
+            <div class="opportunity-main-column">
+              <section class="recommendations-panel" aria-labelledby="recommendations-title">
+                <div class="recommendations-heading">
+                  <div>
+                    <span class="ai-label"><span aria-hidden="true">✦</span> AI suggestion · illustrative preview</span>
+                    <h2 id="recommendations-title">Recommended For You</h2>
+                    <p>Synthesized from the Computer Science degree, Systems Engineering coursework, and network interests shown in this preview.</p>
+                  </div>
+                  <div class="recommendations-controls">
+                    <span class="affinity-count" data-recommendation-count>3 high-affinity sample listings</span>
+                    <button class="text-action" type="button" aria-pressed="true" data-toggle-recommendations>Turn off AI suggestions</button>
+                  </div>
+                </div>
+                <p class="ai-privacy-note">Why shown: each card explains its match in plain language. This preview uses only the sample profile and preferences on this page; no information is sent or shared.</p>
+                <div class="recommendation-grid" data-recommendation-grid aria-label="Illustrative AI opportunity suggestions"></div>
+                <p class="recommendations-off-message" hidden data-recommendations-off-message>AI suggestions are off in this preview. Turn them back on whenever you like.</p>
+                <div class="recommendation-feedback" role="group" aria-label="Feedback on illustrative AI suggestions" data-recommendation-feedback>
+                  <span>Was this helpful?</span>
+                  <button class="button button--secondary" type="button" aria-pressed="false" data-ai-feedback="yes">Yes</button>
+                  <button class="button button--secondary" type="button" aria-pressed="false" data-ai-feedback="no">No</button>
+                  <button class="text-action" type="button" data-report-recommendation>Report an inaccurate suggestion (preview)</button>
+                </div>
+              </section>
+
+              <section class="curated-section" id="opportunity-results" role="tabpanel" aria-labelledby="tab-all" tabindex="0" data-opportunity-results>
+                <div class="curated-heading">
+                  <div>
+                    <h2>All Curated Opportunities</h2>
+                    <p><span data-result-count>12 sample positions</span> <span aria-hidden="true">·</span> Illustrative listings only</p>
+                  </div>
+                  <label class="sort-control">
+                    <span>Sort by</span>
+                    <select aria-label="Sort opportunities" data-sort-opportunities>
+                      <option value="recent">Most Recent Postings</option>
+                      <option value="salary-desc">Salary: high to low</option>
+                      <option value="salary-asc">Salary: low to high</option>
+                      <option value="title">Job title A–Z</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="job-grid" data-opportunity-grid aria-live="off"></div>
+                <p class="empty-state" hidden data-empty-state>
+                  <strong>No sample opportunities match these choices.</strong>
+                  <span>Try changing a filter or clearing your search.</span>
+                  <button class="button button--secondary" type="button" data-empty-reset>Reset filters</button>
+                </p>
+                <div class="pagination-row" data-pagination></div>
+              </section>
+
+              <aside class="saved-reminder" data-saved-reminder aria-label="Saved opportunities preview">
+                <span class="saved-reminder__icon" aria-hidden="true">▣</span>
+                <div>
+                  <strong><span data-saved-reminder-count>3</span> sample opportunities are saved in this preview</strong>
+                  <p>Save actions are local to this page; no account or employer is updated.</p>
+                </div>
+                <button class="button button--secondary" type="button" data-open-saved-tab>Review Saved Vault</button>
+              </aside>
+            </div>
+          </div>
+
+          <section class="hiring-callout" aria-labelledby="hiring-title">
+            <div class="hiring-callout__copy">
+              <span class="hiring-callout__eyebrow">Alumni Hiring Network</span>
+              <h2 id="hiring-title">Are you hiring engineers, designers, or consultants?</h2>
+              <p>Preview how a role could be shared with verified KNUST graduates across Africa and the Diaspora. This page cannot publish listings.</p>
+            </div>
+            <div class="hiring-callout__actions">
+              <button class="button button--coral" type="button" data-open-post-dialog>Share an Opportunity</button>
+              <button class="button button--secondary hiring-guidelines-button" type="button" data-open-guidelines>Hiring Guidelines</button>
+            </div>
+          </section>
+
+          <p class="opportunities-status" role="status" aria-live="polite" data-opportunities-status></p>
+        </main>
+
+        <nav class="mobile-nav" aria-label="Mobile authenticated navigation">
+          <a class="mobile-nav__link" href="./dashboard.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Home</span></a>
+          <a class="mobile-nav__link" href="./explore.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><span>Explore</span></a>
+          <a class="mobile-nav__link" href="./mentorship.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 11c0 5.8-7 10-7 10Z"></path></svg><span>Mentors</span></a>
+          <a class="mobile-nav__link" href="./messages.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"></path></svg><span>Messages</span></a>
+          <a class="mobile-nav__link" href="./profile.html" data-nav-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7"></path></svg><span>Profile</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <template data-opportunity-card-template>
+      <article class="card opportunity-card">
+        <div class="opportunity-card__top">
+          <p class="job-salary"><strong data-field="salary"></strong><span>/ month</span></p>
+          <span class="company-mark" aria-hidden="true" data-field="initials"></span>
+        </div>
+        <div class="opportunity-card__body">
+          <span class="status-badge status-badge--neutral job-type" data-field="type"></span>
+          <h3 data-field="title"></h3>
+          <p class="job-company" data-field="company"></p>
+          <ul class="job-facts">
+            <li data-field="location"></li>
+            <li data-field="posted"></li>
+            <li data-field="applicants"></li>
+          </ul>
+          <p class="job-referral" data-field="referral"></p>
+          <p class="job-deadline" data-field="deadline"></p>
+          <ul class="job-tags" data-field="tags"></ul>
+        </div>
+        <div class="opportunity-card__actions">
+          <button class="button button--primary" type="button" data-card-action="apply">Apply (preview)</button>
+          <button class="button button--secondary" type="button" data-card-action="details">View details</button>
+          <button class="icon-button save-opportunity" type="button" aria-pressed="false" data-card-action="save">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <template data-recommendation-template>
+      <article class="recommendation-card">
+        <div class="recommendation-card__top">
+          <span class="match-score" data-field="match"></span>
+          <button class="icon-button recommendation-save" type="button" aria-pressed="false" data-rec-action="save">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>
+          </button>
+        </div>
+        <div class="recommendation-card__identity">
+          <span class="company-mark" aria-hidden="true" data-field="initials"></span>
+          <div><h3 data-field="title"></h3><p data-field="company"></p></div>
+        </div>
+        <p class="recommendation-location" data-field="location"></p>
+        <p class="recommendation-reason" data-field="reason"></p>
+        <p class="match-caveat">Illustrative fit signal only; not a guarantee of an interview or job.</p>
+        <div class="recommendation-card__actions">
+          <button class="button button--primary" type="button" data-rec-action="details">View Opportunity</button>
+          <button class="text-action" type="button" data-rec-action="dismiss">Dismiss suggestion</button>
+        </div>
+      </article>
+    </template>
+
+    <dialog class="opportunity-dialog" aria-labelledby="opportunity-dialog-title" data-opportunity-dialog>
+      <div class="dialog__header">
+        <h2 id="opportunity-dialog-title" data-dialog-heading>Opportunity details</h2>
+        <button class="icon-button" type="button" aria-label="Close opportunity dialog" data-close-dialog>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <section class="dialog__body dialog-panel" data-dialog-panel="details">
+        <p class="dialog-company" data-detail-company></p>
+        <p class="dialog-meta" data-detail-meta></p>
+        <p data-detail-description></p>
+        <p class="dialog-preview-notice">Preview only: this role is illustrative and cannot accept a real application or referral.</p>
+        <div class="dialog__footer">
+          <button class="button button--secondary" type="button" data-show-dialog-panel="referral">Request Referral (preview)</button>
+          <button class="button button--primary" type="button" data-show-dialog-panel="apply">Apply (preview)</button>
+        </div>
+      </section>
+      <form class="dialog__body dialog-panel" data-dialog-panel="apply" data-apply-form hidden>
+        <p data-apply-summary></p>
+        <p class="dialog-preview-notice">This action only updates the sample Applications tab in this browser. Nothing is sent to an employer.</p>
+        <label class="dialog-check"><input type="checkbox" required> I understand this is a preview and no application will be submitted.</label>
+        <p class="form-feedback" hidden data-apply-feedback role="status"></p>
+        <div class="dialog__footer">
+          <button class="button button--secondary" type="button" data-show-dialog-panel="details">Back to details</button>
+          <button class="button button--primary" type="submit">Mark application in preview</button>
+        </div>
+      </form>
+      <form class="dialog__body dialog-panel" data-dialog-panel="referral" data-referral-form hidden>
+        <p data-referral-summary></p>
+        <label class="field">
+          <span>What kind of referral are you looking for?</span>
+          <input type="text" name="referralGoal" required maxlength="120" placeholder="For example, a conversation about cloud engineering">
+        </label>
+        <p class="dialog-preview-notice">Your note stays in this preview. No alumni contact or referral request will be sent.</p>
+        <label class="dialog-check"><input type="checkbox" required> I understand this is a preview and no request will be sent.</label>
+        <div class="dialog__footer">
+          <button class="button button--secondary" type="button" data-show-dialog-panel="details">Back to details</button>
+          <button class="button button--primary" type="submit">Preview referral request</button>
+        </div>
+      </form>
+      <section class="dialog__body dialog-panel" data-dialog-panel="success" hidden>
+        <p class="preview-result" role="status" data-dialog-result></p>
+        <div class="dialog__footer"><button class="button button--primary" type="button" data-close-dialog>Close</button></div>
+      </section>
+    </dialog>
+
+    <dialog class="opportunity-dialog" aria-labelledby="post-dialog-title" data-post-dialog>
+      <div class="dialog__header">
+        <h2 id="post-dialog-title">Share an Opportunity</h2>
+        <button class="icon-button" type="button" aria-label="Close opportunity form" data-close-dialog>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <form class="dialog__body" data-post-form>
+        <p>Enter sample role details to preview the form. Nothing will be published or saved to an account.</p>
+        <label class="field"><span>Job title</span><input name="jobTitle" type="text" required maxlength="100" autocomplete="off"></label>
+        <label class="field"><span>Company</span><input name="company" type="text" required maxlength="100" autocomplete="organization"></label>
+        <label class="field"><span>Location</span><input name="location" type="text" required maxlength="100" autocomplete="off"></label>
+        <label class="field"><span>Work schedule</span>
+          <select name="schedule" required>
+            <option value="">Choose a schedule</option>
+            <option>Full-time</option><option>Internship</option><option>Graduate trainee</option><option>Project / contract</option><option>Scholarship / research</option>
+          </select>
+        </label>
+        <label class="field"><span>Role description</span><textarea name="description" rows="4" required maxlength="800"></textarea></label>
+        <p class="form-feedback" hidden data-post-feedback role="status"></p>
+        <div class="dialog-preview-notice">No employer account, job board or backend is connected.</div>
+        <div class="dialog__footer">
+          <button class="button button--secondary" type="button" data-close-dialog>Cancel</button>
+          <button class="button button--coral" type="submit">Preview opportunity</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="opportunity-dialog" aria-labelledby="guidelines-dialog-title" data-guidelines-dialog>
+      <div class="dialog__header">
+        <h2 id="guidelines-dialog-title">Alumni Hiring Guidelines</h2>
+        <button class="icon-button" type="button" aria-label="Close hiring guidelines" data-close-dialog>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="dialog__body">
+        <p>Use clear role requirements, accurate locations and compensation details, and a real closing date. Do not imply that alumni endorsement guarantees an interview or offer.</p>
+        <p>This guidance is illustrative; posting and employer verification are not available in this frontend preview.</p>
+        <div class="dialog__footer"><button class="button button--primary" type="button" data-close-dialog>Close</button></div>
+      </div>
+    </dialog>
+
+    <dialog class="opportunity-dialog" aria-labelledby="preview-dialog-title" aria-describedby="preview-dialog-message" data-preview-dialog>
+      <div class="dialog__header">
+        <h2 id="preview-dialog-title">Preview action</h2>
+        <button class="icon-button" type="button" aria-label="Close preview dialog" data-close-dialog>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="dialog__body"><p id="preview-dialog-message" data-preview-message></p><div class="dialog__footer"><button class="button button--primary" type="button" data-close-dialog>Close</button></div></div>
+    </dialog>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/api-client.js"></script>
+    <script src="../js/sample-data.js"></script>
+    <script src="../js/services/opportunities-service.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/opportunities.js"></script>
+  </body>
+</html>
