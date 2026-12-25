@@ -128,19 +128,24 @@ opportunitiesRoutes.get('/:id', validate({ params: idParam }), asyncHandler(asyn
   res.json({ opportunity: toOpportunity(row) });
 }));
 
-function checkDates(type, data, { creating }) {
+// `current` is the stored post when editing. Only dates that actually change must be in
+// the future, so an old post can still be edited when the form resends its past dates.
+function checkDates(type, data, current = null) {
   const now = new Date();
   const fields = {};
-  if (creating && EVENT_TYPES.includes(type) && !data.eventDate) fields.eventDate = 'Please add the date of the event.';
-  if (data.eventDate && creating && data.eventDate < now) fields.eventDate = 'The event date must be in the future.';
-  if (data.deadline && creating && data.deadline < now) fields.deadline = 'The deadline must be in the future.';
+  const changed = (key) => data[key] && data[key].getTime() !== current?.[key]?.getTime();
+  const eventDate = 'eventDate' in data ? data.eventDate : current?.eventDate;
+  const needsEventDate = !current || current.eventDate || type !== current.type;
+  if (needsEventDate && EVENT_TYPES.includes(type) && !eventDate) fields.eventDate = 'Please add the date of the event.';
+  if (changed('eventDate') && data.eventDate < now) fields.eventDate = 'The event date must be in the future.';
+  if (changed('deadline') && data.deadline < now) fields.deadline = 'The deadline must be in the future.';
   if (Object.keys(fields).length) throw new AppError(400, 'validation_failed', 'Please check the dates and try again.', fields);
 }
 
 // Verified alumni (and administrators) can share jobs, internships, reunions and events.
 opportunitiesRoutes.post('/', requireRole('alumni', 'admin'), validate({ body: createSchema }), asyncHandler(async (req, res) => {
   const b = req.valid.body;
-  checkDates(b.type, b, { creating: true });
+  checkDates(b.type, b);
   const row = await db.one(
     `insert into opportunities (posted_by, type, title, description, company, location, industry, is_remote, apply_url, event_date, deadline, tags)
      values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) returning id`,
@@ -157,7 +162,7 @@ const UPDATABLE = {
 };
 
 async function loadOwned(id, user) {
-  const o = await db.one('select id, posted_by, status, type from opportunities where id = $1', [id]);
+  const o = await db.one('select id, posted_by, status, type, event_date, deadline from opportunities where id = $1', [id]);
   if (!o) throw notFound('We could not find that opportunity.');
   if (o.postedBy !== user.id && user.role !== 'admin') throw forbidden('You can only change opportunities you posted.');
   if (['hidden', 'deleted'].includes(o.status) && user.role !== 'admin') {
@@ -170,7 +175,7 @@ opportunitiesRoutes.patch('/:id', requireRole('alumni', 'admin'), validate({ par
   const o = await loadOwned(req.valid.params.id, req.user);
   const body = { ...req.valid.body };
   if (body.tags) body.tags = uniqueClean(body.tags, { max: 15 });
-  if (body.eventDate || body.deadline) checkDates(body.type ?? o.type, body, { creating: false });
+  checkDates(body.type ?? o.type, body, o);
 
   const sets = [];
   const params = [o.id];
