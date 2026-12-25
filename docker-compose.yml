@@ -10,8 +10,8 @@ x-app-env: &app-env
   CURSOR_HMAC_SECRET: dev-only-cursor-secret-change-me-cursor-secret
   CLIENT_ORIGINS: http://localhost:5173
   CLIENT_URL: http://localhost:5173
-  CURRENT_TERMS_VERSION: 2026-11-01
-  CURRENT_TERMS_EFFECTIVE_AT: 2026-11-01T00:00:00Z
+  CURRENT_TERMS_VERSION: "2026-11-01"
+  CURRENT_TERMS_EFFECTIVE_AT: "2026-11-01T00:00:00Z"
   TERMS_URL: http://localhost:5173/terms
   PRIVACY_URL: http://localhost:5173/privacy
 
