@@ -118,13 +118,15 @@ directoryRoutes.get('/', validate({ query: searchSchema }), asyncHandler(async (
 // Values for the filter dropdowns (only from people who are visible in the directory).
 directoryRoutes.get('/filters', asyncHandler(async (req, res) => {
   const base = `from profiles p join users u on u.id = p.user_id
-     where ${VISIBLE_PROFILE('u.id', null)}`;
+     ${CONN_LATERAL('$1', 'u.id')}
+     where ${VISIBLE_PROFILE('u.id', '$1')}`;
+  const viewer = [req.user.id];
   const [programmes, industries, years, locations] = await Promise.all([
-    db.all(`select distinct p.programme as v ${base} and p.programme is not null order by 1 limit 200`),
-    db.all(`select distinct p.industry as v ${base} and p.industry is not null order by 1 limit 200`),
-    db.all(`select distinct p.graduation_year as v ${base} and p.graduation_year is not null order by 1 desc limit 100`),
+    db.all(`select distinct p.programme as v ${base} and p.programme is not null order by 1 limit 200`, viewer),
+    db.all(`select distinct p.industry as v ${base} and p.industry is not null order by 1 limit 200`, viewer),
+    db.all(`select distinct p.graduation_year as v ${base} and p.graduation_year is not null order by 1 desc limit 100`, viewer),
     db.all(`select distinct p.location as v ${base} and p.location is not null
-              and coalesce((u.privacy->>'showLocation')::boolean, true) order by 1 limit 200`),
+              and coalesce((u.privacy->>'showLocation')::boolean, true) order by 1 limit 200`, viewer),
   ]);
   res.set('Cache-Control', 'private, max-age=300');
   res.json({

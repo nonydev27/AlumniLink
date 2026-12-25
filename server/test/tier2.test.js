@@ -33,6 +33,7 @@ test('profile visibility matrix honours status, verification, privacy, connectio
   assert.equal(profileVisibleTo({ ...base, role: 'admin' }, viewer, false, { allowAdmin: true }), true);
   assert.equal(profileVisibleTo({ ...base, privacy: { networkOnly: true } }, { id: 'person-1' }), true);
   assert.equal(profileVisibleTo(base, { id: 'admin-1', role: 'admin' }, false, { admin: true }), true);
+  assert.equal(profileVisibleTo({ ...base, deactivatedAt: new Date() }, { id: 'admin-1', role: 'admin' }, false, { admin: true }), false);
 });
 
 test('the shared SQL fragment carries the same gates for viewers and anonymous calls', () => {

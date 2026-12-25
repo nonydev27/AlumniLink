@@ -23,7 +23,10 @@ const VISIBLE_TO_REPORTER = {
           where u.id = $1 and ${VISIBLE_PROFILE('u.id', '$2', 'conn')}`,
   message: `select 1 as ok from messages m join conversations c on c.id = m.conversation_id
              where m.id = $1 and (c.user_a = $2 or c.user_b = $2)`,
-  opportunity: "select 1 as ok from opportunities where id = $1 and status in ('active', 'closed')",
+  opportunity: `select 1 as ok from opportunities o join users u on u.id = o.posted_by
+                  ${CONN_LATERAL('$2', 'o.posted_by')}
+                 where o.id = $1 and o.status in ('active', 'closed')
+                   and (o.posted_by = $2 or ${VISIBLE_PROFILE('o.posted_by', '$2', 'conn', { allowAdmin: true })})`,
   group_post: `select 1 as ok from group_posts gp join group_members gm on gm.group_id = gp.group_id and gm.user_id = $2
                 where gp.id = $1`,
   ai_suggestion: `select 1 as ok from ai_suggestions s where s.id = $1 and s.user_id = $2`,
@@ -34,9 +37,7 @@ reportsRoutes.use(authenticate, requireRole('student', 'alumni'));
 
 reportsRoutes.post('/', validate({ body: schema }), asyncHandler(async (req, res) => {
   const { targetType, targetId, reason, details } = req.valid.body;
-  const singleParam = targetType === 'opportunity';
-  const params = singleParam ? [targetId] : [targetId, req.user.id];
-  if (!(await db.one(VISIBLE_TO_REPORTER[targetType], params))) throw notFound('We could not find what you are trying to report.');
+  if (!(await db.one(VISIBLE_TO_REPORTER[targetType], [targetId, req.user.id]))) throw notFound('We could not find what you are trying to report.');
   if (targetType === 'user' && targetId === req.user.id) throw badRequest("You can't report yourself.");
 
   const dup = await db.one(
