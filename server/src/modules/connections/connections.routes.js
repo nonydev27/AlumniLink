@@ -7,8 +7,8 @@ import { AppError, badRequest, conflict, notFound } from '../../utils/errors.js'
 import { asyncHandler, offsetOf, paginated } from '../../utils/http.js';
 import { keysetResponse, readCursor } from '../../utils/pagination.js';
 import { hybridPagingShape, idParam } from '../../utils/schemas.js';
-import { CONN_LATERAL, NOT_BLOCKED, PROFILE_COLS, USER_COLS, VISIBLE_PROFILE } from '../shared/sql.js';
-import { activeConnection } from '../shared/relations.js';
+import { CONN_LATERAL, PROFILE_COLS, USER_COLS, VISIBLE_PROFILE } from '../shared/sql.js';
+import { activeConnection, lockUserPair } from '../shared/relations.js';
 import { toPublicProfile } from '../shared/serializers.js';
 import { changeConnection } from './connections.service.js';
 import { publishNotification } from '../v2/notifications/notifications.service.js';
@@ -35,35 +35,38 @@ connectionsRoutes.post('/', validate({ body: createSchema }), asyncHandler(async
   const { recipientId, kind, message } = req.valid.body;
   if (recipientId === me.id) throw badRequest("You can't send a request to yourself.");
 
-  const target = await db.one(
-    `select u.id, u.email, u.first_name, u.role, u.status, u.verification_status, p.willing_to_mentor,
-            conn.status as connection_status
-       from users u join profiles p on p.user_id = u.id
-       ${CONN_LATERAL('$2', 'u.id')}
-      where u.id = $1 and ${VISIBLE_PROFILE('u.id', '$2')}`,
-    [recipientId, me.id],
-  );
-  if (!target) throw notFound("We couldn't find this person.");
-
-  if (kind === 'mentorship') {
-    // The product contract is alumni mentoring students; keep the actor check here
-    // and again at acceptance so a role change cannot create an invalid pair.
-    if (target.role !== 'alumni') {
-      throw new AppError(409, 'not_alumnus', 'Mentorship is offered by alumni.');
-    }
-    if (!target.willingToMentor) {
-      throw new AppError(409, 'not_mentoring', `${target.firstName} isn't taking mentorship requests right now.`);
-    }
-  }
-
-  const existing = await activeConnection(db, me.id, recipientId);
-  if (existing) {
-    if (existing.status === 'accepted') throw conflict('You are already connected.', 'already_connected');
-    if (existing.requesterId === me.id) throw conflict('You have already sent this person a request.', 'request_exists');
-    throw conflict('This person has already sent you a request. You can accept it from your requests.', 'request_incoming');
-  }
-
   const connection = await tx(async (t) => {
+    // Serialize with POST/DELETE /blocks so a request cannot be inserted after a
+    // concurrent block has committed, and duplicate requests cannot race.
+    await lockUserPair(t, me.id, recipientId);
+    const target = await t.one(
+      `select u.id, u.email, u.first_name, u.role, u.status, u.verification_status, p.willing_to_mentor,
+              conn.status as connection_status
+         from users u join profiles p on p.user_id = u.id
+         ${CONN_LATERAL('$2', 'u.id')}
+        where u.id = $1 and ${VISIBLE_PROFILE('u.id', '$2')}`,
+      [recipientId, me.id],
+    );
+    if (!target) throw notFound("We couldn't find this person.");
+
+    if (kind === 'mentorship') {
+      // The product contract is alumni mentoring students; keep the actor check here
+      // and again at acceptance so a role change cannot create an invalid pair.
+      if (target.role !== 'alumni') {
+        throw new AppError(409, 'not_alumnus', 'Mentorship is offered by alumni.');
+      }
+      if (!target.willingToMentor) {
+        throw new AppError(409, 'not_mentoring', `${target.firstName} isn't taking mentorship requests right now.`);
+      }
+    }
+
+    const existing = await activeConnection(t, me.id, recipientId);
+    if (existing) {
+      if (existing.status === 'accepted') throw conflict('You are already connected.', 'already_connected');
+      if (existing.requesterId === me.id) throw conflict('You have already sent this person a request.', 'request_exists');
+      throw conflict('This person has already sent you a request. You can accept it from your requests.', 'request_incoming');
+    }
+
     const row = await t.one(
       `insert into connections (requester_id, recipient_id, kind, message) values ($1, $2, $3, $4)
        returning id, kind, message, status, created_at`,
@@ -120,8 +123,7 @@ connectionsRoutes.get('/', validate({ query: connectionListSchema }), asyncHandl
        join users u on u.id = case when c.requester_id = $1 then c.recipient_id else c.requester_id end
        join profiles p on p.user_id = u.id
       where (c.requester_id = $1 or c.recipient_id = $1) and c.status = $2 ${dir}
-        and ($4::text is null or c.kind = $4) and u.status = 'active'
-        and u.deactivated_at is null and ${NOT_BLOCKED('$1', 'u.id')} ${cursorPredicate}
+        and ($4::text is null or c.kind = $4) and ${VISIBLE_PROFILE('u.id', '$1', 'c')} ${cursorPredicate}
       order by c.created_at desc, c.id desc
       limit $3 ${keys ? '' : 'offset $5'}`,
     params,
@@ -156,11 +158,21 @@ connectionsRoutes.patch('/:id', validate({ params: idParam, body: actionSchema }
 
 // Remove an existing connection (either person can).
 connectionsRoutes.delete('/:id', validate({ params: idParam }), asyncHandler(async (req, res) => {
-  const n = await db.run(
-    `update connections set status = 'cancelled', responded_at = now()
-      where id = $1 and status = 'accepted' and (requester_id = $2 or recipient_id = $2)`,
-    [req.valid.params.id, req.user.id],
-  );
-  if (!n) throw notFound('We could not find that connection.');
+  await tx(async (t) => {
+    const locator = await t.one(
+      `select id, requester_id, recipient_id
+         from connections
+        where id = $1 and status = 'accepted' and (requester_id = $2 or recipient_id = $2)`,
+      [req.valid.params.id, req.user.id],
+    );
+    if (!locator) throw notFound('We could not find that connection.');
+    await lockUserPair(t, locator.requesterId, locator.recipientId);
+    const updated = await t.run(
+      `update connections set status = 'cancelled', responded_at = now()
+        where id = $1 and status = 'accepted' and (requester_id = $2 or recipient_id = $2)`,
+      [req.valid.params.id, req.user.id],
+    );
+    if (!updated) throw notFound('We could not find that connection.');
+  });
   res.status(204).end();
 }));

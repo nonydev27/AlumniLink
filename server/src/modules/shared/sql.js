@@ -63,10 +63,11 @@ export const VISIBLE_PROFILE = (other = 'u.id', viewer = null, connAlias = 'conn
 export const profileVisibleTo = (row, viewer, connected = false, options = {}) => {
   if (!row) return false;
   const { admin = false, allowAdmin = false } = options;
-  if (admin) return !row.deactivatedAt; // admins bypass per-person privacy, not deactivation
+  if (row.status !== 'active' || row.deactivatedAt) return false;
   if (viewer && row.id === viewer.id) return true;
-  if (row.status !== 'active' || row.deactivatedAt || row.verificationStatus !== 'verified') return false;
+  if (row.verificationStatus !== 'verified') return false;
   if (!['student', 'alumni', ...(allowAdmin ? ['admin'] : [])].includes(row.role)) return false;
+  if (admin) return true; // admins bypass per-person privacy, never account state or verification
   if (row.privacy?.discoverable === false) return false;
   if (row.privacy?.networkOnly && !connected) return false;
   return true;

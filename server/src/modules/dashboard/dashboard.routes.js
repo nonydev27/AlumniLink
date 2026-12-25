@@ -52,7 +52,7 @@ dashboardRoutes.get('/', asyncHandler(async (req, res) => {
        from opportunities o join users u on u.id = o.posted_by
        ${CONN_LATERAL('$1', 'o.posted_by')}
       where o.status = 'active'
-        and ${VISIBLE_PROFILE('o.posted_by', '$1')}
+        and ${VISIBLE_PROFILE('o.posted_by', '$1', 'conn', { allowAdmin: true })}
         and (o.deadline is null or o.deadline >= now()) and (o.event_date is null or o.event_date >= now())
       order by coalesce(o.event_date, o.deadline, o.created_at) asc limit 3`,
     [me.id],

@@ -1,4 +1,5 @@
 import { config } from '../../config.js';
+import { requireVerified, requireVerifiedUnlessSelf } from '../../middleware/auth.js';
 import { AppError } from '../../utils/errors.js';
 import { asyncHandler } from '../../utils/http.js';
 
@@ -28,3 +29,12 @@ export const requireVerifiedV2Email = (req, res, next) => {
 };
 
 export const requireV2MemberPrerequisites = [requireCurrentTerms, requireVerifiedV2Email];
+
+// Networking and other member-to-member v2 features also require admin/institution
+// verification. Self-service profile, settings, media, notifications and analytics
+// routes deliberately keep requireV2MemberPrerequisites so pending members can
+// browse and edit their own profile while awaiting review.
+export const requireVerifiedV2Member = [...requireV2MemberPrerequisites, requireVerified];
+
+/** Own-profile reads stay available while pending; other people's full profiles do not. */
+export const requireVerifiedV2MemberUnlessSelf = requireVerifiedUnlessSelf;

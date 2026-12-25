@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { db } from '../../db.js';
-import { authenticate } from '../../middleware/auth.js';
+import { authenticate, requireVerifiedUnlessSelf } from '../../middleware/auth.js';
 import { validate } from '../../middleware/validate.js';
 import { notFound } from '../../utils/errors.js';
 import { asyncHandler } from '../../utils/http.js';
@@ -13,7 +13,7 @@ export const usersRoutes = Router();
 usersRoutes.use(authenticate);
 
 // Another person's profile, filtered by their privacy settings.
-usersRoutes.get('/:id', validate({ params: idParam }), asyncHandler(async (req, res) => {
+usersRoutes.get('/:id', validate({ params: idParam }), requireVerifiedUnlessSelf, asyncHandler(async (req, res) => {
   const me = req.user;
   const row = await db.one(
     `select ${USER_COLS}, ${PROFILE_COLS}, u.status, u.deactivated_at,

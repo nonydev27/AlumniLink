@@ -57,16 +57,22 @@ adminTransitionRoutes.patch('/:id', validate({ params: idParam, body: decisionSc
        where id = $1 returning *`,
       [request.id, approved ? 'approved' : 'rejected', note || null, req.user.id],
     );
+    // A student who asked for a year still ahead of them is correcting details and
+    // stays a student. Judged at submission time, so a slow review cannot graduate them.
+    const correction = request.submittedRole === 'student'
+      && request.graduationYear > request.createdAt.getFullYear();
     if (approved) {
       // Verified alumni identity fields are DB-locked; this reviewed request is
       // the only permitted path that may rewrite them.
       await t.run("select set_config('app.identity_transition_user', $1, true)", [request.userId]);
-      await t.run(
-        `update users
-         set role = 'alumni', verification_status = 'pending', verified_at = null, verified_by = null
-         where id = $1`,
-        [request.userId],
-      );
+      if (!correction) {
+        await t.run(
+          `update users
+           set role = 'alumni', verification_status = 'pending', verified_at = null, verified_by = null
+           where id = $1`,
+          [request.userId],
+        );
+      }
       await t.run(
         `update profiles set programme = $2, graduation_year = $3, batch = $4::text
          where user_id = $1`,
@@ -89,7 +95,9 @@ adminTransitionRoutes.patch('/:id', validate({ params: idParam, body: decisionSc
       type: 'alumni_verification',
       title: approved ? 'Your alumni transition was approved' : 'Your alumni transition needs attention',
       body: approved
-        ? request.currentRole === 'alumni'
+        ? correction
+          ? 'Your programme and graduation year have been updated.'
+          : request.currentRole === 'alumni'
           ? 'Your updated programme and graduation details were accepted. Alumni Relations will confirm them next.'
           : 'Your account is now an alumni account. An administrator will confirm your details next.'
         : `Your request was not approved. ${note || 'Please check your details and try again.'}`,

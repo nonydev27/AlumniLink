@@ -52,10 +52,13 @@ accountRoutes.post('/alumni-transition', validate({ body: transitionSchema }), a
     throw badRequest('Only students moving to alumni, or verified alumni correcting approved details, can request a review.');
   }
   const body = req.valid.body;
-  if (body.graduationYear > new Date().getFullYear()) {
+  // A future year means a verified student is correcting their details, not graduating.
+  const correctingStudent = req.user.role === 'student' && req.user.verificationStatus === 'verified'
+    && body.graduationYear > new Date().getFullYear();
+  if (body.graduationYear > new Date().getFullYear() && !correctingStudent) {
     throw badRequest('Choose a graduation year that has already passed.');
   }
-  if (changingApprovedAlumni && !body.evidenceUrl) {
+  if ((changingApprovedAlumni || correctingStudent) && !body.evidenceUrl) {
     throw badRequest('Attach evidence so Alumni Relations can re-verify the change.', { evidenceUrl: 'Evidence is required.' });
   }
   try {
@@ -249,26 +252,35 @@ mediaRoutes.post('/uploads',
     if (!contentType || !SUPPORTED_IMAGE_TYPES.includes(contentType)) {
       throw badRequest('Please upload a JPEG, PNG or WebP image.', { file: 'Use a JPEG, PNG or WebP image.' }, 'unsupported_image_type');
     }
-    const usage = await db.one(
-      `select coalesce(sum(byte_size), 0)::bigint as used_bytes
-       from media_assets where owner_user_id = $1 and status in ('confirmed', 'pending')`,
-      [req.user.id],
-    );
-    if (usage.usedBytes + bytes.length > config.mediaStorageQuotaBytes) {
-      throw new AppError(413, 'storage_quota_exceeded', 'Your media storage quota is full. Remove an image and try again.');
-    }
-    const objectKey = await provider.put(contentType, bytes);
+    let objectKey = null;
     try {
-      const asset = await db.one(
-        `insert into media_assets
-           (owner_user_id, status, provider, object_key, content_type, byte_size, alt_text, confirmed_at)
-         values ($1, 'confirmed', $2, $3, $4, $5, $6, now())
-         returning id, status, provider, content_type, byte_size, alt_text, created_at`,
-        [req.user.id, provider.name, objectKey, contentType, bytes.length, altText],
-      );
+      const asset = await tx(async (t) => {
+        // Quota check and row creation share a per-account lock so concurrent
+        // uploads cannot each pass the check below the limit and overshoot it.
+        await t.run(
+          "select pg_advisory_xact_lock(hashtextextended('media-quota:' || $1::text, 0))",
+          [req.user.id],
+        );
+        const usage = await t.one(
+          `select coalesce(sum(byte_size), 0)::bigint as used_bytes
+           from media_assets where owner_user_id = $1 and status in ('confirmed', 'pending')`,
+          [req.user.id],
+        );
+        if (usage.usedBytes + bytes.length > config.mediaStorageQuotaBytes) {
+          throw new AppError(413, 'storage_quota_exceeded', 'Your media storage quota is full. Remove an image and try again.');
+        }
+        objectKey = await provider.put(contentType, bytes);
+        return t.one(
+          `insert into media_assets
+             (owner_user_id, status, provider, object_key, content_type, byte_size, alt_text, confirmed_at)
+           values ($1, 'confirmed', $2, $3, $4, $5, $6, now())
+           returning id, status, provider, content_type, byte_size, alt_text, created_at`,
+          [req.user.id, provider.name, objectKey, contentType, bytes.length, altText],
+        );
+      });
       res.status(201).json({ data: asset });
     } catch (error) {
-      await provider.remove(objectKey);
+      if (objectKey) await provider.remove(objectKey).catch(() => {});
       throw error;
     }
   }));

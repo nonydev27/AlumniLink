@@ -82,6 +82,12 @@ export const requireVerified = (req, res, next) =>
       'Your account is waiting to be verified. You can use this once an administrator has confirmed your details.',
     ));
 
+/** Own-profile reads stay available while pending; other people's profiles do not. */
+export const requireVerifiedUnlessSelf = (req, res, next) =>
+  req.user?.id && req.user.id === req.params.id
+    ? next()
+    : requireVerified(req, res, next);
+
 /** Users can switch AI suggestions off; AI endpoints then politely refuse. */
 export const requireAiEnabled = (req, res, next) =>
   req.user.preferences?.aiEnabled === false

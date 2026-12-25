@@ -266,6 +266,10 @@ test('accepted mentorship connections create a participant relationship and in-a
         { id: 'mentor-1', firstName: 'Ama', email: 'ama@example.edu' },
       ];
     },
+    run: async (sql) => {
+      statements.push({ sql });
+      return 1;
+    },
   };
   const result = await changeConnection({
     connectionId: 'connection-1',
@@ -281,6 +285,7 @@ test('accepted mentorship connections create a participant relationship and in-a
   assert.equal(result.mentorship.mentorId, 'mentor-1');
   assert.equal(result.mentorship.menteeId, 'mentee-1');
   assert.equal(statements.some(({ sql }) => sql.includes('for update')), true);
+  assert.equal(statements.some(({ sql }) => sql.includes('pg_advisory_xact_lock')), true);
   assert.equal(events[0].type, 'mentorship_started');
   assert.equal(events[0].userId, 'mentee-1');
 });
@@ -307,6 +312,11 @@ test('mentorship completion needs both parties and mentor totals stay deduplicat
   let completionRequestedBy = null;
   const database = {
     one: async (sql) => {
+      if (sql.includes('from mentorships') && sql.includes('where id = $1') && !sql.includes('for update')) {
+        return {
+          id: 'mentorship-1', mentorId: 'mentor-1', menteeId: 'mentee-1',
+        };
+      }
       if (sql.includes('for update')) {
         return {
           id: 'mentorship-1', connectionId: 'connection-1', mentorId: 'mentor-1', menteeId: 'mentee-1',
