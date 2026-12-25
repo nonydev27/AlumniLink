@@ -211,8 +211,10 @@ export async function listSavedOpportunities(userId) {
             s.saved_at
        from saved_opportunities s
        join opportunities o on o.id = s.opportunity_id
-       left join users u on u.id = o.posted_by
+       join users u on u.id = o.posted_by
+       ${CONN_LATERAL('$1', 'o.posted_by')}
       where s.user_id = $1 and o.status = 'active'
+        and (o.posted_by = $1 or ${VISIBLE_PROFILE('o.posted_by', '$1', 'conn', { allowAdmin: true })})
       order by s.saved_at desc, o.id`,
     [userId],
   );
