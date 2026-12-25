@@ -108,7 +108,7 @@ connectionsRoutes.get('/', validate({ query: connectionListSchema }), asyncHandl
   const keys = q.cursor ? readCursor(q.cursor, cursor) : null;
   const params = keys
     ? [me.id, q.status, q.limit + 1, q.kind || null, keys[0], keys[1]]
-    : [me.id, q.status, q.limit, offsetOf(q), q.kind || null];
+    : [me.id, q.status, q.limit, q.kind || null, offsetOf(q)];
   const cursorPredicate = keys ? 'and (c.created_at, c.id) < ($5::timestamptz, $6::uuid)' : '';
 
   const rows = await db.all(
@@ -123,7 +123,7 @@ connectionsRoutes.get('/', validate({ query: connectionListSchema }), asyncHandl
         and ($4::text is null or c.kind = $4) and u.status = 'active'
         and u.deactivated_at is null and ${NOT_BLOCKED('$1', 'u.id')} ${cursorPredicate}
       order by c.created_at desc, c.id desc
-      limit $3 ${keys ? '' : 'offset $4'}`,
+      limit $3 ${keys ? '' : 'offset $5'}`,
     params,
   );
 

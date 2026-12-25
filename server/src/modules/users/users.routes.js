@@ -16,7 +16,7 @@ usersRoutes.use(authenticate);
 usersRoutes.get('/:id', validate({ params: idParam }), asyncHandler(async (req, res) => {
   const me = req.user;
   const row = await db.one(
-    `select ${USER_COLS}, ${PROFILE_COLS}, u.status,
+    `select ${USER_COLS}, ${PROFILE_COLS}, u.status, u.deactivated_at,
             conn.id as connection_id, conn.status as connection_status, conn.requester_id as connection_requester_id
        from users u
        join profiles p on p.user_id = u.id
