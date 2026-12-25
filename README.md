@@ -22,7 +22,7 @@ Students and graduates often struggle to stay connected. Contact details scatter
 ## 🛠️ Tech Stack
 * **Frontend:** React.js
 * **Backend:** [To be determined - e.g., Node.js/Express]
-* **Database:** [To be determined - e.g., PostgreSQL/MongoDB]
+* **Database:** PostgreSQL
 
 ## 🚀 Getting Started
 

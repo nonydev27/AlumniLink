@@ -215,7 +215,7 @@ endorsementRouter.post('/:id/skills/:skill/endorse', validate({ params: endorsem
     throw notFound('You can endorse skills only for an accepted connection.');
   }
   const owner = await db.one(
-    `select u.id, p.skills from users u join profiles p on p.user_id = u.id
+    `select u.id, u.email, p.skills from users u join profiles p on p.user_id = u.id
      where u.id = $1 and u.status = 'active' and u.deactivated_at is null
        and u.verification_status = 'verified' and u.role in ('student', 'alumni')
        and coalesce((u.privacy->>'discoverable')::boolean, true)`,
