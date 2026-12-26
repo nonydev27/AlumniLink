@@ -29,7 +29,7 @@ const step = async (name, fn) => { await fn(); passed += 1; console.log(`  ok  $
 
 // The default email adapter does not deliver messages. The outbox deliberately
 // stores only a token id, so derive the same HMAC token the message would carry.
-async function verifyEmail(email) {
+async function verifyEmail(email, password) {
   const outbox = await db.one(
     `select payload from notification_outbox
       where notification_type = 'email_verification' and payload->>'to' = $1
@@ -39,6 +39,7 @@ async function verifyEmail(email) {
   if (!outbox?.payload?.tokenId) throw new Error(`No verification message queued for ${email}`);
   const token = deriveActionToken(outbox.payload.tokenId, 'verify_email');
   await authCall('POST', '/auth/verify-email', { body: { token }, expect: 200 });
+  return (await authCall('POST', '/auth/login', { body: { email, password }, expect: 200 })).data;
 }
 
 const run = Date.now().toString(36);
@@ -66,13 +67,12 @@ try {
     if (!catalog.data.some((row) => row.domain === 'smoke.test')) throw new Error('reviewed domain missing');
   });
   await step('register student + alumni through v2, then verify their emails', async () => {
-    const registeredStudent = await authCall('POST', '/auth/register', { body: student, expect: 202 });
-    await verifyEmail(student.email);
-    s = registeredStudent.data.tokens;
-    const registeredAlumni = await authCall('POST', '/auth/register', { body: alumni, expect: 202 });
-    await verifyEmail(alumni.email);
-    a = registeredAlumni.data.tokens;
-    alumnusId = registeredAlumni.data.user.id;
+    await authCall('POST', '/auth/register', { body: student, expect: 202 });
+    s = (await verifyEmail(student.email, pw)).tokens;
+    await authCall('POST', '/auth/register', { body: alumni, expect: 202 });
+    const signedIn = await verifyEmail(alumni.email, pw);
+    a = signedIn.tokens;
+    alumnusId = signedIn.user.id;
   });
   await step('validation errors are friendly', async () => {
     const r = await authCall('POST', '/auth/register', {

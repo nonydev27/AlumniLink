@@ -254,6 +254,7 @@ test('accepted mentorship connections create a participant relationship and in-a
         return { id: 'connection-1', requesterId: 'mentee-1', recipientId: 'mentor-1', kind: 'mentorship', status: 'pending' };
       }
       if (sql.includes('select u.id')) return { id: 'mentor-1' };
+      if (sql.includes("role = 'student'")) return { ok: 1 };
       if (sql.includes('from blocks')) return null; // no block between the pair
       if (sql.includes('insert into mentorships')) {
         return { id: 'mentorship-1', connectionId: 'connection-1', mentorId: 'mentor-1', menteeId: 'mentee-1', status: 'active' };

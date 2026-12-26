@@ -61,6 +61,10 @@ export async function changeConnection({
       if (!mentor) {
         throw new AppError(409, 'mentor_unavailable', 'This person is no longer available for mentorship requests.');
       }
+      const mentee = await t.one("select 1 as ok from users where id = $1 and role = 'student'", [connection.requesterId]);
+      if (!mentee) {
+        throw new AppError(409, 'mentee_not_student', 'Only students can be mentored, and this person has since graduated.');
+      }
     }
 
     const updated = await t.one(

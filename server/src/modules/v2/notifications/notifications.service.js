@@ -72,6 +72,19 @@ export async function publishNotification(database, event) {
   return notification;
 }
 
+/** Call when a message is retracted or hidden: its text must not survive in notifications or queued mail. */
+export async function retractMessageNotification(database, messageId) {
+  await database.run(
+    `update notifications set body = 'This message was removed.'
+      where notification_type = 'message' and data->>'messageId' = $1`,
+    [messageId],
+  );
+  await database.run(
+    `delete from notification_outbox where dedupe_key = $1 and status in ('queued', 'retry')`,
+    [`email:message:${messageId}`],
+  );
+}
+
 function providerFailureCode(error) {
   return typeof error?.code === 'string' && /^[a-z0-9_]{1,80}$/i.test(error.code)
     ? error.code

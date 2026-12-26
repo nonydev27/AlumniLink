@@ -150,5 +150,8 @@ test('author deletion and audit writes are present on content routes', async () 
   assert.match(admin, /ai_suggestion: /);
 
   const blocks = await source('src/modules/blocks/blocks.routes.js');
-  assert.match(blocks, /status = 'completed'/);
+  assert.match(blocks, /endMentorships\(t, req\.user\.id, userId\)/);
+
+  const relations = await source('src/modules/shared/relations.js');
+  assert.match(relations, /status = 'completed'/);
 });

@@ -12,14 +12,14 @@ import { audit } from '../shared/audit.js';
 import { isBlocked, isConnected, lockUserPair } from '../shared/relations.js';
 import { NOT_BLOCKED, PROFILE_COLS, USER_COLS } from '../shared/sql.js';
 import { toPublicProfile } from '../shared/serializers.js';
-import { publishNotification } from '../v2/notifications/notifications.service.js';
+import { publishNotification, retractMessageNotification } from '../v2/notifications/notifications.service.js';
 
 const sendSchema = z.object({
-  recipientId: z.string().uuid(),
+  recipientId: z.string().toLowerCase().uuid(),
   body: z.string().trim().min(1, 'Please write a message first.').max(4000),
 });
 const listSchema = z.object({
-  before: z.string().uuid().optional(), // id of the oldest message already loaded
+  before: z.string().toLowerCase().uuid().optional(), // id of the oldest message already loaded
   limit: z.coerce.number().int().min(1).max(100).default(30),
 });
 
@@ -191,6 +191,7 @@ messagesRoutes.delete('/messages/:id', validate({ params: idParam }), asyncHandl
       [messageId, req.user.id],
     );
     if (!row) throw notFound('We could not find that message.');
+    await retractMessageNotification(t, row.id);
     await audit(t, req.user.id, 'message.delete', 'message', messageId, { conversationId: message.conversationId });
     return row;
   });

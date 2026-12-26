@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import './zodSetup.js';
 
-export const idParam = z.object({ id: z.string().uuid('That ID is not valid.') });
-export const userIdParam = z.object({ userId: z.string().uuid('That ID is not valid.') });
+export const idParam = z.object({ id: z.string().toLowerCase().uuid('That ID is not valid.') });
+export const userIdParam = z.object({ userId: z.string().toLowerCase().uuid('That ID is not valid.') });
 
 export const pagingShape = {
-  page: z.coerce.number().int().min(1).default(1),
+  page: z.coerce.number().int().min(1).max(100000).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(20),
 };
 export const pagingQuery = z.object(pagingShape);

@@ -119,7 +119,7 @@ const sectionConfigs = [
 function installSectionRoutes(config) {
   const router = Router();
   const { table, fields } = config;
-  const id = z.object({ id: z.string().uuid() });
+  const id = z.object({ id: z.string().toLowerCase().uuid() });
 
   router.get('/', asyncHandler(async (req, res) => {
     const rows = await db.all(
@@ -145,11 +145,18 @@ function installSectionRoutes(config) {
     const body = req.valid.body;
     const keys = Object.keys(body).filter((key) => fields[key]);
     const assignments = keys.map((key, index) => `${fields[key]} = $${index + 3}`);
-    const row = await db.one(
-      `update ${table} set ${assignments.join(', ')}
-       where id = $1 and user_id = $2 returning *`,
-      [req.valid.params.id, req.user.id, ...keys.map((key) => body[key] ?? null)],
-    );
+    let row;
+    try {
+      row = await db.one(
+        `update ${table} set ${assignments.join(', ')}
+         where id = $1 and user_id = $2 returning *`,
+        [req.valid.params.id, req.user.id, ...keys.map((key) => body[key] ?? null)],
+      );
+    } catch (error) {
+      // A partial edit can clash with a value already stored, which only the database sees.
+      if (error.code !== '23514') throw error;
+      throw badRequest('Those values do not fit together. An end date cannot be before the start date, and a current role has no end date.');
+    }
     if (!row) throw notFound('We could not find that profile section.');
     res.json({ data: row });
   }));
@@ -201,7 +208,7 @@ profileOwnerRoutes.put('/career-preferences', validate({ body: careerSchema }), 
 }));
 
 const endorsementParams = z.object({
-  id: z.string().uuid(),
+  id: z.string().toLowerCase().uuid(),
   skill: z.string().trim().min(1).max(100),
 });
 const endorsementListQuery = z.object({ ...pagingShape });
@@ -304,7 +311,7 @@ const recommendationRouter = Router();
 // Route-level guards (rather than router-level) keep unknown paths as 404s.
 const recommendationGuard = [authenticate, requireRole('student', 'alumni'), ...requireVerifiedV2Member];
 const requestSchema = z.object({
-  authorUserId: z.string().uuid(),
+  authorUserId: z.string().toLowerCase().uuid(),
   requestMessage: z.string().trim().max(1000).optional(),
 }).strict();
 recommendationRouter.post('/recommendations/requests', ...recommendationGuard, validate({ body: requestSchema }), asyncHandler(async (req, res) => {
