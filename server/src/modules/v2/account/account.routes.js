@@ -311,19 +311,33 @@ mediaRoutes.delete('/:id', validate({ params: idParam, body: z.object({}).strict
   asyncHandler(async (req, res) => {
     const provider = getMediaStorageProvider();
     if (!provider) unavailableMedia();
-    const asset = await tx(async (t) => t.one(
-      `update media_assets set status = 'deleted', deleted_at = now()
-       where id = $1 and owner_user_id = $2 and status <> 'deleted' returning *`,
-      [req.valid.params.id, req.user.id],
-    ));
+    const asset = await tx(async (t) => {
+      const row = await t.one(
+        `update media_assets set status = 'deleted', deleted_at = now()
+         where id = $1 and owner_user_id = $2 and status <> 'deleted' returning *`,
+        [req.valid.params.id, req.user.id],
+      );
+      if (row) {
+        await t.run(
+          `update profiles set
+             avatar_alt = case when avatar_url = $2 then null else avatar_alt end,
+             avatar_url = nullif(avatar_url, $2),
+             banner_alt = case when banner_url = $2 then null else banner_alt end,
+             banner_url = nullif(banner_url, $2)
+           where user_id = $1`,
+          [req.user.id, `/api/v2/media/${row.id}/file`],
+        );
+      }
+      return row;
+    });
     if (!asset) throw notFound('We could not find that upload.');
     await provider.remove(asset.objectKey);
     res.status(204).end();
   }));
 
 const profileMediaSchema = z.object({
-  avatarAssetId: z.string().uuid().nullable().optional(),
-  bannerAssetId: z.string().uuid().nullable().optional(),
+  avatarAssetId: z.string().toLowerCase().uuid().nullable().optional(),
+  bannerAssetId: z.string().toLowerCase().uuid().nullable().optional(),
 }).strict().refine((v) => Object.keys(v).length > 0, 'Choose an image to update.');
 
 // Attach a confirmed upload to the profile. Only owned assets are accepted, and
