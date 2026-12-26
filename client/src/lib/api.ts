@@ -228,10 +228,11 @@ export function toClientUser(row: ServerUser) {
 type AuthResult = {
   data: {
     user?: ServerUser
-    tokens: TokenSet
+    tokens?: TokenSet
+    accepted?: boolean
     verificationRequired?: boolean
     termsAcceptanceRequired?: boolean
-    verification?: { delivery: string }
+    verification?: { required?: boolean; delivery: string }
     message?: string
   }
 }

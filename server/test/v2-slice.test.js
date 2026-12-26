@@ -63,6 +63,8 @@ test('v2 signup queues verification durably without inventing email delivery', a
   });
   assert.equal(result.verification.required, true);
   assert.equal(result.verification.delivery, 'queued');
+  assert.equal(result.tokens, undefined);
+  assert.equal(result.user, undefined);
   assert.equal(JSON.stringify(result).includes('rawToken'), false);
   assert.equal(statements.some((sql) => sql.includes('insert into email_action_tokens')), true);
   assert.equal(statements.some((sql) => sql.includes('insert into notification_outbox')), true);
@@ -358,23 +360,31 @@ test('mentorship completion needs both parties and mentor totals stay deduplicat
   assert.equal(events[1].userId, 'mentor-1');
 });
 
-test('v2 registration endpoint creates an unverified account and queues verification', async (t) => {
+test('v2 registration endpoint creates an unverified account and hides duplicate emails', async (t) => {
   const app = createApp();
   const server = createServer(app);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise((resolve) => server.close(resolve)));
   const { port } = server.address();
-  const email = `signup-${Date.now()}@example.edu`;
-  const response = await fetch(`http://127.0.0.1:${port}/api/v2/auth/register`, {
+  const email = `signup-${Date.now()}-${Math.random().toString(16).slice(2)}@example.edu`;
+  const register = () => fetch(`http://127.0.0.1:${port}/api/v2/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...signup, email }),
-  });
-  const payload = await response.json();
+  }).then(async (response) => ({ response, payload: await response.json() }));
+  const { response, payload } = await register();
   assert.equal(response.status, 202, JSON.stringify(payload));
+  assert.equal(payload.data.accepted, true);
   assert.equal(payload.data.verification.required, true);
-  assert.equal(Boolean(payload.data.tokens?.accessToken), true);
+  assert.equal(payload.data.tokens, undefined);
+  assert.equal(payload.data.user, undefined);
   assert.equal(payload.data.verification.rawToken, undefined);
+
+  // Registering the same address again must be indistinguishable from the first
+  // request so the endpoint cannot be used to enumerate accounts.
+  const duplicate = await register();
+  assert.equal(duplicate.response.status, 202);
+  assert.deepEqual(duplicate.payload, payload);
 });
 
 test('public v2 endpoints are reachable and unknown paths return 404', async (t) => {

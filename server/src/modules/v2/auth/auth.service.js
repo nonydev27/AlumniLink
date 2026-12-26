@@ -6,17 +6,23 @@ import { ensureBatchGroup } from '../../groups/batchGroups.js';
 import { finalizeStudentIdentity } from '../../shared/institution.js';
 import { loadSelf } from '../../me/me.service.js';
 import { refresh as v1Refresh, logout as v1Logout } from '../../auth/auth.service.js';
-import { AppError, conflict, unauthorized } from '../../../utils/errors.js';
+import { AppError, unauthorized } from '../../../utils/errors.js';
 import { accessTokenExpiry, newRefreshToken, hashToken, signAccessToken } from '../../../utils/tokens.js';
 import { createEmailAction, consumeEmailAction } from './email-actions.js';
 import { publishNotification } from '../notifications/notifications.service.js';
 
 const DUMMY_HASH = bcrypt.hashSync('alumnilink-dummy-password', config.bcryptRounds);
-const EMAIL_TAKEN = () => conflict(
-  'An account with this email already exists. Try logging in instead.',
-  'email_taken',
-  { email: 'This email is already registered.' },
-);
+
+// Every registration gets this exact response, whether the email was new or
+// already registered. No session is issued here, so the two cases cannot be
+// told apart by response body, status, or by trying the returned token.
+function registrationAccepted() {
+  return {
+    accepted: true,
+    verification: { required: true, delivery: 'queued' },
+    message: 'If this address can be registered, check your inbox for a verification link. If you already have an account, log in instead.',
+  };
+}
 
 function termsVersion() {
   if (!Object.values(config.terms).every(Boolean)) {
@@ -59,66 +65,61 @@ function suggestedHandle(firstName, lastName) {
  * is created unverified and the verification message is queued in the outbox.
  * Nothing is ever reported as delivered unless a provider acknowledges it.
  */
-export async function registerV2(input, {
-  database = db,
-  transaction = tx,
-  meta = {},
-  loadUser = loadSelf,
-} = {}) {
+export async function registerV2(input, { transaction = tx } = {}) {
   const version = termsVersion();
-  if (await database.one('select 1 as ok from users where lower(email) = $1', [input.email])) throw EMAIL_TAKEN();
-
+  // Hash before touching the database so duplicate-email attempts take roughly
+  // as long as new registrations and do not form a timing side-channel.
   const passwordHash = await bcrypt.hash(input.password, config.bcryptRounds);
 
-  try {
-    return await transaction(async (t) => {
-      const handle = suggestedHandle(input.firstName, input.lastName);
-      // Nobody is network-verified at sign-up. Students are finalized only after
-      // email verification against an approved institution domain; alumni stay
-      // pending until Alumni Relations reviews them.
-      const user = await t.one(
-        `insert into users
-           (email, password_hash, role, first_name, last_name, handle,
-            verification_status, verified_at, terms_accepted_version, terms_accepted_at)
-         values ($1, $2, $3, $4, $5, $6, 'pending', null, $7, now())
-         returning id, role, auth_epoch`,
-        [input.email, passwordHash, input.role, input.firstName, input.lastName, handle, version],
-      );
-      await t.run(
-        'insert into profiles (user_id, programme, graduation_year, batch) values ($1, $2, $3, $4)',
-        [user.id, input.programme, input.graduationYear, String(input.graduationYear)],
-      );
-      await t.run(
-        'insert into user_terms_acceptances (user_id, terms_version) values ($1, $2) on conflict do nothing',
-        [user.id, version],
-      );
-      await ensureBatchGroup(t, user.id, input.programme, input.graduationYear);
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      await transaction(async (t) => {
+        const handle = suggestedHandle(input.firstName, input.lastName);
+        // Nobody is network-verified at sign-up. Students are finalized only after
+        // email verification against an approved institution domain; alumni stay
+        // pending until Alumni Relations reviews them.
+        const user = await t.one(
+          `insert into users
+             (email, password_hash, role, first_name, last_name, handle,
+              verification_status, verified_at, terms_accepted_version, terms_accepted_at)
+           values ($1, $2, $3, $4, $5, $6, 'pending', null, $7, now())
+           returning id, role, auth_epoch`,
+          [input.email, passwordHash, input.role, input.firstName, input.lastName, handle, version],
+        );
+        await t.run(
+          'insert into profiles (user_id, programme, graduation_year, batch) values ($1, $2, $3, $4)',
+          [user.id, input.programme, input.graduationYear, String(input.graduationYear)],
+        );
+        await t.run(
+          'insert into user_terms_acceptances (user_id, terms_version) values ($1, $2) on conflict do nothing',
+          [user.id, version],
+        );
+        await ensureBatchGroup(t, user.id, input.programme, input.graduationYear);
 
-      const verification = await createEmailAction(t, {
-        userId: user.id,
-        purpose: 'verify_email',
-        emailAddress: input.email,
-        ttlMinutes: config.emailVerificationTtlMinutes,
-        notificationType: 'email_verification',
+        await createEmailAction(t, {
+          userId: user.id,
+          purpose: 'verify_email',
+          emailAddress: input.email,
+          ttlMinutes: config.emailVerificationTtlMinutes,
+          notificationType: 'email_verification',
+        });
       });
-      const tokens = await issueTokens(t, user, meta);
-      return {
-        user: await loadUser(user.id, t),
-        tokens,
-        verification: {
-          required: true,
-          expiresAt: verification.expiresAt,
-          // Durable intent, independent of the API's provider setting: the
-          // worker is the only component that can claim delivery capability.
-          delivery: 'queued',
-        },
-        message: 'Check your email to confirm your address. Your account is ready to use once you verify.',
-      };
-    });
-  } catch (error) {
-    if (error.code === '23505') throw EMAIL_TAKEN();
-    throw error;
+      return registrationAccepted();
+    } catch (error) {
+      if (error.code === '23505') {
+        // A colliding random handle gets a fresh one; a conflicting email (from
+        // users.email or an existing pending-email claim) gets the same neutral
+        // reply as a successful signup.
+        if (error.constraint === 'users_handle_key') {
+          if (attempt < 2) continue;
+          throw error;
+        }
+        return registrationAccepted();
+      }
+      throw error;
+    }
   }
+  throw new Error('Could not allocate a unique handle for registration.');
 }
 
 /**

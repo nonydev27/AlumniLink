@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import { AuthCard } from '../components/auth/AuthCard'
 import { Button } from '../components/ui/Button'
 import { TextField } from '../components/ui/Field'
-import { authApi, messageOf } from '../lib/api'
+import { authApi, getTokens, messageOf } from '../lib/api'
 import { useStore } from '../lib/store'
 
 export default function VerifyEmailPage() {
@@ -11,7 +11,7 @@ export default function VerifyEmailPage() {
   const token = params.get('token')
   const { me, gate, markVerified } = useStore()
   const navigate = useNavigate()
-  const [email, setEmail] = useState(me?.email ?? '')
+  const [email, setEmail] = useState(params.get('email') ?? me?.email ?? '')
   const [status, setStatus] = useState<'idle' | 'working' | 'done' | 'error'>(token ? 'working' : 'idle')
   const [message, setMessage] = useState<string | null>(null)
   const attempted = useRef<string | null>(null)
@@ -24,8 +24,12 @@ export default function VerifyEmailPage() {
       .then(async () => {
         const next = await markVerified()
         setStatus('done')
-        setMessage('Your email is verified. You can continue to your account.')
-        if (next.termsAcceptanceRequired) navigate('/accept-terms', { replace: true })
+        if (getTokens()?.accessToken) {
+          setMessage('Your email is verified. You can continue to your account.')
+          if (next.termsAcceptanceRequired) navigate('/accept-terms', { replace: true })
+        } else {
+          setMessage('Your email is verified. Log in to continue.')
+        }
       })
       .catch((cause: unknown) => {
         setStatus('error')
@@ -63,7 +67,9 @@ export default function VerifyEmailPage() {
             {status === 'working' ? 'Checking your verification link…' : message}
           </p>
           {status === 'done' && gate.termsAcceptanceRequired === false && (
-            <Button size="lg" className="w-full" onClick={() => navigate('/dashboard', { replace: true })}>Continue to dashboard</Button>
+            getTokens()?.accessToken
+              ? <Button size="lg" className="w-full" onClick={() => navigate('/dashboard', { replace: true })}>Continue to dashboard</Button>
+              : <Button size="lg" className="w-full" onClick={() => navigate('/login', { replace: true })}>Go to login</Button>
           )}
           {status === 'error' && (
             <Button variant="secondary" size="lg" className="w-full" onClick={() => navigate('/verify-email', { replace: true })}>Request a new link</Button>

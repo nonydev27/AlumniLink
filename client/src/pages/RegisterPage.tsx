@@ -54,7 +54,7 @@ export default function RegisterPage() {
         graduationYear: Number(form.gradYear),
         acceptTerms: form.acceptTerms,
       })
-      navigate('/verify-email?sent=1', { replace: true })
+      navigate(`/verify-email?sent=1&email=${encodeURIComponent(form.email.trim())}`, { replace: true })
     } catch (cause) {
       setServerError(messageOf(cause))
     } finally {

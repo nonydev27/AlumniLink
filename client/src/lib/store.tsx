@@ -162,7 +162,7 @@ function useStoreValue() {
     async login(email: string, password: string): Promise<AuthGate> {
       const result = await authApi.login(email, password)
       const { user, tokens } = result.data
-      if (!user) throw new Error('The server did not return your account details.')
+      if (!user || !tokens) throw new Error('The server did not return your account details.')
       const next: AuthGate = {
         verificationRequired: result.data.verificationRequired === true,
         termsAcceptanceRequired: result.data.termsAcceptanceRequired === true,
@@ -182,10 +182,16 @@ function useStoreValue() {
         graduationYear: input.graduationYear,
         acceptTerms: input.acceptTerms,
       })
-      const user = result.data.user
+      const { user, tokens } = result.data
       const next: AuthGate = { verificationRequired: true, termsAcceptanceRequired: false }
-      saveSession(result.data.tokens, { user, ...next })
-      applyUser(user)
+      if (user && tokens) {
+        saveSession(tokens, { user, ...next })
+        applyUser(user)
+      } else {
+        // Registration is deliberately neutral and does not sign the user in;
+        // they verify their email first and then log in.
+        clearTokens()
+      }
       applyGate(next)
       return result.data
     },

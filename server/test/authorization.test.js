@@ -993,3 +993,30 @@ test('media uploads serialize quota checks per account', async () => {
   assert.equal(payload.data.contentType, 'image/png');
   await pool.query('delete from media_assets where owner_user_id = $1', [member.id]);
 });
+
+test('group post feeds hide pending, administrative and unverified member authors', async (t) => {
+  const member = await seedUser({ role: 'student' });
+  const pendingAuthor = await seedUser({ role: 'student' });
+  const adminAuthor = await seedUser({ role: 'admin' });
+  await pool.query("update users set verification_status = 'pending' where id = $1", [pendingAuthor.id]);
+  const groupId = randomUUID();
+  const programme = `Moderation ${groupId.slice(0, 8)}`;
+  await pool.query(
+    `insert into groups (id, name, programme, graduation_year) values ($1, $2, $3, 2020)`,
+    [groupId, `Batch ${programme}`, programme],
+  );
+  await pool.query(
+    `insert into group_members (group_id, user_id) values ($1, $2), ($1, $3), ($1, $4)`,
+    [groupId, member.id, pendingAuthor.id, adminAuthor.id],
+  );
+  await pool.query(
+    `insert into group_posts (group_id, author_id, body)
+     values ($1, $2, 'visible post'), ($1, $3, 'pending post'), ($1, $4, 'admin post')`,
+    [groupId, member.id, pendingAuthor.id, adminAuthor.id],
+  );
+  t.after(() => pool.query('delete from groups where id = $1', [groupId]));
+  const token = await signIn(origin, member.email);
+  const result = await call(origin, 'GET', `/api/v1/groups/${groupId}/posts?limit=20`, { token });
+  assert.equal(result.status, 200, JSON.stringify(result.payload));
+  assert.deepEqual(result.payload.data.map((post) => post.body), ['visible post']);
+});
