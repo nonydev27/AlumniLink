@@ -116,7 +116,8 @@ groupsRoutes.get('/:id/posts', validate({ params: idParam, query: hybridPagingQu
             p.avatar_url, p.avatar_alt ${keys ? '' : ', count(*) over() as total'}
        from group_posts gp join users u on u.id = gp.author_id join profiles p on p.user_id = u.id
       where gp.group_id = $1 and gp.status = 'visible' and u.status = 'active'
-        and u.deactivated_at is null
+        and u.deactivated_at is null and u.verification_status = 'verified'
+        and u.role in ('student', 'alumni')
         and ${NOT_BLOCKED('$3', 'u.id')}
         ${keys ? 'and (gp.created_at, gp.id) < ($4::timestamptz, $5::uuid)' : ''}
       order by gp.created_at desc, gp.id desc
