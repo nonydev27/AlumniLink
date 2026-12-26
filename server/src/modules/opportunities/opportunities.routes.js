@@ -61,7 +61,7 @@ opportunitiesRoutes.get('/', validate({ query: listSchema }), asyncHandler(async
   const where = [NOT_BLOCKED('$1', 'o.posted_by')];
 
   if (q.mine) where.push('o.posted_by = $1'); // owners see every status of their own posts
-  else where.push("o.status = 'active'", VISIBLE_PROFILE('o.posted_by', '$1'));
+  else where.push("o.status = 'active'", VISIBLE_PROFILE('o.posted_by', '$1', 'conn', { allowAdmin: true }));
 
   if (!q.includePast && !q.mine) {
     where.push('(o.deadline is null or o.deadline >= now())', "(o.event_date is null or o.event_date >= now() - interval '1 day')");
@@ -120,7 +120,7 @@ opportunitiesRoutes.get('/:id', validate({ params: idParam }), asyncHandler(asyn
     `select ${COLS} from opportunities o join users u on u.id = o.posted_by
        ${CONN_LATERAL('$2', 'o.posted_by')}
       where o.id = $1
-        and (o.posted_by = $2 or ${VISIBLE_PROFILE('o.posted_by', '$2', 'conn', { admin: req.user.role === 'admin' })})`,
+        and (o.posted_by = $2 or ${VISIBLE_PROFILE('o.posted_by', '$2', 'conn', { admin: req.user.role === 'admin', allowAdmin: true })})`,
     [req.valid.params.id, req.user.id],
   );
   const canSee = row && (row.status === 'active' || row.postedBy === req.user.id || req.user.role === 'admin');
@@ -161,8 +161,12 @@ const UPDATABLE = {
   isRemote: 'is_remote', applyUrl: 'apply_url', eventDate: 'event_date', deadline: 'deadline', tags: 'tags', status: 'status',
 };
 
-async function loadOwned(id, user) {
-  const o = await db.one('select id, posted_by, status, type, event_date, deadline from opportunities where id = $1', [id]);
+async function loadOwned(d, id, user, { forUpdate = false } = {}) {
+  const o = await d.one(
+    `select id, posted_by, status, type, event_date, deadline
+       from opportunities where id = $1${forUpdate ? ' for update' : ''}`,
+    [id],
+  );
   if (!o) throw notFound('We could not find that opportunity.');
   if (o.postedBy !== user.id && user.role !== 'admin') throw forbidden('You can only change opportunities you posted.');
   if (['hidden', 'deleted'].includes(o.status) && user.role !== 'admin') {
@@ -172,26 +176,28 @@ async function loadOwned(id, user) {
 }
 
 opportunitiesRoutes.patch('/:id', requireRole('alumni', 'admin'), validate({ params: idParam, body: updateSchema }), asyncHandler(async (req, res) => {
-  const o = await loadOwned(req.valid.params.id, req.user);
-  const body = { ...req.valid.body };
-  if (body.tags) body.tags = uniqueClean(body.tags, { max: 15 });
-  checkDates(body.type ?? o.type, body, o);
+  const row = await tx(async (t) => {
+    const o = await loadOwned(t, req.valid.params.id, req.user, { forUpdate: true });
+    const body = { ...req.valid.body };
+    if (body.tags) body.tags = uniqueClean(body.tags, { max: 15 });
+    checkDates(body.type ?? o.type, body, o);
 
-  const sets = [];
-  const params = [o.id];
-  for (const [key, column] of Object.entries(UPDATABLE)) {
-    if (key in body) { params.push(body[key]); sets.push(`${column} = $${params.length}`); }
-  }
-  if (!sets.length) throw badRequest('Nothing to update.');
-  await db.run(`update opportunities set ${sets.join(', ')} where id = $1`, params);
-  const row = await db.one(`select ${COLS} from opportunities o join users u on u.id = o.posted_by where o.id = $1`, [o.id]);
+    const sets = [];
+    const params = [o.id];
+    for (const [key, column] of Object.entries(UPDATABLE)) {
+      if (key in body) { params.push(body[key]); sets.push(`${column} = $${params.length}`); }
+    }
+    if (!sets.length) throw badRequest('Nothing to update.');
+    await t.run(`update opportunities set ${sets.join(', ')} where id = $1`, params);
+    return t.one(`select ${COLS} from opportunities o join users u on u.id = o.posted_by where o.id = $1`, [o.id]);
+  });
   res.json({ opportunity: toOpportunity(row) });
 }));
 
 // Author removal hides the post from feeds but keeps it for audit and reports.
 opportunitiesRoutes.delete('/:id', requireRole('alumni', 'admin'), validate({ params: idParam }), asyncHandler(async (req, res) => {
-  const o = await loadOwned(req.valid.params.id, req.user);
   await tx(async (t) => {
+    const o = await loadOwned(t, req.valid.params.id, req.user, { forUpdate: true });
     const removed = await t.one(
       `update opportunities set status = 'deleted'
         where id = $1 and status in ('active', 'closed') returning id`,

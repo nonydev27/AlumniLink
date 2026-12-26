@@ -113,7 +113,7 @@ adminRoutes.patch('/users/:id/status', validate({
     );
     if (!r) return null;
     if (status === 'suspended') {
-      await t.run('update refresh_tokens set revoked_at = now() where user_id = $1 and revoked_at is null', [r.id]);
+      await t.one("select advance_user_auth_epoch($1, 'sessions_revoked') as auth_epoch", [r.id]);
     }
     await audit(t, req.user.id, `user_${status}`, 'user', r.id, { note: note || null });
     return r;
@@ -201,7 +201,7 @@ adminRoutes.patch('/reports/:id', validate({
             [author.uid],
           );
           if (suspended) {
-            await t.run('update refresh_tokens set revoked_at = now() where user_id = $1 and revoked_at is null', [suspended.id]);
+            await t.one("select advance_user_auth_epoch($1, 'sessions_revoked') as auth_epoch", [suspended.id]);
             await audit(t, req.user.id, 'user_suspended', 'user', suspended.id, { reportId: report.id });
           }
         }

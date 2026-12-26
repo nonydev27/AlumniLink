@@ -6,10 +6,10 @@ import { validate } from '../../../middleware/validate.js';
 import { badRequest, conflict, forbidden, notFound } from '../../../utils/errors.js';
 import { asyncHandler } from '../../../utils/http.js';
 import { httpUrl, idParam, pagingShape } from '../../../utils/schemas.js';
-import { isBlocked, isConnected } from '../../shared/relations.js';
+import { isBlocked, isConnected, lockUserPair } from '../../shared/relations.js';
 import { PROFILE_COLS, USER_COLS, profileVisibleTo } from '../../shared/sql.js';
 import { toPublicProfile } from '../../shared/serializers.js';
-import { requireV2MemberPrerequisites } from '../middleware.js';
+import { requireVerifiedV2Member, requireVerifiedV2MemberUnlessSelf, requireV2MemberPrerequisites } from '../middleware.js';
 import { scheduleProfileView } from '../analytics/analytics.service.js';
 import { publishNotification } from '../notifications/notifications.service.js';
 
@@ -207,25 +207,28 @@ const endorsementParams = z.object({
 const endorsementListQuery = z.object({ ...pagingShape });
 
 const endorsementRouter = Router();
-endorsementRouter.use(authenticate, requireRole('student', 'alumni'), ...requireV2MemberPrerequisites);
+endorsementRouter.use(authenticate, requireRole('student', 'alumni'), ...requireVerifiedV2Member);
 endorsementRouter.post('/:id/skills/:skill/endorse', validate({ params: endorsementParams, body: empty }), asyncHandler(async (req, res) => {
   const { id: ownerId, skill } = req.valid.params;
   if (ownerId === req.user.id) throw badRequest('You cannot endorse your own skill.');
-  if (await isBlocked(db, req.user.id, ownerId) || !(await isConnected(db, req.user.id, ownerId))) {
-    throw notFound('You can endorse skills only for an accepted connection.');
-  }
-  const owner = await db.one(
-    `select u.id, u.email, p.skills from users u join profiles p on p.user_id = u.id
-     where u.id = $1 and u.status = 'active' and u.deactivated_at is null
-       and u.verification_status = 'verified' and u.role in ('student', 'alumni')
-       and coalesce((u.privacy->>'discoverable')::boolean, true)`,
-    [ownerId],
-  );
-  if (!owner) throw notFound('We could not find that person.');
-  if (!(owner.skills || []).some((claimed) => claimed.trim().toLowerCase() === skill.trim().toLowerCase())) {
-    throw badRequest('You can endorse only skills listed on this profile.', { skill: 'Choose a skill from the profile.' });
-  }
   const endorsement = await tx(async (t) => {
+    // Serialize with blocks/connection cancellation so an endorsement cannot be
+    // inserted after a concurrent block or disconnect commits.
+    await lockUserPair(t, req.user.id, ownerId);
+    if (await isBlocked(t, req.user.id, ownerId) || !(await isConnected(t, req.user.id, ownerId))) {
+      throw notFound('You can endorse skills only for an accepted connection.');
+    }
+    const owner = await t.one(
+      `select u.id, u.email, p.skills from users u join profiles p on p.user_id = u.id
+       where u.id = $1 and u.status = 'active' and u.deactivated_at is null
+         and u.verification_status = 'verified' and u.role in ('student', 'alumni')
+         and coalesce((u.privacy->>'discoverable')::boolean, true)`,
+      [ownerId],
+    );
+    if (!owner) throw notFound("We couldn't find that person.");
+    if (!(owner.skills || []).some((claimed) => claimed.trim().toLowerCase() === skill.trim().toLowerCase())) {
+      throw badRequest('You can endorse only skills listed on this profile.', { skill: 'Choose a skill from the profile.' });
+    }
     const row = await t.one(
       `insert into skill_endorsements (owner_user_id, endorser_user_id, skill)
        values ($1, $2, $3)
@@ -264,7 +267,14 @@ endorsementRouter.delete('/:id/skills/:skill/endorse', validate({ params: endors
 endorsementRouter.get('/:id/endorsements', validate({ params: idParam, query: endorsementListQuery }), asyncHandler(async (req, res) => {
   const targetId = req.valid.params.id;
   if (targetId !== req.user.id) {
-    if (await isBlocked(db, req.user.id, targetId) || !(await isConnected(db, req.user.id, targetId))) {
+    const target = await db.one(
+      `select u.id, u.status, u.deactivated_at, u.verification_status, u.role, u.privacy
+         from users u where u.id = $1`,
+      [targetId],
+    );
+    const connected = target ? await isConnected(db, req.user.id, targetId) : false;
+    if (!target || await isBlocked(db, req.user.id, targetId) || !connected
+      || !profileVisibleTo(target, req.user, connected)) {
       throw notFound('We could not find those endorsements.');
     }
   }
@@ -292,7 +302,7 @@ endorsementRouter.get('/:id/endorsements', validate({ params: idParam, query: en
 
 const recommendationRouter = Router();
 // Route-level guards (rather than router-level) keep unknown paths as 404s.
-const recommendationGuard = [authenticate, requireRole('student', 'alumni'), ...requireV2MemberPrerequisites];
+const recommendationGuard = [authenticate, requireRole('student', 'alumni'), ...requireVerifiedV2Member];
 const requestSchema = z.object({
   authorUserId: z.string().uuid(),
   requestMessage: z.string().trim().max(1000).optional(),
@@ -300,16 +310,28 @@ const requestSchema = z.object({
 recommendationRouter.post('/recommendations/requests', ...recommendationGuard, validate({ body: requestSchema }), asyncHandler(async (req, res) => {
   const authorId = req.valid.body.authorUserId;
   if (authorId === req.user.id) throw badRequest('You cannot request a recommendation from yourself.');
-  if (await isBlocked(db, req.user.id, authorId) || !(await isConnected(db, req.user.id, authorId))) {
-    throw notFound('Recommendations can be requested only from an accepted connection.');
-  }
-  const row = await db.one(
-    `insert into recommendation_requests
-       (requester_user_id, author_user_id, subject_user_id, request_message)
-     values ($1, $2, $1, $3)
-     returning id, requester_user_id, author_user_id, subject_user_id, status, request_message, requested_at`,
-    [req.user.id, authorId, req.valid.body.requestMessage || null],
-  );
+  const row = await tx(async (t) => {
+    // Serialize with blocks/disconnects and re-check the target's visibility
+    // under the pair lock before creating the request.
+    await lockUserPair(t, req.user.id, authorId);
+    const author = await t.one(
+      `select u.id, u.status, u.deactivated_at, u.verification_status, u.role, u.privacy
+         from users u where u.id = $1`,
+      [authorId],
+    );
+    const connected = author ? await isConnected(t, req.user.id, authorId) : false;
+    if (!author || await isBlocked(t, req.user.id, authorId) || !connected
+      || !profileVisibleTo(author, req.user, connected)) {
+      throw notFound('Recommendations can be requested only from an accepted connection.');
+    }
+    return t.one(
+      `insert into recommendation_requests
+         (requester_user_id, author_user_id, subject_user_id, request_message)
+       values ($1, $2, $1, $3)
+       returning id, requester_user_id, author_user_id, subject_user_id, status, request_message, requested_at`,
+      [req.user.id, authorId, req.valid.body.requestMessage || null],
+    );
+  });
   res.status(201).json({ data: row });
 }));
 
@@ -355,6 +377,15 @@ recommendationRouter.patch('/recommendations/:id', ...recommendationGuard, valid
       [req.valid.params.id],
     );
     if (!current) throw notFound('We could not find that recommendation request.');
+    // A block stops new text reaching the other person. Hiding and withdrawing stay
+    // available so either side can still take something down.
+    const participant = [current.authorUserId, current.subjectUserId].includes(req.user.id);
+    if (participant && ['write', 'approve'].includes(action)) {
+      await lockUserPair(t, current.authorUserId, current.subjectUserId);
+      if (await isBlocked(t, current.authorUserId, current.subjectUserId)) {
+        throw notFound('We could not find that recommendation request.');
+      }
+    }
     let update;
     if (action === 'write') {
       if (current.authorUserId !== req.user.id || !['requested', 'drafted'].includes(current.status)) {
@@ -410,7 +441,7 @@ export function profileStrength(row, sections = {}) {
 }
 
 const fullProfileRouter = Router();
-fullProfileRouter.get('/:id/full', authenticate, ...requireV2MemberPrerequisites,
+fullProfileRouter.get('/:id/full', authenticate, ...requireV2MemberPrerequisites, requireVerifiedV2MemberUnlessSelf,
   validate({ params: idParam }), asyncHandler(async (req, res) => {
   const viewer = req.user;
   const row = await db.one(

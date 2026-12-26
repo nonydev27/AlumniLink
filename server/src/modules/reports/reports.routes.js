@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { db } from '../../db.js';
-import { authenticate, requireRole } from '../../middleware/auth.js';
+import { authenticate, requireRole, requireVerified } from '../../middleware/auth.js';
 import { validate } from '../../middleware/validate.js';
 import { badRequest, conflict, notFound } from '../../utils/errors.js';
 import { asyncHandler } from '../../utils/http.js';
@@ -33,7 +33,7 @@ const VISIBLE_TO_REPORTER = {
 };
 
 export const reportsRoutes = Router();
-reportsRoutes.use(authenticate, requireRole('student', 'alumni'));
+reportsRoutes.use(authenticate, requireRole('student', 'alumni'), requireVerified);
 
 reportsRoutes.post('/', validate({ body: schema }), asyncHandler(async (req, res) => {
   const { targetType, targetId, reason, details } = req.valid.body;

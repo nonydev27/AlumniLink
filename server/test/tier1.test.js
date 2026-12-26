@@ -107,8 +107,11 @@ test('approved alumni identity fields need a reviewed transition request', () =>
     { role: 'alumni', verificationStatus: 'pending' }, { graduationYear: 2019 },
   ));
   assert.doesNotThrow(() => assertProfileIdentityWritable(
-    { role: 'student', verificationStatus: 'verified' }, { programme: 'Physics' },
+    { role: 'student', verificationStatus: 'pending' }, { programme: 'Physics' },
   ));
+  assert.throws(() => assertProfileIdentityWritable(
+    { role: 'student', verificationStatus: 'verified' }, { programme: 'Physics' },
+  ), (error) => error.code === 'identity_reverification_required');
   assert.throws(() => assertProfileIdentityWritable(
     { role: 'alumni', verificationStatus: 'verified' }, { programme: 'Physics' },
   ), (error) => error.code === 'identity_reverification_required');

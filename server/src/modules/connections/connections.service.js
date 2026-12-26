@@ -1,5 +1,6 @@
 import { tx } from '../../db.js';
 import { AppError, conflict, forbidden, notFound } from '../../utils/errors.js';
+import { lockUserPair } from '../shared/relations.js';
 import { publishNotification } from '../v2/notifications/notifications.service.js';
 
 const NEW_STATUS = Object.freeze({ accept: 'accepted', decline: 'declined', cancel: 'cancelled' });
@@ -15,6 +16,16 @@ export async function changeConnection({
   if (!nextStatus) throw new AppError(400, 'invalid_connection_action', 'That connection action is not supported.');
 
   return transaction(async (t) => {
+    // Locate the participants before taking the pair lock, then re-read the row
+    // under lock so a concurrent block can commit first and cancel this action.
+    const locator = await t.one(
+      `select id, requester_id, recipient_id
+         from connections
+        where id = $1 and (requester_id = $2 or recipient_id = $2)`,
+      [connectionId, actorId],
+    );
+    if (!locator) throw notFound('We could not find that request.');
+    await lockUserPair(t, locator.requesterId, locator.recipientId);
     const connection = await t.one(
       `select id, requester_id, recipient_id, kind, status
        from connections

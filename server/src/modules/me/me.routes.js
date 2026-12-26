@@ -56,12 +56,15 @@ export const PROFILE_WRITE_COLUMNS = Object.freeze({
 });
 export const USER_WRITE_COLUMNS = Object.freeze({ firstName: 'first_name', lastName: 'last_name' });
 
-/** Approved alumni identity is immutable until a reviewed alumni transition request applies it. */
+/**
+ * Programme and year decide which batch group someone can read, so a verified
+ * member's values are immutable until a reviewed request changes them.
+ */
 export function assertProfileIdentityWritable(user, body) {
-  if (user?.role === 'alumni' && user?.verificationStatus === 'verified'
+  if (['student', 'alumni'].includes(user?.role) && user?.verificationStatus === 'verified'
     && ('programme' in body || 'graduationYear' in body)) {
     throw conflict(
-      'Your programme and graduation year are locked after alumni approval. Submit an alumni transition request to change them.',
+      'Your programme and graduation year are locked once your account is verified. Submit a review request to change them.',
       'identity_reverification_required',
     );
   }
@@ -112,6 +115,11 @@ meRoutes.get('/', asyncHandler(async (req, res) => {
 meRoutes.patch('/profile', validate({ body: profileSchema }), asyncHandler(async (req, res) => {
   const body = { ...req.valid.body };
   for (const key of ['skills', 'interests', 'careerGoals']) if (body[key]) body[key] = uniqueClean(body[key]);
+  // Forms resend every field, so only a real change counts as editing identity.
+  if ('programme' in body || 'graduationYear' in body) {
+    const current = await loadProfileRow(req.user.id);
+    for (const key of ['programme', 'graduationYear']) if (body[key] === current[key]) delete body[key];
+  }
   assertProfileIdentityWritable(req.user, body);
 
   for (const [field, errorField] of [['avatarUrl', 'avatar'], ['bannerUrl', 'banner']]) {
@@ -156,9 +164,13 @@ meRoutes.patch('/preferences', validate({ body: preferencesSchema }), asyncHandl
 }));
 
 meRoutes.patch('/privacy', validate({ body: privacySchema }), asyncHandler(async (req, res) => {
+  const changes = req.valid.body;
   const row = await db.one(
-    'update users set privacy = privacy || $2::jsonb where id = $1 returning privacy',
-    [req.user.id, JSON.stringify(req.valid.body)],
+    `update users
+     set privacy = privacy || $2::jsonb,
+         public_profile_indexable = coalesce($3, public_profile_indexable)
+     where id = $1 returning privacy`,
+    [req.user.id, JSON.stringify(changes), changes.searchEngineIndexing ?? null],
   );
   res.json({ privacy: row.privacy });
 }));
@@ -169,6 +181,12 @@ meRoutes.delete('/', validate({ body: z.object({ password: z.string().min(1, 'Pl
   if (!(await verifyPassword(req.user.id, req.valid.body.password))) {
     throw badRequest('Your password is not correct.', { password: 'This is not your password.' }, 'wrong_password');
   }
-  await db.run('delete from users where id = $1', [req.user.id]); // cascades to profile, messages, requests...
+  await tx(async (t) => {
+    // Mentorship rows are restricted so neither participant can erase the other's
+    // history through an accidental cascade. Account deletion is explicit: remove
+    // the relationships in the same transaction before deleting the user row.
+    await t.run('delete from mentorships where mentor_id = $1 or mentee_id = $1', [req.user.id]);
+    await t.run('delete from users where id = $1', [req.user.id]); // cascades to profile, messages, requests...
+  });
   res.status(204).end();
 }));

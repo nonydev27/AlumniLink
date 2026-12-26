@@ -10,7 +10,7 @@ import { CONN_LATERAL, PROFILE_COLS, USER_COLS, VISIBLE_PROFILE, profileVisibleT
 import { toPublicProfile } from '../../shared/serializers.js';
 import { isBlocked, isConnected } from '../../shared/relations.js';
 import { scheduleProfileView, scheduleSearchAppearances } from '../analytics/analytics.service.js';
-import { requireV2MemberPrerequisites } from '../middleware.js';
+import { requireVerifiedV2Member } from '../middleware.js';
 
 const searchQuery = z.object({
   q: z.string().trim().min(2).max(100),
@@ -19,7 +19,7 @@ const searchQuery = z.object({
 
 export const discoveryRoutes = Router();
 
-discoveryRoutes.get('/search', authenticate, requireRole('student', 'alumni'), ...requireV2MemberPrerequisites,
+discoveryRoutes.get('/search', authenticate, requireRole('student', 'alumni'), ...requireVerifiedV2Member,
   validate({ query: searchQuery }), asyncHandler(async (req, res) => {
     const { q, limit } = req.valid.query;
     const pattern = `%${likeEscape(q)}%`;
@@ -67,7 +67,7 @@ discoveryRoutes.get('/search', authenticate, requireRole('student', 'alumni'), .
          from opportunities o join users u on u.id = o.posted_by
          ${CONN_LATERAL('$1', 'o.posted_by')}
          where o.status = 'active'
-           and ${VISIBLE_PROFILE('o.posted_by', '$1')}
+           and ${VISIBLE_PROFILE('o.posted_by', '$1', 'conn', { allowAdmin: true })}
            and (o.title ilike $2 or o.description ilike $2 or o.company ilike $2
                 or o.industry ilike $2 or exists (select 1 from unnest(o.tags) as tag where tag ilike $2))
          order by o.created_at desc limit $3`,
@@ -163,9 +163,11 @@ discoveryRoutes.get('/p/:handle', optionalAuthenticate, asyncHandler(async (req,
       [row.id],
     ),
     db.all(
-      `select skill, count(*)::int as endorsement_count
-       from skill_endorsements where owner_user_id = $1
-       group by skill_normalized, skill order by endorsement_count desc, skill`,
+      `select e.skill, count(*)::int as endorsement_count
+       from skill_endorsements e join profiles p on p.user_id = e.owner_user_id
+       where e.owner_user_id = $1
+         and exists (select 1 from unnest(p.skills) claimed where lower(btrim(claimed)) = e.skill_normalized)
+       group by e.skill_normalized, e.skill order by endorsement_count desc, e.skill`,
       [row.id],
     ),
   ]);

@@ -103,7 +103,7 @@ const OPPORTUNITY_CANDIDATES_SQL = `
     from opportunities o join users u on u.id = o.posted_by join profiles pp on pp.user_id = u.id
     ${CONN_LATERAL('$1', 'o.posted_by')}
    where o.status = 'active' and o.posted_by <> $1
-     and ${VISIBLE_PROFILE('o.posted_by', '$1')}
+     and ${VISIBLE_PROFILE('o.posted_by', '$1', 'conn', { allowAdmin: true })}
      and (o.deadline is null or o.deadline >= now())
      and (o.event_date is null or o.event_date >= now())
      and not exists (select 1 from ai_suggestions s
@@ -257,7 +257,7 @@ async function assertSuggestionTargetVisible(userId, suggestion) {
     const opportunity = await db.one(
       `select o.id from opportunities o join users u on u.id = o.posted_by
        ${CONN_LATERAL('$2', 'o.posted_by')}
-       where o.id = $1 and o.status = 'active' and ${VISIBLE_PROFILE('o.posted_by', '$2')}`,
+       where o.id = $1 and o.status = 'active' and ${VISIBLE_PROFILE('o.posted_by', '$2', 'conn', { allowAdmin: true })}`,
       [suggestion.subjectOpportunityId, userId],
     );
     if (!opportunity) throw notFound('We could not find that suggestion.');

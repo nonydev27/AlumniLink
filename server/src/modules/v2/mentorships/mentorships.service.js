@@ -3,6 +3,7 @@ import { conflict, notFound } from '../../../utils/errors.js';
 import { offsetOf, paginated } from '../../../utils/http.js';
 import { keysetResponse, readCursor } from '../../../utils/pagination.js';
 import { NOT_BLOCKED } from '../../shared/sql.js';
+import { lockUserPair } from '../../shared/relations.js';
 import { publishNotification } from '../notifications/notifications.service.js';
 
 const TRANSITIONS = Object.freeze({
@@ -69,6 +70,16 @@ export async function updateMentorship(mentorshipId, actorId, nextStatus, {
   publish = publishNotification,
 } = {}) {
   return transaction(async (t) => {
+    // Pair lock first, then re-read the mentorship under row lock. A concurrent
+    // block can no longer commit between the block check and the status write.
+    const locator = await t.one(
+      `select id, mentor_id, mentee_id
+       from mentorships
+       where id = $1 and (mentor_id = $2 or mentee_id = $2)`,
+      [mentorshipId, actorId],
+    );
+    if (!locator) throw notFound('We could not find that mentorship.');
+    await lockUserPair(t, locator.mentorId, locator.menteeId);
     const current = await t.one(
       `select id, connection_id, mentor_id, mentee_id, status, completion_requested_by,
               started_at, paused_at, completed_at, updated_at

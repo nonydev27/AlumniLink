@@ -9,7 +9,7 @@ import { AppError, badRequest, notFound } from '../../utils/errors.js';
 import { asyncHandler } from '../../utils/http.js';
 import { idParam } from '../../utils/schemas.js';
 import { audit } from '../shared/audit.js';
-import { isBlocked, isConnected } from '../shared/relations.js';
+import { isBlocked, isConnected, lockUserPair } from '../shared/relations.js';
 import { NOT_BLOCKED, PROFILE_COLS, USER_COLS } from '../shared/sql.js';
 import { toPublicProfile } from '../shared/serializers.js';
 import { publishNotification } from '../v2/notifications/notifications.service.js';
@@ -36,19 +36,23 @@ messagesRoutes.post('/messages', messageLimiter, validate({ body: sendSchema }),
   const { recipientId, body } = req.valid.body;
   if (recipientId === me.id) throw badRequest("You can't message yourself.");
 
-  const recipient = await db.one(
-    `select id, email, first_name, status, deactivated_at, verification_status from users where id = $1`,
-    [recipientId],
-  );
-  if (!recipient || recipient.status !== 'active' || recipient.deactivatedAt
-    || recipient.verificationStatus !== 'verified' || (await isBlocked(db, me.id, recipientId))) {
-    throw notFound("We couldn't find this person.");
-  }
-  if (!(await isConnected(db, me.id, recipientId))) {
-    throw new AppError(403, 'not_connected', 'You can message someone once they have accepted your connection request.');
-  }
-
   const message = await tx(async (t) => {
+    // Blocking and messaging serialize on the same pair lock so a message cannot
+    // be inserted after the block has committed.
+    await lockUserPair(t, me.id, recipientId);
+    const recipient = await t.one(
+      `select id, email, first_name, status, deactivated_at, verification_status
+         from users where id = $1 and role in ('student', 'alumni')`,
+      [recipientId],
+    );
+    if (!recipient || recipient.status !== 'active' || recipient.deactivatedAt
+      || recipient.verificationStatus !== 'verified' || (await isBlocked(t, me.id, recipientId))) {
+      throw notFound("We couldn't find this person.");
+    }
+    if (!(await isConnected(t, me.id, recipientId))) {
+      throw new AppError(403, 'not_connected', 'You can message someone once they have accepted your connection request.');
+    }
+
     const convo = await t.one(
       `insert into conversations (user_a, user_b) values (least($1::uuid, $2::uuid), greatest($1::uuid, $2::uuid))
        on conflict (user_a, user_b) do update set user_a = excluded.user_a
@@ -87,6 +91,10 @@ messagesRoutes.get('/conversations', asyncHandler(async (req, res) => {
             lm.body as last_body, lm.sender_id as last_sender_id, lm.created_at as last_created_at,
             (select count(*) from messages m
               where m.conversation_id = c.id and m.sender_id <> $1 and m.read_at is null and m.status = 'visible') as unread,
+            exists (select 1 from connections ac
+                     where ((ac.requester_id = $1 and ac.recipient_id = u.id)
+                         or (ac.requester_id = u.id and ac.recipient_id = $1))
+                       and ac.status = 'accepted') as connected,
             ${USER_COLS}, ${PROFILE_COLS}
        from conversations c
        join users u on u.id = case when c.user_a = $1 then c.user_b else c.user_a end
@@ -97,6 +105,7 @@ messagesRoutes.get('/conversations', asyncHandler(async (req, res) => {
        ) lm on true
       where (c.user_a = $1 or c.user_b = $1) and u.status = 'active'
         and u.deactivated_at is null and u.verification_status = 'verified'
+        and u.role in ('student', 'alumni')
         and ${NOT_BLOCKED('$1', 'u.id')}
       order by c.last_message_at desc
       limit 100`,
@@ -105,7 +114,7 @@ messagesRoutes.get('/conversations', asyncHandler(async (req, res) => {
   res.json({
     data: rows.map((r) => ({
       id: r.conversationId,
-      with: toPublicProfile(r, { viewer: me, connected: true }),
+      with: toPublicProfile(r, { viewer: me, connected: r.connected }),
       lastMessage: r.lastBody ? { body: r.lastBody, sentByMe: r.lastSenderId === me.id, createdAt: r.lastCreatedAt } : null,
       unread: r.unread,
       updatedAt: r.lastMessageAt,
@@ -124,7 +133,8 @@ async function assertParticipant(conversationId, userId) {
   const other = await db.one(
     `select 1 as ok from users u
       where u.id = $1 and u.status = 'active' and u.deactivated_at is null
-        and u.verification_status = 'verified' and ${NOT_BLOCKED('$2', 'u.id')}`,
+        and u.verification_status = 'verified' and u.role in ('student', 'alumni')
+        and ${NOT_BLOCKED('$2', 'u.id')}`,
     [c.otherId, userId],
   );
   if (!other) throw notFound('We could not find that conversation.');
@@ -135,12 +145,22 @@ messagesRoutes.get('/conversations/:id/messages', validate({ params: idParam, qu
   const { id } = req.valid.params;
   const { before, limit } = req.valid.query;
   await assertParticipant(id, req.user.id);
+  let cursor = null;
+  if (before) {
+    cursor = await db.one(
+      'select id, created_at from messages where id = $1 and conversation_id = $2',
+      [before, id],
+    );
+    if (!cursor) {
+      throw badRequest('That page link is no longer valid. Start again from the beginning.', undefined, 'invalid_cursor');
+    }
+  }
   const rows = await db.all(
     `select m.id, m.sender_id, m.body, m.created_at, m.read_at from messages m
       where m.conversation_id = $1 and m.status = 'visible'
-        and ($2::uuid is null or m.created_at < (select created_at from messages where id = $2::uuid))
-      order by m.created_at desc limit $3`,
-    [id, before ?? null, limit],
+        and ($2::timestamptz is null or (m.created_at, m.id) < ($2::timestamptz, $3::uuid))
+      order by m.created_at desc, m.id desc limit $4`,
+    [id, cursor?.createdAt ?? null, cursor?.id ?? null, limit],
   );
   res.json({
     data: rows.reverse().map((m) => ({ ...m, sentByMe: m.senderId === req.user.id })),
