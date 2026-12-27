@@ -21,6 +21,8 @@ export function errorHandler(err, req, res, next) {
   if (err.code === '23505') return send(409, 'already_exists', 'That already exists.');
   if (err.code === '23503') return send(409, 'related_item_missing', 'Something this depends on no longer exists.');
   if (err.code === '22P02') return send(400, 'invalid_id', 'That ID is not valid.');
+  // A null character cannot be stored in text (22021) or JSON (22P05).
+  if (err.code === '22021' || err.code === '22P05') return send(400, 'invalid_text', 'That text contains characters we cannot accept.');
 
   console.error(`[${req.id}] Unhandled error on ${req.method} ${req.originalUrl}:`, err);
   return send(

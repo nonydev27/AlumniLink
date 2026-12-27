@@ -10,7 +10,7 @@ import { CONN_LATERAL, VISIBLE_PROFILE } from '../shared/sql.js';
 
 const schema = z.object({
   targetType: z.enum(['user', 'message', 'opportunity', 'group_post', 'ai_suggestion']),
-  targetId: z.string().uuid(),
+  targetId: z.string().toLowerCase().uuid(),
   reason: z.enum(['spam', 'harassment', 'inappropriate', 'fake_profile', 'unsafe', 'bad_match', 'other']),
   details: z.string().trim().max(2000).optional(),
 });

@@ -8,13 +8,14 @@ import { asyncHandler, offsetOf, paginated } from '../../utils/http.js';
 import { keysetResponse, readCursor } from '../../utils/pagination.js';
 import { hybridPagingShape, idParam } from '../../utils/schemas.js';
 import { CONN_LATERAL, PROFILE_COLS, USER_COLS, VISIBLE_PROFILE } from '../shared/sql.js';
-import { activeConnection, lockUserPair } from '../shared/relations.js';
+import { activeConnection, endMentorships, lockUserPair } from '../shared/relations.js';
+import { audit } from '../shared/audit.js';
 import { toPublicProfile } from '../shared/serializers.js';
 import { changeConnection } from './connections.service.js';
 import { publishNotification } from '../v2/notifications/notifications.service.js';
 
 const createSchema = z.object({
-  recipientId: z.string().uuid(),
+  recipientId: z.string().toLowerCase().uuid(),
   kind: z.enum(['connect', 'mentorship']).default('connect'),
   message: z.string().trim().max(1000).optional(),
 });
@@ -52,6 +53,9 @@ connectionsRoutes.post('/', validate({ body: createSchema }), asyncHandler(async
     if (kind === 'mentorship') {
       // The product contract is alumni mentoring students; keep the actor check here
       // and again at acceptance so a role change cannot create an invalid pair.
+      if (me.role !== 'student') {
+        throw new AppError(403, 'students_only', 'Only students can request mentorship.');
+      }
       if (target.role !== 'alumni') {
         throw new AppError(409, 'not_alumnus', 'Mentorship is offered by alumni.');
       }
@@ -173,6 +177,19 @@ connectionsRoutes.delete('/:id', validate({ params: idParam }), asyncHandler(asy
       [req.valid.params.id, req.user.id],
     );
     if (!updated) throw notFound('We could not find that connection.');
+    const ended = await endMentorships(t, locator.requesterId, locator.recipientId);
+    if (ended.length) {
+      const otherId = locator.requesterId === req.user.id ? locator.recipientId : locator.requesterId;
+      await audit(t, req.user.id, 'connection.end_mentorship', 'connection', locator.id, { mentorshipIds: ended.map((m) => m.id) });
+      await publishNotification(t, {
+        userId: otherId,
+        type: 'mentorship_updated',
+        title: 'Mentorship ended',
+        body: 'Your mentorship ended because the connection was removed.',
+        data: { mentorshipId: ended[0].id, status: 'completed' },
+        dedupeKey: `mentorship:${ended[0].id}:disconnected`,
+      });
+    }
   });
   res.status(204).end();
 }));

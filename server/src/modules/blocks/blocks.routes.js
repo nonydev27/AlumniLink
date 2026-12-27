@@ -6,7 +6,7 @@ import { validate } from '../../middleware/validate.js';
 import { badRequest, notFound } from '../../utils/errors.js';
 import { asyncHandler } from '../../utils/http.js';
 import { userIdParam } from '../../utils/schemas.js';
-import { lockUserPair } from '../shared/relations.js';
+import { endMentorships, lockUserPair } from '../shared/relations.js';
 import { audit } from '../shared/audit.js';
 import { CONN_LATERAL, PAIR_MATCH, VISIBLE_PROFILE } from '../shared/sql.js';
 
@@ -23,7 +23,7 @@ blocksRoutes.get('/', asyncHandler(async (req, res) => {
 }));
 
 // Blocking is destructive: it ends any connection and hides both people from each other everywhere.
-blocksRoutes.post('/', validate({ body: z.object({ userId: z.string().uuid() }) }), asyncHandler(async (req, res) => {
+blocksRoutes.post('/', validate({ body: z.object({ userId: z.string().toLowerCase().uuid() }) }), asyncHandler(async (req, res) => {
   const { userId } = req.valid.body;
   if (userId === req.user.id) throw badRequest("You can't block yourself.");
   await tx(async (t) => {
@@ -60,16 +60,7 @@ blocksRoutes.post('/', validate({ body: z.object({ userId: z.string().uuid() }) 
       [req.user.id, userId],
     );
     // A block ends an active or paused mentorship; unblocking never restores it.
-    // Clearing paused_at is required by the mentorship state constraint when a
-    // paused relationship is moved to completed.
-    const ended = await t.all(
-      `update mentorships set status = 'completed', paused_at = null, completed_at = now(),
-              completion_requested_by = null, updated_at = now()
-        where status in ('active', 'paused')
-          and ((mentor_id = $1 and mentee_id = $2) or (mentor_id = $2 and mentee_id = $1))
-        returning id`,
-      [req.user.id, userId],
-    );
+    const ended = await endMentorships(t, req.user.id, userId);
     if (ended.length) {
       await audit(t, req.user.id, 'block.end_mentorship', 'block', userId, { mentorshipIds: ended.map((m) => m.id) });
     }

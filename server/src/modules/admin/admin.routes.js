@@ -11,6 +11,7 @@ import { audit } from '../shared/audit.js';
 import { PROFILE_COLS, USER_COLS } from '../shared/sql.js';
 import { toPublicProfile } from '../shared/serializers.js';
 import { publishNotification } from '../v2/notifications/notifications.service.js';
+import { retractMessageNotification } from '../v2/notifications/notifications.service.js';
 
 export const adminRoutes = Router();
 adminRoutes.use(authenticate, requireRole('admin'));
@@ -191,6 +192,7 @@ adminRoutes.patch('/reports/:id', validate({
       if (hideContent) {
         if (!HIDE[report.targetType]) throw badRequest('This kind of report has no content to hide.');
         await t.run(HIDE[report.targetType], [report.targetId]);
+        if (report.targetType === 'message') await retractMessageNotification(t, report.targetId);
       }
       if (suspendUser) {
         if (!AUTHOR_OF[report.targetType]) throw badRequest("This kind of report can't lead to suspending someone.");
@@ -225,10 +227,10 @@ adminRoutes.patch('/reports/:id', validate({
 adminRoutes.get('/audit', validate({
   query: z.object({
     ...pagingShape,
-    actorId: z.string().uuid().optional(),
+    actorId: z.string().toLowerCase().uuid().optional(),
     action: z.string().trim().min(1).max(80).optional(),
     entity: z.string().trim().min(1).max(60).optional(),
-    entityId: z.string().uuid().optional(),
+    entityId: z.string().toLowerCase().uuid().optional(),
   }),
 }), asyncHandler(async (req, res) => {
   const q = req.valid.query;

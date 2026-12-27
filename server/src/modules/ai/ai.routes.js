@@ -13,7 +13,7 @@ export const aiRoutes = Router();
 // AI features are for students and alumni, need a verified account, and respect the user's "AI feedback" switch.
 aiRoutes.use(authenticate, requireRole('student', 'alumni'), requireVerified, requireAiEnabled, aiLimiter);
 
-aiRoutes.get('/mentors', validate({ query: limitQuery }), asyncHandler(async (req, res) => {
+aiRoutes.get('/mentors', requireRole('student'), validate({ query: limitQuery }), asyncHandler(async (req, res) => {
   res.json(await ai.getMentorSuggestions(req.user, req.valid.query));
 }));
 
@@ -65,7 +65,7 @@ aiRoutes.post('/suggestions/:id/report',
   }));
 
 aiRoutes.post('/message-coach',
-  validate({ body: z.object({ recipientId: z.string().uuid(), draft: z.string().max(4000).optional() }) }),
+  validate({ body: z.object({ recipientId: z.string().toLowerCase().uuid(), draft: z.string().max(4000).optional() }) }),
   asyncHandler(async (req, res) => {
     res.json(await ai.coach(req.user, req.valid.body));
   }));
